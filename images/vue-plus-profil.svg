@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-label="Montre plus vue de profil">
+<defs><linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f7a6d"/><stop offset="0.5" stop-color="#2fa595"/><stop offset="1" stop-color="#196659"/></linearGradient><linearGradient id="bo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34454c"/><stop offset="1" stop-color="#162227"/></linearGradient></defs>
+<rect width="400" height="520" fill="#f3f5f8"/>
+<ellipse cx="200" cy="420" rx="170" ry="10" fill="#000" fill-opacity="0.1"/>
+<path d="M20 330 C60 250 130 230 150 236 L150 296 C120 296 70 320 40 370 Z" fill="url(#br)"/>
+<path d="M380 330 C340 250 270 230 250 236 L250 296 C280 296 330 320 360 370 Z" fill="url(#br)"/>
+<rect x="148" y="214" width="104" height="104" rx="22" fill="url(#bo)"/>
+<rect x="154" y="208" width="92" height="14" rx="6" fill="#8ec9e0" fill-opacity="0.85"/>
+<rect x="154" y="208" width="40" height="5" rx="2.5" fill="#fff" fill-opacity="0.6"/>
+<rect x="252" y="250" width="10" height="34" rx="4" fill="#0f1a1e"/>
+<circle cx="200" cy="268" r="3" fill="#7fd0b3"/>
+</svg>

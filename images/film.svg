@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-label="Protège-écrans">
+  <rect width="400" height="520" fill="#f3f5f8"/>
+  <g>
+    <rect x="110" y="150" width="190" height="230" rx="40" fill="#cfe3f5" fill-opacity="0.9" transform="rotate(-8 205 265)"/>
+    <rect x="100" y="140" width="190" height="230" rx="40" fill="#dcecfa" fill-opacity="0.95" transform="rotate(-2 195 255)"/>
+    <rect x="90" y="130" width="190" height="230" rx="40" fill="#eaf4fc" stroke="#9cc3e6" stroke-width="3"/>
+    <!-- Reflet qui traverse -->
+    <path d="M120 150 L170 150 L120 350 L90 350 z" fill="#ffffff" fill-opacity="0.7"><animateTransform attributeName="transform" type="translate" values="-40 0;190 0;-40 0" dur="4s" repeatCount="indefinite"/></path>
+    <text x="185" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#4f7fa8">×3</text>
+  </g>
+</svg>

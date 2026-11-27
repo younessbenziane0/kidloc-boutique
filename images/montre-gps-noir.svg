@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-label="(noir) Montre GPS, bracelet vert menthe">
+  <defs>
+    <linearGradient id="bracelet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b2b2b"/><stop offset="0.5" stop-color="#4a4a4a"/><stop offset="1" stop-color="#1f1f1f"/>
+    </linearGradient>
+    <linearGradient id="boitier" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34454c"/><stop offset="1" stop-color="#162227"/>
+    </linearGradient>
+    <radialGradient id="ecran" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#16333a"/><stop offset="1" stop-color="#08141a"/>
+    </radialGradient>
+  </defs>
+  <!-- Bracelet haut et bas -->
+  <path d="M150 10 h100 l10 170 h-120 z" fill="url(#bracelet)"/>
+  <path d="M140 340 h120 l-10 170 h-100 z" fill="url(#bracelet)"/>
+  <g fill="#111111"><circle cx="200" cy="420" r="5"/><circle cx="200" cy="448" r="5"/><circle cx="200" cy="476" r="5"/></g>
+  <!-- Bouton latéral -->
+  <rect x="294" y="230" width="9" height="46" rx="4" fill="#0f1a1e"/>
+  <!-- Boîtier -->
+  <rect x="100" y="150" width="200" height="220" rx="52" fill="url(#boitier)"/>
+  <!-- Écran -->
+  <rect x="116" y="166" width="168" height="188" rx="40" fill="url(#ecran)"/>
+  <!-- Heure -->
+  <text x="200" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff">14:32</text>
+  <!-- Ondes de localisation -->
+  <circle cx="200" cy="288" r="30" fill="none" stroke="#7fd0b3" stroke-width="2"><animate attributeName="r" values="28;50" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="200" cy="288" r="30" fill="none" stroke="#7fd0b3" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Repère de carte -->
+  <g transform="translate(179 262) scale(1.75)">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#7fd0b3"/>
+  </g>
+  <!-- Reflet sur la vitre -->
+  <path d="M130 190 q60 -30 130 -10 q-70 10 -130 10 z" fill="#ffffff" fill-opacity="0.07"/>
+</svg>

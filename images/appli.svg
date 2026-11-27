@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 640" width="320" height="640" role="img" aria-label="Écran de l'application parents avec la carte et la position de l'enfant">
+  <defs>
+    <clipPath id="ecran"><rect x="14" y="14" width="292" height="612" rx="34"/></clipPath>
+    <filter id="ombre" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#12263f" flood-opacity="0.25"/></filter>
+  </defs>
+  <!-- Téléphone -->
+  <rect x="4" y="4" width="312" height="632" rx="42" fill="#12263f" filter="url(#ombre)"/>
+  <g clip-path="url(#ecran)">
+    <!-- Carte -->
+    <rect x="14" y="14" width="292" height="612" fill="#e9eef0"/>
+    <rect x="30" y="300" width="130" height="110" rx="10" fill="#cfe5d3"/>
+    <rect x="200" y="120" width="90" height="80" rx="10" fill="#cfe5d3"/>
+    <rect x="190" y="420" width="120" height="90" rx="10" fill="#d8e2ea"/>
+    <g stroke="#ffffff" stroke-linecap="round" fill="none">
+      <path d="M14 250 L306 220" stroke-width="16"/>
+      <path d="M170 14 L190 626" stroke-width="16"/>
+      <path d="M14 470 L306 440" stroke-width="12"/>
+      <path d="M70 14 L50 626" stroke-width="9"/>
+      <path d="M260 14 L282 626" stroke-width="9"/>
+      <path d="M14 140 L306 160" stroke-width="9"/>
+      <path d="M14 560 L306 540" stroke-width="9"/>
+    </g>
+    <!-- Zone de sécurité -->
+    <circle cx="165" cy="330" r="86" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 6"><animate attributeName="stroke-dashoffset" values="0;26" dur="2s" repeatCount="indefinite"/></circle>
+    <!-- Position de l'enfant -->
+    <!-- Position de l'enfant : elle se déplace en boucle dans la zone de sécurité -->
+    <g>
+      <circle r="15" fill="#c2410c" fill-opacity="0.3">
+        <animate attributeName="r" values="14;40" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="fill-opacity" values="0.35;0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="15" fill="#c2410c" stroke="#ffffff" stroke-width="4"/>
+      <animateMotion dur="10s" repeatCount="indefinite" path="M120 380 C140 340 190 330 205 295 C218 262 170 255 150 295 C132 328 108 350 120 380 Z"/>
+    </g>
+    <!-- Barre du haut -->
+    <rect x="14" y="14" width="292" height="74" fill="#ffffff"/>
+    <text x="34" y="58" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#12263f">Kidloc</text>
+    <circle cx="276" cy="52" r="14" fill="#e9eef0"/>
+    <!-- Carte d'information en bas -->
+    <rect x="26" y="498" width="268" height="112" rx="20" fill="#ffffff"/>
+    <circle cx="62" cy="540" r="22" fill="#7fd0b3"/>
+    <text x="62" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#12263f">L</text>
+    <text x="96" y="534" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#12263f">Léo</text>
+    <text x="96" y="556" font-family="Arial, sans-serif" font-size="14" fill="#55657a">Dans la zone « École »</text>
+    <text x="96" y="576" font-family="Arial, sans-serif" font-size="12" fill="#55657a">Position mise à jour il y a 1 min</text>
+    <rect x="46" y="584" width="228" height="0.1" fill="#dde3ea"/>
+  </g>
+</svg>

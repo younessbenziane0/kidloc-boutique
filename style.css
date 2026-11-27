@@ -1,0 +1,1417 @@
+/* =========================================================
+   STYLE.CSS — Kidloc
+   Style sobre de boutique en ligne : fond blanc, bleu nuit,
+   un seul orange pour les boutons d'achat.
+   ========================================================= */
+
+/* ---------- Variables : les couleurs et réglages du site ----------
+   Pour changer l'allure du site entier, modifie cette partie. */
+:root {
+  --fond: #ffffff;
+  --fond-clair: #f3f5f8;
+  --texte: #14243a;
+  --texte-doux: #55657a;
+  --nuit: #12263f;            /* bleu nuit : barre du haut, pied de page */
+  --achat: #c2410c;           /* orange : boutons d'achat */
+  --achat-fonce: #9a3412;
+  --vert: #0f766e;            /* coches, "gratuit" */
+  --bordure: #dde3ea;
+  --police-titre: "Manrope", Arial, sans-serif;
+  --police-texte: "Figtree", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+h1, h2, h3 { font-family: var(--police-titre); line-height: 1.3; margin: 0 0 0.5em; color: var(--nuit); }
+h1 { font-size: clamp(2.5rem, 5.5vw, 4.4rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; font-weight: 700; }
+
+p { margin: 0 0 1em; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.conteneur { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.conteneur-etroit { max-width: 800px; }
+.petit { font-size: 0.85rem; color: var(--texte-doux); }
+
+:focus-visible { outline: 3px solid var(--achat); outline-offset: 2px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 8px;          /* coins peu arrondis : plus sérieux */
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.btn-principal { background: var(--achat); color: white; }
+.btn-principal:hover { background: var(--achat-fonce); }
+.btn-secondaire { background: white; color: var(--nuit); border-color: var(--nuit); }
+.btn-secondaire:hover { background: var(--fond-clair); }
+.btn-large { width: 100%; text-align: center; }
+
+/* ---------- Barre d'annonce ---------- */
+.annonce { background: var(--nuit); color: white; font-size: 0.88rem; }
+.annonce-contenu { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+
+/* ---------- En-tête ---------- */
+.entete { position: sticky; top: 0; z-index: 20; background: white; border-bottom: 1px solid var(--bordure); }
+.entete-contenu { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+
+.logo { font-family: var(--police-titre); font-weight: 800; font-size: 1.6rem; color: var(--nuit); text-decoration: none; margin: 0; letter-spacing: -0.02em; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo span { color: var(--achat); }
+.logo-icone { width: 40px; height: 40px; flex: none; }
+
+.menu { display: flex; gap: 30px; }
+.menu a { text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.menu a:hover { color: var(--achat); }
+
+.btn-panier {
+  font-family: var(--police-texte);
+  font-weight: 700;
+  background: var(--nuit);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pastille {
+  background: var(--achat);
+  border-radius: 999px;
+  min-width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 0 6px;
+}
+
+/* ---------- Héros ---------- */
+.heros { background: var(--fond-clair) url("images/fond-carte.svg") center / cover no-repeat; padding: 72px 0 80px; }
+.heros-contenu { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.chapeau { font-size: clamp(1.15rem, 2vw, 1.4rem); color: var(--texte-doux); max-width: 24em; margin-bottom: 1.6em; }
+.points-heros { list-style: none; padding: 0; margin: 0 0 28px; }
+.points-heros li { padding: 4px 0 4px 28px; position: relative; }
+.points-heros li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); font-weight: 800; }
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.ligne-confiance { margin: 22px 0 0; color: var(--texte-doux); font-size: 0.95rem; }
+.ligne-confiance strong { color: var(--nuit); }
+
+.heros-visuel { max-width: 460px; margin-left: auto; width: 100%; }
+.heros-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: #5d6063; }
+.heros-visuel .photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;         /* la photo entière est visible, sans être coupée */
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* ---------- Réassurance ---------- */
+.reassurance { border-bottom: 1px solid var(--bordure); }
+.reassurance-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 22px; padding-bottom: 22px; }
+.reassurance strong { display: block; color: var(--nuit); }
+.reassurance span { font-size: 0.88rem; color: var(--texte-doux); }
+
+/* ---------- Sections ---------- */
+.section { padding: 96px 0; }
+.section-claire { background: var(--fond-clair); }
+.intro-section { color: var(--texte-doux); font-size: 1.1rem; margin-bottom: 40px; max-width: 34em; }
+
+/* ---------- Produits ---------- */
+.produits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.produit { position: relative; background: white; border: 1px solid var(--bordure); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.produit-vedette { border: 2px solid var(--nuit); }
+.badge { position: absolute; top: 14px; left: 14px; z-index: 1; background: var(--nuit); color: white; font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 6px; }
+
+.produit-photo { background: var(--fond-clair); }
+.produit-photo .photo { width: 100%; aspect-ratio: 4 / 5; max-height: 440px; object-fit: cover; }
+
+.produit-infos { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+.produit-sous-titre { color: var(--texte-doux); margin-bottom: 14px; }
+
+.liste-points { list-style: none; padding: 0; margin: 0 0 20px; }
+.liste-points li { padding: 5px 0 5px 28px; position: relative; }
+.liste-points li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); font-weight: 800; }
+
+/* Choix de formule (montre seule / avec forfait) */
+.offres { border: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.offres legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.offre { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--bordure); border-radius: 8px; padding: 12px 14px; cursor: pointer; }
+.offre:has(input:checked) { border-color: var(--nuit); background: var(--fond-clair); }
+.offre input { margin-top: 5px; accent-color: var(--nuit); }
+.offre span { font-weight: 600; }
+.offre small { display: block; font-weight: 400; color: var(--texte-doux); font-size: 0.88rem; }
+
+.produit-bas { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.produit-prix { font-family: var(--police-titre); font-size: 2.2rem; font-weight: 800; margin: 0; color: var(--nuit); }
+
+/* ---------- Tableau ---------- */
+.tableau-defile { overflow-x: auto; margin-top: 24px; }
+.tableau { width: 100%; border-collapse: collapse; background: white; }
+.tableau th, .tableau td { padding: 14px 16px; border-bottom: 1px solid var(--bordure); text-align: left; }
+.tableau thead th { font-family: var(--police-titre); background: var(--nuit); color: white; }
+.tableau tbody th { font-weight: 500; }
+
+/* ---------- Forfait ---------- */
+.forfait { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.gros-prix { font-family: var(--police-titre); font-size: 3rem; font-weight: 800; color: var(--nuit); margin: 0; }
+.gros-prix small { font-family: var(--police-texte); font-size: 1.1rem; font-weight: 500; color: var(--texte-doux); }
+.liste-forfait { background: var(--fond-clair); border-radius: 12px; padding: 24px; margin: 0; }
+.liste-forfait li { padding-left: 28px; }
+
+/* ---------- Trois colonnes ---------- */
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; }
+.trois p { color: var(--texte-doux); }
+
+/* ---------- FAQ ---------- */
+details { border-bottom: 1px solid var(--bordure); padding: 4px 0; }
+summary { cursor: pointer; font-weight: 700; padding: 16px 0; }
+details p { color: var(--texte-doux); }
+
+/* ---------- Pied de page ---------- */
+.pied { background: var(--nuit); color: #c5d0de; padding: 48px 0 20px; }
+.pied-contenu { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.pied p { margin-bottom: 0.4em; }
+.pied a { text-decoration: none; }
+.pied a:hover { text-decoration: underline; }
+.logo-pied { color: white; }
+.pied-bas { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.85rem; }
+
+/* ---------- Panier (tiroir) ---------- */
+.fond-noir { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 30; }
+.tiroir { position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%); background: white; z-index: 40; padding: 24px; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
+.tiroir.ouvert { transform: translateX(0); }
+.tiroir-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.tiroir-entete h2 { font-size: 1.5rem; margin: 0; }
+.btn-fermer { background: none; border: none; font-size: 2rem; line-height: 1.3; cursor: pointer; color: var(--texte); }
+
+.lignes { list-style: none; padding: 0; margin: 0; }
+.ligne { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--bordure); }
+.ligne img { background: var(--fond-clair); border-radius: 8px; padding: 4px; width: 64px; height: 64px; object-fit: contain; }
+.ligne-nom { font-weight: 700; }
+.ligne-prix { color: var(--texte-doux); font-size: 0.9rem; }
+.quantite { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.quantite button { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--bordure); background: white; cursor: pointer; font-size: 1rem; }
+.ligne-retirer { background: none; border: none; color: var(--achat); cursor: pointer; font-size: 0.85rem; text-decoration: underline; }
+
+.panier-vide { color: var(--texte-doux); }
+.ligne-total { display: flex; justify-content: space-between; margin: 12px 0 0; }
+.gratuit { color: var(--vert); }
+.total { font-size: 1.25rem; margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--bordure); }
+
+.formulaire { margin-top: 24px; }
+.formulaire label { display: block; font-weight: 600; font-size: 0.9rem; margin: 14px 0 6px; }
+.formulaire input { width: 100%; padding: 12px 14px; font-size: 1rem; font-family: inherit; border: 1px solid var(--bordure); border-radius: 8px; }
+.formulaire .btn { margin-top: 20px; }
+.confirmation { margin-top: 24px; padding: 20px; background: var(--fond-clair); border-radius: 12px; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Application parents ---------- */
+.appli { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center; }
+.appli-img { width: 100%; max-width: 320px; margin: 0 auto; }
+.fonctions { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+.fonctions li { padding-left: 20px; border-left: 4px solid var(--vert); }
+.fonctions strong { display: block; color: var(--nuit); font-size: 1.1rem; }
+.fonctions span { color: var(--texte-doux); }
+
+/* ---------- Quatre cartes ---------- */
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 28px; }
+.carte-texte { border: 1px solid var(--bordure); border-radius: 12px; padding: 24px; background: white; }
+.carte-texte h3 { font-size: 1.15rem; }
+.carte-texte p { color: var(--texte-doux); margin: 0; }
+
+.liste-large li { padding-top: 9px; padding-bottom: 9px; font-size: 1.05rem; }
+
+/* ---------- Appel final ---------- */
+.appel-final { background: var(--nuit); color: white; padding: 52px 0; }
+.appel-final-contenu { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.appel-final h2 { color: white; margin-bottom: 0.2em; }
+.appel-final p { margin: 0; color: #c5d0de; }
+
+/* ---------- Écran d'accueil ---------- */
+html.bloque { overflow: hidden; }          /* empêche de faire défiler la boutique derrière */
+.accueil {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #ffffff 0%, var(--fond-clair) 100%);   /* fond clair, sobre */
+  color: var(--texte);
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.accueil.cache { opacity: 0; visibility: hidden; }   /* la classe "cache" le fait disparaître en douceur */
+
+.accueil-contenu {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.accueil .logo { font-size: 1.8rem; margin-bottom: 32px; }
+.accueil-titre { font-family: var(--police-titre); font-weight: 800; color: var(--nuit); font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 18px; }
+.accueil-sous { font-size: 1.15rem; color: var(--texte-doux); margin-bottom: 30px; }
+.btn-accueil { font-size: 1.1rem; padding: 16px 34px; }
+.accueil-points { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--texte-doux); font-size: 0.92rem; }
+.accueil-points li::before { content: "✓ "; color: var(--vert); font-weight: 800; }
+
+.accueil-images { display: flex; justify-content: center; }
+.accueil-photo { width: 100%; max-width: 400px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18); }
+
+/* Petite apparition au chargement (désactivée si le visiteur préfère moins d'animations) */
+@media (prefers-reduced-motion: no-preference) {
+  .accueil-texte > * { animation: monte 0.7s ease both; }
+  .accueil-texte > *:nth-child(2) { animation-delay: 0.1s; }
+  .accueil-texte > *:nth-child(3) { animation-delay: 0.2s; }
+  .accueil-texte > *:nth-child(4) { animation-delay: 0.3s; }
+  .accueil-texte > *:nth-child(5) { animation-delay: 0.4s; }
+  .accueil-photo { animation: apparait 0.9s ease both 0.3s; }
+}
+@keyframes monte { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Barre de recherche ---------- */
+[id] { scroll-margin-top: 84px; }          /* le titre ne se cache pas sous l'en-tête fixe */
+.entete-droite { display: flex; align-items: center; gap: 14px; }
+.recherche { position: relative; }
+.recherche-icone { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--texte-doux); pointer-events: none; }
+.recherche input {
+  width: 240px;
+  font-family: var(--police-texte);
+  font-size: 0.95rem;
+  padding: 10px 14px 10px 40px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--fond-clair);
+  color: var(--texte);
+  transition: width 0.25s ease, background-color 0.2s, border-color 0.2s;
+}
+.recherche input:focus { width: 300px; background: white; border-color: var(--nuit); outline: none; }
+.recherche input:focus-visible { outline: 3px solid var(--achat); outline-offset: 2px; }
+
+.resultats { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-width: calc(100vw - 24px); background: white; border: 1px solid var(--bordure); border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18); list-style: none; margin: 0; padding: 6px; z-index: 50; }
+.resultats[hidden] { display: none; }
+.resultats a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--texte); }
+.resultats a:hover, .resultats a.actif { background: var(--fond-clair); }
+.resultats strong { color: var(--nuit); }
+.resultats small { color: var(--texte-doux); font-size: 0.8rem; white-space: nowrap; }
+.resultats .aucun { padding: 12px; color: var(--texte-doux); font-size: 0.92rem; }
+
+/* La carte trouvée clignote un instant */
+.surligne { outline: 3px solid var(--achat); outline-offset: 4px; transition: outline-color 0.5s; }
+
+@media (max-width: 800px) {
+  .entete-contenu { gap: 10px; }
+  .recherche input { width: 140px; padding-left: 36px; }
+  .recherche input:focus { width: 170px; }
+  .recherche-icone { left: 11px; }
+  .resultats { position: fixed; top: 130px; left: 12px; right: 12px; width: auto; max-width: none; }
+  .logo { font-size: 1.3rem; }
+  .logo-icone { width: 32px; height: 32px; }
+}
+
+/* ---------- Étoiles et notes ---------- */
+.etoiles {
+  --note: 0;
+  position: relative;
+  display: inline-block;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  color: #d3d9e0;                 /* étoiles grises (vides) */
+}
+/* Les mêmes étoiles en doré, coupées à la largeur de la note : 4,3 sur 5 = 86 % de la largeur */
+.etoiles::before {
+  content: "★★★★★";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--note) / 5 * 100%);
+  overflow: hidden;
+  white-space: nowrap;
+  color: #d98e00;
+}
+.produit-note { display: flex; align-items: center; gap: 8px; margin: -6px 0 14px; font-size: 0.9rem; color: var(--texte-doux); }
+.lien-fiche { display: inline-block; margin-bottom: 20px; font-weight: 700; color: var(--nuit); }
+.lien-fiche:hover { color: var(--achat); }
+.produit-photo a { display: block; }
+.produit h3 a { text-decoration: none; color: inherit; }
+.produit h3 a:hover { color: var(--achat); }
+
+/* ---------- Fiche produit ---------- */
+.fiche { padding: 32px 0 80px; }
+.fiche-retour { display: inline-block; margin-bottom: 24px; font-weight: 600; text-decoration: none; color: var(--texte-doux); }
+.fiche-retour:hover { color: var(--achat); }
+.fiche-haut { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.fiche-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; background: var(--fond-clair); }
+.fiche-titre { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.2em; }
+.fiche-accroche { font-size: 1.15rem; color: var(--texte-doux); }
+.fiche-note { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; }
+.fiche-note a { color: var(--texte-doux); font-size: 0.95rem; }
+.fiche-prix { font-family: var(--police-titre); font-size: 2.6rem; font-weight: 800; color: var(--nuit); margin: 12px 0 18px; }
+.fiche-garanties { list-style: none; padding: 0; margin: 22px 0 0; color: var(--texte-doux); font-size: 0.95rem; }
+.fiche-garanties li { padding: 3px 0 3px 26px; position: relative; }
+.fiche-garanties li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); font-weight: 800; }
+.fiche-bloc { margin-top: 64px; }
+.fiche-bloc h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.fiche-colonnes { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+.fiche-texte p { color: var(--texte-doux); font-size: 1.05rem; }
+.fiche-table { width: 100%; border-collapse: collapse; }
+.fiche-table th, .fiche-table td { padding: 12px 0; border-bottom: 1px solid var(--bordure); text-align: left; font-weight: 500; }
+.fiche-table td { text-align: right; font-weight: 700; color: var(--nuit); }
+
+/* Fiche technique */
+.technique-grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; margin-top: 8px; }
+.technique-groupe { margin-top: 20px; }
+.technique-groupe h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.fiche-liens { margin: 14px 0 0; }
+.fiche-liens a { font-weight: 600; color: var(--nuit); }
+.fiche-liens a:hover { color: var(--achat); }
+.hero-montres strong { font-size: 0.95rem; }
+
+/* Avis */
+.avis-resume { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; background: var(--fond-clair); border-radius: 16px; padding: 28px; }
+.avis-moyenne { font-family: var(--police-titre); font-size: 3.4rem; font-weight: 800; line-height: 1.1; color: var(--nuit); }
+.avis-moyenne small { font-size: 1.1rem; color: var(--texte-doux); font-weight: 500; }
+.avis-barres { display: grid; gap: 8px; }
+.avis-barre { display: grid; grid-template-columns: 34px 1fr 28px; gap: 10px; align-items: center; font-size: 0.9rem; color: var(--texte-doux); }
+.avis-barre i { display: block; height: 8px; border-radius: 4px; background: #d3d9e0; overflow: hidden; }
+.avis-barre i b { display: block; height: 100%; background: #d98e00; }
+.avis-info { margin: 18px 0 0; padding: 12px 16px; border-left: 4px solid var(--achat); background: #fff6f1; color: var(--texte); font-size: 0.92rem; }
+.avis-liste { display: grid; gap: 0; margin-top: 8px; }
+.avis { padding: 22px 0; border-bottom: 1px solid var(--bordure); }
+.avis-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.avis-entete strong { color: var(--nuit); }
+.etiquette-avis { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--fond-clair); color: var(--texte-doux); }
+.etiquette-avis.vous { background: #e2f3ef; color: var(--vert); }
+.avis h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.avis p { margin: 0; color: var(--texte-doux); }
+
+.avis-form { margin-top: 32px; display: grid; gap: 6px; max-width: 560px; }
+.avis-form h3 { margin-bottom: 8px; }
+.avis-form label { font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+.avis-form input, .avis-form select, .avis-form textarea { font-family: inherit; font-size: 1rem; padding: 11px 13px; border: 1px solid var(--bordure); border-radius: 8px; background: white; width: 100%; }
+.avis-form textarea { min-height: 110px; resize: vertical; }
+.avis-form .btn { margin-top: 14px; justify-self: start; }
+
+.fiche-autres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+.fiche-autre { display: block; text-decoration: none; border: 1px solid var(--bordure); border-radius: 12px; padding: 18px; color: var(--texte); }
+.fiche-autre:hover { border-color: var(--nuit); }
+.fiche-autre strong { display: block; color: var(--nuit); font-family: var(--police-titre); font-size: 1.15rem; }
+.fiche-autre span { color: var(--texte-doux); font-size: 0.92rem; }
+
+@media (max-width: 800px) {
+  .fiche-haut, .fiche-colonnes, .avis-resume, .fiche-autres, .technique-grille { grid-template-columns: 1fr; gap: 28px; }
+  .fiche { padding-top: 20px; }
+}
+
+/* ---------- Assistant virtuel ---------- */
+.sr-seulement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.chat-bouton {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--police-texte);
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+  background: var(--nuit);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.chat-bouton:hover { background: #1b3a5e; }
+
+.chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 28;
+  width: min(380px, calc(100% - 24px));
+  height: min(560px, calc(100% - 40px));
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chat[hidden] { display: none; }
+
+.chat-entete { background: var(--nuit); color: white; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.chat-entete strong { display: block; font-family: var(--police-titre); font-size: 1.05rem; }
+.chat-entete span { font-size: 0.82rem; color: #c5d0de; }
+.chat-fermer { background: none; border: none; color: white; font-size: 1.8rem; line-height: 1.3; cursor: pointer; }
+
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--fond-clair); }
+.bulle { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 0.95rem; line-height: 1.5; white-space: pre-line; }
+.bulle-bot { background: white; border: 1px solid var(--bordure); align-self: flex-start; border-bottom-left-radius: 4px; }
+.bulle-moi { background: var(--nuit); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+.bulle-action { align-self: flex-start; font-family: var(--police-texte); font-weight: 700; font-size: 0.9rem; background: var(--achat); color: white; border: none; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+.bulle-action:hover { background: var(--achat-fonce); }
+
+/* Les trois petits points "en train d'écrire" */
+.ecrit { display: flex; gap: 5px; align-items: center; padding: 14px; }
+.ecrit i { width: 7px; height: 7px; border-radius: 50%; background: var(--texte-doux); opacity: 0.4; animation: point 1s infinite; }
+.ecrit i:nth-child(2) { animation-delay: 0.15s; }
+.ecrit i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes point { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 0; background: white; border-top: 1px solid var(--bordure); }
+.chat-suggestions:empty { display: none; }
+.suggestion { font-family: var(--police-texte); font-size: 0.85rem; background: white; color: var(--nuit); border: 1px solid var(--nuit); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.suggestion:hover { background: var(--fond-clair); }
+
+.chat-form { display: flex; gap: 8px; padding: 12px 16px; background: white; border-top: 1px solid var(--bordure); }
+.chat-form input { flex: 1; min-width: 0; font-family: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid var(--bordure); border-radius: 8px; }
+.chat-form .btn { padding: 10px 16px; }
+
+@media (max-width: 800px) {
+  .chat { right: 12px; bottom: 12px; }
+  .chat-bouton { right: 12px; bottom: 12px; padding: 12px 18px; }
+}
+
+/* ---------- Black Friday ---------- */
+.bf { background: #111418; color: white; font-size: 0.92rem; }
+.bf-contenu { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; padding-bottom: 10px; }
+.bf strong { letter-spacing: 0.08em; color: #ffb347; }
+.bf-compte { font-variant-numeric: tabular-nums; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); }
+
+/* Prix barré + prix promo */
+.prix-barre { font-family: var(--police-texte); font-size: 0.5em; font-weight: 500; color: var(--texte-doux); margin-right: 6px; }
+.prix-promo { color: var(--achat); }
+.tableau .prix-barre { font-size: 0.85em; color: #c5d0de; }
+.tableau .prix-promo { color: white; }
+
+/* Pastille de réduction sur les photos */
+.produit-photo, .fiche-photo { position: relative; }
+.badge-promo { position: absolute; top: 14px; right: 14px; z-index: 2; background: var(--achat); color: white; font-weight: 800; font-size: 0.95rem; padding: 6px 12px; border-radius: 8px; }
+.badge-promo[hidden] { display: none; }
+.mention-promo { margin: 28px 0 0; font-size: 0.85rem; color: var(--texte-doux); }
+.mention-promo[hidden] { display: none; }
+
+/* 6 montres : 3 colonnes sur grand écran */
+@media (min-width: 1000px) {
+  .produits { grid-template-columns: repeat(3, 1fr); }
+  .produit h3 { font-size: 1.5rem; }
+  .produit-prix { font-size: 2.2rem; }
+  .hero-montres { grid-template-columns: repeat(3, 1fr); max-width: 460px; }
+}
+@media (min-width: 801px) and (max-width: 999px) {
+  .hero-montres { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px) {
+  .hero-montres { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Mise en avant des montres ---------- */
+/* Les 4 montres dès le haut de page */
+.hero-montres { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 540px; }
+.hero-montres a { display: block; text-decoration: none; color: var(--texte); background: white; border: 1px solid var(--bordure); border-radius: 12px; padding: 8px 8px 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+.hero-montres a:hover { border-color: var(--nuit); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); }
+.hero-montres img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; background: var(--fond-clair); margin-bottom: 8px; }
+.hero-montres strong { display: block; color: var(--nuit); font-family: var(--police-titre); line-height: 1.3; }
+.hero-montres span { color: var(--texte-doux); font-size: 0.92rem; }
+
+/* Cartes produits : photos plus grandes, prix plus visible */
+.produit-photo .photo { max-height: 520px; }
+.produit-photo a { position: relative; }
+.produit h3 { font-size: 1.7rem; }
+.produit-prix { font-size: 2.6rem; }
+
+/* Bouton "Voir la montre" qui apparaît sur la photo au survol */
+@media (hover: hover) {
+  .produit-photo a::after {
+    content: "Voir la montre";
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 12px);
+    opacity: 0;
+    background: white;
+    color: var(--nuit);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .produit-photo a:hover::after { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 800px) {
+  .hero-montres { gap: 8px; }
+  .hero-montres a { padding: 6px 6px 10px; }
+  .hero-montres strong { font-size: 0.9rem; }
+  .hero-montres span { font-size: 0.82rem; }
+}
+
+/* ---------- Animations d'apparition et de mouvement ---------- */
+
+/* Barre de progression de lecture */
+.progression { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--achat); transform: scaleX(0); transform-origin: left; z-index: 60; }
+
+/* En-tête : il se réduit et prend une ombre quand on descend dans la page */
+.entete { transition: box-shadow 0.3s; }
+.entete-contenu { transition: height 0.3s ease; }
+.entete.defile { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); }
+.entete.defile .entete-contenu { height: 58px; }
+
+/* Décor derrière la photo du haut : un grand bloc bleu nuit décalé, pour donner de la profondeur */
+.heros-visuel { position: relative; }
+.heros-visuel::before {
+  content: "";
+  position: absolute;
+  inset: 8% -5% -5% 12%;
+  background: var(--nuit);
+  border-radius: 20px;
+  opacity: 0.1;
+}
+.heros-photo { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* La photo du haut flotte doucement en continu */
+  .heros-visuel { animation: flotte 6s ease-in-out infinite alternate; }
+  @keyframes flotte { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+
+  /* Les éléments du haut de page arrivent un par un quand on ferme l'écran d'accueil */
+  .heros.entree .heros-texte > * { animation: monte 0.8s ease both; }
+  .heros.entree .heros-texte > *:nth-child(2) { animation-delay: 0.12s; }
+  .heros.entree .heros-texte > *:nth-child(3) { animation-delay: 0.24s; }
+  .heros.entree .heros-texte > *:nth-child(4) { animation-delay: 0.36s; }
+  .heros.entree .heros-photo { animation: apparait 1.2s ease both 0.2s; }
+
+  /* Apparition au défilement : le script ajoute la classe "reveal" puis "visible" */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Le compteur du panier "rebondit" quand on ajoute une montre */
+  .pastille.bump { animation: rebond 0.45s ease; }
+  @keyframes rebond { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+  /* Le badge "Le plus choisi" brille de temps en temps */
+  .badge { overflow: hidden; }
+  .badge::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    animation: brille 4s ease-in-out infinite;
+  }
+  @keyframes brille { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+  /* Pastille de la montre dessinée sur l'appli : le repère de carte pulse */
+  .appli-img { animation: flotte 7s ease-in-out infinite alternate; }
+}
+
+/* ---------- Animations avancées (sobres et cohérentes : même courbe, mêmes durées) ---------- */
+
+/* Bandeau défilant des engagements */
+.ticker { overflow: hidden; padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-piste { display: flex; width: max-content; }
+.ticker-groupe { display: flex; gap: 44px; padding: 0 22px; margin: 0; list-style: none; white-space: nowrap; font-weight: 600; color: var(--nuit); }
+.ticker-groupe li { display: flex; align-items: center; gap: 44px; }
+.ticker-groupe li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--achat); }
+
+/* FAQ : l'icône + devient × quand la question est ouverte */
+summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.6rem; font-weight: 400; line-height: 1; color: var(--achat); transition: transform 0.3s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+
+/* Trait orange sous les titres de section */
+.section h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--achat); margin-top: 14px; transform-origin: left; }
+
+/* Les mots du grand titre sont découpés par le script : chacun monte depuis un masque */
+.mot { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-piste { animation: defilement 36s linear infinite; }
+  .ticker:hover .ticker-piste { animation-play-state: paused; }       /* pause au survol */
+  @keyframes defilement { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Grand titre : les mots montent l'un après l'autre */
+  .heros.entree .heros-texte > h1 { animation: none; }
+  .heros.entree .mot > span { display: inline-block; animation: mot-monte 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes mot-monte { from { transform: translateY(105%); } to { transform: none; } }
+
+  /* Photo / vidéo du haut : elle se dévoile de haut en bas */
+  .heros.entree .heros-photo { animation: revele 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.25s; }
+  @keyframes revele { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+  /* Petit rebond du bouton de discussion, une seule fois */
+  .chat-bouton.salut { animation: salut 0.9s ease; }
+  @keyframes salut { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px); } 60% { transform: translateY(0); } 80% { transform: translateY(-5px); } }
+}
+
+/* Flèche qui apparaît sur les boutons-liens au survol */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.btn::after { content: "→"; display: inline-block; width: 0; opacity: 0; overflow: hidden; vertical-align: top; transform: translateX(-6px); transition: width 0.25s ease, opacity 0.25s ease, transform 0.25s ease, margin 0.25s ease; }
+  a.btn:hover::after { width: 1.1em; opacity: 1; transform: none; margin-left: 8px; }
+}
+
+/* Animations liées au défilement (navigateurs récents) : tout bouge en fonction de la position dans la page */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section h2::after { animation: trait linear both; animation-timeline: view(); animation-range: entry 15% cover 35%; }
+    @keyframes trait { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* Les photos produits glissent légèrement quand on fait défiler (effet de profondeur) */
+    .produit-photo .photo { scale: 1.12; animation: parallaxe linear both; animation-timeline: view(); }
+    @keyframes parallaxe { from { translate: 0 -5%; } to { translate: 0 5%; } }
+    .produit:hover .photo { transform: none; scale: 1.18; }
+  }
+}
+
+/* ---------- Animations au passage de la souris ----------
+   Elles ne s'activent que si l'appareil a une vraie souris (pas sur téléphone)
+   et si le visiteur n'a pas demandé de réduire les animations. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  /* Liens du menu : un trait orange se dessine sous le lien */
+  .menu a { position: relative; padding: 4px 0; }
+  .menu a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--achat);
+    transform: scaleX(0);              /* trait de largeur 0 au départ */
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .menu a:hover::after { transform: scaleX(1); }
+
+  /* Logo : l'icône fait un petit saut */
+  .logo-icone { transition: transform 0.3s ease; }
+  .logo:hover .logo-icone { transform: rotate(-10deg) scale(1.1); }
+
+  /* Boutons : ils se soulèvent un peu */
+  .btn, .btn-panier { transition: background-color 0.15s, transform 0.2s, box-shadow 0.2s; }
+  .btn:hover, .btn-panier:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
+  .btn:active, .btn-panier:active { transform: translateY(0); box-shadow: none; }
+
+  /* Cartes produits : elles montent, l'ombre grandit, la photo zoome doucement */
+  .produit { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .produit:hover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(0, 0, 0, 0.18); }
+  .produit-photo { overflow: hidden; }
+  .produit-photo .photo { transition: transform 0.6s ease; }
+  .produit:hover .photo { transform: scale(1.06); }
+
+  /* Formules (montre seule / avec forfait) */
+  .offre { transition: border-color 0.2s, background-color 0.2s, transform 0.2s; }
+  .offre:hover { border-color: var(--nuit); transform: translateX(4px); }
+
+  /* Les 4 cartes "moments" et les fonctions de l'appli */
+  .carte-texte { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s; }
+  .carte-texte:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12); border-color: var(--vert); }
+  .fonctions li { transition: transform 0.25s ease, border-color 0.25s; }
+  .fonctions li:hover { transform: translateX(8px); border-left-color: var(--achat); }
+
+  /* Bandeau de réassurance */
+  .reassurance-grille > div { transition: transform 0.25s ease; }
+  .reassurance-grille > div:hover { transform: translateY(-4px); }
+
+  /* Téléphone de l'appli : il se redresse */
+  .appli-img { transition: transform 0.4s ease; }
+  .appli-img:hover { transform: rotate(-2deg) scale(1.03); }
+
+  /* Tableau : la ligne survolée se met en couleur */
+  .tableau tbody tr { transition: background-color 0.2s; }
+  .tableau tbody tr:hover { background: var(--fond-clair); }
+
+  /* Questions : la question change de couleur */
+  summary { transition: color 0.2s; }
+  summary:hover { color: var(--achat); }
+
+  /* Pied de page */
+  .pied a { transition: color 0.2s, padding-left 0.2s; }
+  .pied a:hover { color: white; padding-left: 6px; }
+
+  /* Photo du haut : léger effet 3D qui suit la souris (réglé par script.js) */
+  .heros-photo { transition: transform 0.15s ease-out, box-shadow 0.3s; will-change: transform; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25); }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 800px) {
+  .menu { display: none; }
+  .annonce-droite { display: none; }
+  .heros-contenu, .forfait { grid-template-columns: 1fr; gap: 28px; }
+  .reassurance-grille { grid-template-columns: 1fr 1fr; }
+  .produits, .trois, .pied-contenu { grid-template-columns: 1fr; }
+  .section { padding: 60px 0; }
+  .heros { padding: 40px 0 56px; }
+  .appli { grid-template-columns: 1fr; gap: 32px; }
+  .quatre { grid-template-columns: 1fr; }
+  .accueil-contenu { grid-template-columns: 1fr; gap: 24px; }
+  .accueil-images { order: -1; }
+  .accueil-photo { max-width: 240px; aspect-ratio: 1 / 1; }
+}
+
+
+/* ---------- Animations supplémentaires ---------- */
+
+/* Balise GPS qui pulse sur la photo du haut */
+.balise { position: absolute; left: -22px; bottom: 14%; z-index: 3; display: flex; align-items: center; gap: 10px; }
+.balise-point { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--achat); border: 3px solid white; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.balise-onde { position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--achat); opacity: 0; }
+.balise-etiquette { background: white; color: var(--nuit); font-weight: 700; font-size: 0.85rem; padding: 7px 12px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+@media (max-width: 800px) { .balise { left: 8px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .balise-onde { animation: onde 2.4s ease-out infinite; }
+  .balise-onde:nth-child(2) { animation-delay: 1.2s; }
+  @keyframes onde { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(4.2); opacity: 0; } }
+  .balise-etiquette { animation: flotte 3.5s ease-in-out infinite alternate; }
+
+  /* Boutons d'achat : un reflet traverse le bouton de temps en temps */
+  .btn-principal { position: relative; overflow: hidden; }
+  .btn-principal::before { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-18deg); animation: reflet 5s ease-in-out infinite; pointer-events: none; }
+  @keyframes reflet { 0%, 70% { left: -80%; } 100% { left: 140%; } }
+
+  /* Pastille de réduction : petit battement */
+  .badge-promo { animation: battement 2.6s ease-in-out infinite; }
+  @keyframes battement { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+  /* Bandeau Black Friday : le texte brille doucement */
+  .bf strong { animation: lueur 2.4s ease-in-out infinite alternate; }
+  @keyframes lueur { from { opacity: 0.75; } to { opacity: 1; } }
+
+  /* Icône du panier : elle se balance quand il contient des montres */
+  .btn-panier:has(.pastille:not(:empty)) .pastille { transition: transform 0.2s; }
+
+  /* Puces vertes des listes : elles apparaissent en rebondissant */
+  .liste-points li::before, .points-heros li::before { display: inline-block; animation: coche 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  @keyframes coche { from { transform: scale(0); } to { transform: scale(1); } }
+}
+
+/* Lumière qui suit la souris sur les cartes */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .produit, .carte-texte { --mx: 50%; --my: 50%; }
+  .produit::after, .carte-texte { background-image: radial-gradient(260px circle at var(--mx) var(--my), rgba(194, 65, 12, 0.07), transparent 60%); }
+  .produit::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 0.3s; }
+  .produit:hover::after { opacity: 1; }
+}
+
+
+/* ---------- Style "grande marque" : texte qui s'allume, chiffres, décor mouvant ---------- */
+.manifeste { padding: 110px 0; background: white; }
+.manifeste-texte { font-family: var(--police-titre); font-weight: 800; font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--nuit); margin: 0; }
+.manifeste-texte .m { opacity: 0.18; transition: opacity 0.25s linear; }
+.manifeste-texte .m.on { opacity: 1; }
+
+.chiffres { background: var(--nuit); color: white; padding: 56px 0; }
+.chiffres-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.chiffres strong { display: block; font-family: var(--police-titre); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.chiffres span { color: #c5d0de; }
+.chiffres strong span { color: white; }
+@media (max-width: 800px) { .chiffres-grille { grid-template-columns: 1fr 1fr; } .manifeste { padding: 64px 0; } }
+
+/* Décor du haut : des formes douces qui dérivent lentement */
+.heros { position: relative; overflow: hidden; }
+.heros::before, .heros::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; filter: blur(60px); }
+.heros::before { width: 420px; height: 420px; left: -120px; top: -140px; background: rgba(194, 65, 12, 0.12); }
+.heros::after { width: 480px; height: 480px; right: -140px; bottom: -180px; background: rgba(18, 38, 63, 0.14); }
+.heros-contenu { position: relative; z-index: 1; }
+.heros-texte { will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .heros::before { animation: derive 14s ease-in-out infinite alternate; }
+  .heros::after { animation: derive 18s ease-in-out infinite alternate-reverse; }
+  @keyframes derive { from { transform: translate(0, 0) scale(1); } to { transform: translate(90px, 60px) scale(1.2); } }
+
+  /* Titres de section : léger zoom d'entrée */
+  .section h2.reveal { transform: translateY(32px) scale(0.96); }
+
+  /* Les prix des cartes "sautent" quand ils changent (promo, formule) */
+  .produit-prix { transition: transform 0.2s; }
+  .produit:hover .produit-prix { transform: scale(1.06); transform-origin: left; }
+}
+
+
+/* ---------- Animations partout ---------- */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* À l'ouverture : la barre noire et l'en-tête descendent */
+  .bf, .annonce { animation: descend 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .entete { animation: descend 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.1s; }
+  @keyframes descend { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+  .menu a { animation: monte 0.7s ease both; }
+  .menu a:nth-child(2) { animation-delay: 0.1s; }
+  .menu a:nth-child(3) { animation-delay: 0.2s; }
+
+  /* Logo : l'icône respire, le mot "loc" change doucement d'intensité */
+  .logo-icone { animation: respire 4s ease-in-out infinite; }
+  @keyframes respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+  /* Petites vignettes des montres du haut : elles flottent chacune à leur rythme */
+  .hero-montres li { animation: flotte 3.4s ease-in-out infinite alternate; }
+  .hero-montres li:nth-child(2) { animation-delay: 0.4s; animation-duration: 3.8s; }
+  .hero-montres li:nth-child(3) { animation-delay: 0.8s; animation-duration: 3.1s; }
+  .hero-montres li:nth-child(4) { animation-delay: 0.2s; animation-duration: 4s; }
+  .hero-montres li:nth-child(5) { animation-delay: 0.6s; animation-duration: 3.5s; }
+  .hero-montres li:nth-child(6) { animation-delay: 1s; animation-duration: 3.7s; }
+
+  /* Deuxième ligne du bandeau défilant : elle va dans l'autre sens */
+  .ticker-piste { animation-duration: 28s; }
+
+  /* Étoiles : elles scintillent */
+  .etoiles::before { animation: scintille 3s ease-in-out infinite; }
+  @keyframes scintille { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+
+  /* Photos produits : elles flottent doucement */
+  .produit-vedette .badge { animation: battement 2.2s ease-in-out infinite; }
+
+  /* Réponses de la FAQ : elles se déplient en douceur */
+  details[open] > p, details[open] > div { animation: deplie 0.35s ease both; }
+  @keyframes deplie { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+  /* Tiroir du panier : les lignes arrivent l'une après l'autre */
+  .ligne { animation: monte 0.45s ease both; }
+  .ligne:nth-child(2) { animation-delay: 0.06s; }
+  .ligne:nth-child(3) { animation-delay: 0.12s; }
+
+  /* Bouton de discussion : onde douce en continu */
+  .chat-bouton { animation: onde-chat 2.8s ease-out infinite; }
+  @keyframes onde-chat { 0% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(18, 38, 63, 0.45); } 70%, 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 16px rgba(18, 38, 63, 0); } }
+
+  /* Image de l'appli : elle se redresse en défilant */
+  .appli-img { animation: flotte 7s ease-in-out infinite alternate; }
+
+  /* Effet d'onde au clic sur les boutons */
+  .onde-clic { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.45); transform: scale(0); animation: clic 0.6s ease-out forwards; pointer-events: none; }
+  @keyframes clic { to { transform: scale(4); opacity: 0; } }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Cartes produits : elles arrivent en glissant selon leur colonne */
+    .produit:nth-child(3n+1) { animation: entre-gauche linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .produit:nth-child(3n) { animation: entre-droite linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes entre-gauche { from { translate: -40px 20px; opacity: 0.2; } to { translate: 0 0; opacity: 1; } }
+    @keyframes entre-droite { from { translate: 40px 20px; opacity: 0.2; } to { translate: 0 0; opacity: 1; } }
+
+    /* L'image de l'appli tourne légèrement pendant le défilement */
+    .appli-img { animation: tourne linear both; animation-timeline: view(); }
+    @keyframes tourne { from { rotate: -6deg; scale: 0.92; } 50% { rotate: 0deg; scale: 1; } to { rotate: 4deg; scale: 0.96; } }
+  }
+}
+
+
+/* ---------- Téléphone de l'appli : il bouge, s'incline avec la souris, notifications autour ---------- */
+.appli-scene { position: relative; width: 100%; max-width: 320px; margin: 0 auto; perspective: 900px; transition: transform 0.2s ease-out; transform-style: preserve-3d; }
+.appli-scene .appli-img { max-width: 100%; }
+.notif { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; background: white; border: 1px solid var(--bordure); border-radius: 14px; padding: 10px 14px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); font-size: 0.82rem; line-height: 1.3; color: var(--texte-doux); white-space: nowrap; opacity: 0; }
+.notif i { width: 28px; height: 28px; border-radius: 50%; background: var(--vert); flex: none; position: relative; }
+.notif i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: white; }
+.notif strong { display: block; color: var(--nuit); font-size: 0.9rem; }
+.n1 { right: -36px; top: 16%; }
+.n2 { left: -44px; top: 48%; }
+.n3 { right: -28px; bottom: 12%; }
+@media (max-width: 800px) { .n1 { right: 0; } .n2 { left: 0; } .n3 { right: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .notif { animation: notif 12s ease-in-out infinite; }
+  .n2 { animation-delay: 4s; }
+  .n3 { animation-delay: 8s; }
+  @keyframes notif {
+    0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+    5%, 28% { opacity: 1; transform: none; }
+    34%, 100% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .n1 { opacity: 1; } }
+
+/* ---------- Fiche produit : arrivée en douceur ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fiche:not([hidden]) .fiche-haut > * { animation: monte 0.7s ease both; }
+  .fiche:not([hidden]) .fiche-haut > *:nth-child(2) { animation-delay: 0.12s; }
+  .fiche:not([hidden]) .fiche-photo img { animation: zoom-entree 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes zoom-entree { from { transform: scale(1.08); opacity: 0; } to { transform: none; opacity: 1; } }
+  .fiche:not([hidden]) .fiche-table tr, .fiche:not([hidden]) .technique-groupe { animation: monte 0.5s ease both; }
+  .fiche:not([hidden]) .fiche-table tr:nth-child(2) { animation-delay: 0.08s; }
+  .fiche:not([hidden]) .fiche-table tr:nth-child(3) { animation-delay: 0.16s; }
+  .fiche:not([hidden]) .fiche-table tr:nth-child(4) { animation-delay: 0.24s; }
+  .fiche:not([hidden]) .fiche-table tr:nth-child(5) { animation-delay: 0.32s; }
+
+  /* Résultats de recherche : ils arrivent un par un */
+  .resultats li { animation: monte 0.3s ease both; }
+  .resultats li:nth-child(2) { animation-delay: 0.05s; }
+  .resultats li:nth-child(3) { animation-delay: 0.1s; }
+  .resultats li:nth-child(4) { animation-delay: 0.15s; }
+
+  /* Pied de page : les colonnes se lèvent */
+  .pied-contenu > div { animation: monte 0.8s ease both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
+}
+
+
+/* Le téléphone bouge en continu : il flotte et se balance (propriétés "translate" et "rotate",
+   donc sans gêner l'inclinaison à la souris qui utilise "transform") */
+@media (prefers-reduced-motion: no-preference) {
+  .appli-scene { animation: balance-tel 5s ease-in-out infinite alternate; }
+  @keyframes balance-tel {
+    0%   { translate: 0 0;      rotate: -2.5deg; }
+    50%  { translate: 6px -12px; rotate: 0deg; }
+    100% { translate: 0 -22px;  rotate: 2.5deg; }
+  }
+}
+
+
+/* ---------- Garanties (mise en confiance) ---------- */
+.garanties { background: white; border-bottom: 1px solid var(--bordure); padding: 34px 0 22px; }
+.garanties-grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.garanties-grille li { display: flex; gap: 14px; align-items: flex-start; }
+.garanties-grille svg { flex: none; width: 46px; height: 46px; padding: 10px; border-radius: 12px; background: var(--fond-clair); color: var(--nuit); transition: background-color 0.25s, color 0.25s, transform 0.25s; }
+.garanties-grille strong { display: block; color: var(--nuit); font-family: var(--police-titre); line-height: 1.3; }
+.garanties-grille span { display: block; font-size: 0.88rem; color: var(--texte-doux); line-height: 1.4; margin-top: 2px; }
+.garanties-note { margin: 18px 0 0; }
+.tiroir-confiance { text-align: center; margin: 12px 0 0; }
+@media (max-width: 1000px) { .garanties-grille { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .garanties-grille { grid-template-columns: 1fr; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .garanties-grille li:hover svg { background: var(--nuit); color: white; transform: translateY(-3px) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garanties-grille li { animation: monte 0.7s ease both; }
+  .garanties-grille li:nth-child(2) { animation-delay: 0.1s; }
+  .garanties-grille li:nth-child(3) { animation-delay: 0.2s; }
+  .garanties-grille li:nth-child(4) { animation-delay: 0.3s; }
+}
+
+.garanties-grille a { color: var(--nuit); font-weight: 700; }
+.garanties-grille a:hover { color: var(--achat); }
+
+
+/* ---------- Étapes de la commande ---------- */
+.etapes { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; counter-reset: etape; }
+.etapes::before { content: ""; position: absolute; left: 22px; right: 22px; top: 22px; height: 2px; background: var(--bordure); }
+.etapes li { position: relative; }
+.etape-num { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--nuit); color: white; font-family: var(--police-titre); font-weight: 800; font-size: 1.1rem; margin-bottom: 14px; border: 4px solid white; box-sizing: content-box; margin-left: -4px; }
+.etapes h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.etapes p { color: var(--texte-doux); font-size: 0.95rem; margin: 0; }
+@media (max-width: 800px) {
+  .etapes { grid-template-columns: 1fr; }
+  .etapes::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; }
+  .etapes li { padding-left: 64px; }
+  .etape-num { position: absolute; left: 0; top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .etapes::before { transform-origin: left; animation: trait-etapes linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  @keyframes trait-etapes { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .etape-num { transition: transform 0.25s ease; }
+  .etapes li:hover .etape-num { transform: scale(1.12); }
+}
+
+/* Petite ligne de confiance sous chaque montre */
+.produit-confiance { margin: 14px 0 0; font-size: 0.85rem; color: var(--texte-doux); }
+.produit-confiance::before { content: "✓ "; color: var(--vert); font-weight: 800; }
+
+/* Rangée de confiance dans le pied de page */
+.pied-confiance { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.9rem; color: white; }
+.pied-confiance span::before { content: "✓ "; color: #7fd0b3; font-weight: 800; }
+
+
+/* ---------- Accessoires ---------- */
+.accessoires-titre { margin: 40px 0 16px; font-size: 1.3rem; }
+.accessoires { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.accessoire { background: white; border: 1px solid var(--bordure); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.accessoire-photo { background: var(--fond-clair); overflow: hidden; }
+.accessoire-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.accessoire-infos { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.accessoire h3 { font-size: 1rem; margin: 0; }
+.accessoire-prix { font-family: var(--police-titre); font-weight: 800; font-size: 1.4rem; color: var(--nuit); margin: 0; }
+.accessoire .btn { margin-top: auto; padding: 10px 12px; font-size: 0.9rem; }
+@media (max-width: 1100px) { .accessoires { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .accessoires { grid-template-columns: repeat(2, 1fr); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .accessoire { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .accessoire:hover { transform: translateY(-6px); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.15); }
+  .accessoire-photo img { transition: transform 0.5s ease; }
+  .accessoire:hover .accessoire-photo img { transform: scale(1.08) rotate(-2deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accessoire { animation: monte 0.6s ease both; }
+  .accessoire:nth-child(2) { animation-delay: 0.06s; } .accessoire:nth-child(3) { animation-delay: 0.12s; }
+  .accessoire:nth-child(4) { animation-delay: 0.18s; } .accessoire:nth-child(5) { animation-delay: 0.24s; } .accessoire:nth-child(6) { animation-delay: 0.3s; }
+}
+
+
+/* ---------- Suggestions d'accessoires dans le panier ---------- */
+.tiroir-acc { margin: 18px 0 8px; padding: 16px; background: var(--fond-clair); border-radius: 12px; }
+.tiroir-acc h2 { font-size: 1.1rem; margin: 0 0 4px; }
+.tiroir-acc h3 { font-size: 0.9rem; margin: 12px 0 8px; color: var(--texte-doux); font-weight: 600; }
+.acc-liste { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 10px; overflow-x: auto; }
+.acc-liste button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; padding: 8px 6px; background: white; border: 1px solid var(--bordure); border-radius: 10px; cursor: pointer; font-family: var(--police-texte); font-size: 0.78rem; color: var(--texte); }
+.acc-liste img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; }
+.acc-liste strong { color: var(--nuit); font-size: 0.82rem; }
+@media (hover: hover) { .acc-liste button:hover { border-color: var(--nuit); } }
+@media (prefers-reduced-motion: no-preference) {
+  .tiroir-acc:not([hidden]) { animation: monte 0.5s ease both 0.2s; }
+}
+
+
+/* ---------- Fiche accessoire : choix de la couleur ---------- */
+.accessoire h3 a { text-decoration: none; color: inherit; }
+.accessoire h3 a:hover { color: var(--achat); }
+.accessoire-photo a { display: block; }
+.pastilles-couleur { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.pastille-couleur { position: relative; display: block; cursor: pointer; }
+.pastille-couleur input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.pastille-couleur span { display: block; width: 42px; height: 42px; border-radius: 50%; border: 3px solid white; outline: 2px solid var(--bordure); transition: transform 0.2s, outline-color 0.2s; }
+.pastille-couleur input:checked + span { outline-color: var(--nuit); transform: scale(1.1); }
+.pastille-couleur input:focus-visible + span { outline: 3px solid var(--achat); }
+.pastille-couleur em { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); font-style: normal; font-size: 0.75rem; white-space: nowrap; color: var(--texte-doux); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.pastille-couleur:hover em { opacity: 1; }
+.pastilles-couleur { margin-bottom: 24px; }
+
+
+/* Ventes et date de mise en vente */
+.fiche-infos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 4px 0 8px; font-size: 0.92rem; color: var(--texte-doux); }
+.fiche-infos strong { color: var(--nuit); }
+.fiche-infos em { font-style: normal; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--fond-clair); }
+
+
+/* ---------- Autres produits : badge "Nouveau" et animations ---------- */
+.accessoires-5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1100px) { .accessoires-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .accessoires-5 { grid-template-columns: repeat(2, 1fr); } }
+.badge-nouveau { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--achat); color: white; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Les photos des accessoires flottent doucement, chacune à son rythme */
+  .accessoire-photo img { animation: flotte-photo 4.5s ease-in-out infinite alternate; }
+  .accessoire:nth-child(2n) .accessoire-photo img { animation-duration: 5.2s; animation-delay: 0.4s; }
+  .accessoire:nth-child(3n) .accessoire-photo img { animation-duration: 3.8s; animation-delay: 0.8s; }
+  @keyframes flotte-photo { from { translate: 0 0; } to { translate: 0 -6px; } }
+  /* Le badge "Nouveau" brille */
+  .badge-nouveau::after { content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); animation: brille 3.2s ease-in-out infinite; }
+  /* Le prix grossit un peu au survol de la carte */
+  .accessoire-prix { transition: transform 0.25s ease; transform-origin: left; }
+  .accessoire:hover .accessoire-prix { transform: scale(1.12); }
+}
+
+.accessoires-2 { grid-template-columns: repeat(2, minmax(0, 220px)); }
+
+
+/* ---------- Choix de la couleur des montres ---------- */
+.couleurs-montre .pastilles-couleur { gap: 10px; margin-bottom: 18px; }
+.couleurs-montre .pastille-couleur span, .fiche .pastille-couleur span { width: 34px; height: 34px; }
+.pastille-couleur .standard { background: conic-gradient(#ffffff, #cfd6de, #8a949f, #ffffff); }
+.couleurs-montre legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+
+
+/* ---------- Atelier : coque personnalisée ---------- */
+.perso { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
+.perso-image { background: var(--fond-clair); border-radius: 16px; overflow: hidden; border: 1px solid var(--bordure); }
+.perso-image svg { display: block; width: 100%; height: auto; }
+.perso-resume { text-align: center; margin: 12px 0 0; font-weight: 700; color: var(--nuit); }
+.perso-form fieldset { border: none; padding: 0; margin: 0 0 24px; }
+.perso-form legend { font-weight: 700; margin-bottom: 10px; padding: 0; }
+.perso-form .pastilles-couleur { margin-bottom: 30px; }
+.perso-motifs { display: flex; flex-wrap: wrap; gap: 10px; }
+.perso-motif { position: relative; cursor: pointer; }
+.perso-motif input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.perso-motif svg, .perso-motif .motif-aucun { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 16px; border: 1px solid var(--bordure); border-radius: 12px; background: white; color: var(--nuit); transition: border-color 0.2s, background-color 0.2s, transform 0.2s; box-sizing: border-box; font-size: 1.4rem; }
+.perso-motif input:checked + svg, .perso-motif input:checked + .motif-aucun { border-color: var(--nuit); background: var(--fond-clair); transform: translateY(-3px); }
+.perso-motif input:focus-visible + svg, .perso-motif input:focus-visible + .motif-aucun { outline: 3px solid var(--achat); }
+.perso-motif em { display: block; text-align: center; font-style: normal; font-size: 0.78rem; color: var(--texte-doux); margin-top: 4px; }
+.perso-champ label { display: block; font-weight: 700; margin-bottom: 8px; }
+.perso-champ input { width: 100%; max-width: 360px; padding: 12px 14px; font-size: 1.1rem; font-family: inherit; border: 1px solid var(--bordure); border-radius: 8px; }
+.perso-prix { margin: 20px 0 14px; font-size: 1.1rem; }
+.perso-prix strong { font-family: var(--police-titre); font-size: 1.6rem; color: var(--nuit); }
+.perso-form .btn { max-width: 360px; }
+@media (max-width: 800px) { .perso { grid-template-columns: 1fr; gap: 28px; } .perso-apercu { max-width: 320px; margin: 0 auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  .perso-image.pop svg { animation: perso-pop 0.35s ease; }
+  @keyframes perso-pop { from { transform: scale(0.96); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  .perso-apercu { animation: flotte 5s ease-in-out infinite alternate; }
+}
+
+
+/* ---------- Animations au passage de la souris (suite) ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  /* Photo des montres : un reflet blanc traverse la photo */
+  .produit-photo, .accessoire-photo, .fiche-photo { position: relative; overflow: hidden; }
+  .produit-photo::before, .accessoire-photo::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: 2; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-18deg); pointer-events: none; }
+  .produit:hover .produit-photo::before, .accessoire:hover .accessoire-photo::before { animation: passage 0.9s ease; }
+  @keyframes passage { from { left: -60%; } to { left: 130%; } }
+
+  /* Pastilles de couleur : elles rebondissent */
+  .pastille-couleur span { transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), outline-color 0.2s; }
+  .pastille-couleur:hover span { transform: scale(1.25) rotate(8deg); }
+  .pastille-couleur input:checked:hover + span { transform: scale(1.3); }
+
+  /* Motifs de la coque personnalisée : l'icône tourne et grossit */
+  .perso-motif svg { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), border-color 0.2s, background-color 0.2s; }
+  .perso-motif:hover svg { transform: translateY(-4px) rotate(14deg) scale(1.12); border-color: var(--nuit); }
+
+  /* Boutons secondaires : le fond se remplit de gauche à droite */
+  .btn-secondaire { background-image: linear-gradient(var(--nuit), var(--nuit)); background-repeat: no-repeat; background-size: 0% 100%; background-position: left; transition: background-size 0.35s ease, color 0.35s ease, transform 0.2s, box-shadow 0.2s; }
+  .btn-secondaire:hover { background-size: 100% 100%; color: white; }
+
+  /* Boutons principaux : léger agrandissement du texte */
+  .btn-principal:hover { letter-spacing: 0.01em; }
+
+  /* Questions : la question glisse vers la droite */
+  summary { transition: color 0.2s, padding-left 0.25s ease; }
+  summary:hover { padding-left: 10px; }
+
+  /* Tableau comparatif : la cellule survolée grossit */
+  .tableau td { transition: background-color 0.2s, transform 0.2s, font-weight 0.2s; }
+  .tableau td:hover { background: #fff1ea; transform: scale(1.06); font-weight: 700; position: relative; }
+
+  /* Bandeau de garanties et étapes */
+  .garanties-grille li { transition: transform 0.25s ease; }
+  .garanties-grille li:hover { transform: translateY(-4px); }
+  .etapes li { transition: transform 0.25s ease; }
+  .etapes li:hover { transform: translateY(-5px); }
+
+  /* Bouton de discussion : il grossit et l'icône se balance */
+  .chat-bouton { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s; }
+  .chat-bouton:hover { transform: scale(1.08) translateY(-3px); }
+  .chat-bouton:hover svg { animation: balance-icone 0.6s ease; }
+  @keyframes balance-icone { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
+  /* Panier : le bouton se balance */
+  .btn-panier:hover .pastille { animation: rebond 0.45s ease; }
+
+  /* Étoiles : elles scintillent plus fort */
+  .fiche-note:hover .etoiles, .produit-note:hover .etoiles { filter: brightness(1.3) saturate(1.3); transform: scale(1.06); transform-origin: left; transition: transform 0.2s; }
+
+  /* Pastilles de réduction et badges : petit tour */
+  .badge-promo, .badge, .badge-nouveau { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .produit:hover .badge-promo, .produit:hover .badge { transform: rotate(-6deg) scale(1.1); }
+
+  /* Notifications autour du téléphone et téléphone lui-même */
+  .appli-scene:hover .notif { box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24); }
+  .appli-scene:hover .appli-img { filter: saturate(1.15); }
+
+  /* Pied de page : la rangée de confiance */
+  .pied-confiance span { transition: transform 0.2s; }
+  .pied-confiance span:hover { transform: translateY(-3px); }
+
+  /* Barre de recherche : elle s'élargit et se soulève */
+  .recherche input { transition: width 0.25s ease, background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .recherche input:hover { border-color: var(--nuit); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
+
+  /* Lignes du panier et suggestions */
+  .acc-liste button { transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .acc-liste button:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14); }
+  .ligne { transition: background-color 0.2s; }
+  .ligne:hover { background: var(--fond-clair); }
+
+  /* Cartes "autres montres" et "à associer" */
+  .fiche-autre { transition: transform 0.25s ease, border-color 0.2s, box-shadow 0.25s; }
+  .fiche-autre:hover { transform: translateY(-6px); box-shadow: 0 16px 28px rgba(0, 0, 0, 0.14); }
+
+  /* Taches de couleur du haut : elles suivent la souris (valeurs réglées par script.js) */
+  .heros::before { translate: calc(var(--px, 0) * 40px) calc(var(--py, 0) * 30px); }
+  .heros::after { translate: calc(var(--px, 0) * -50px) calc(var(--py, 0) * -35px); }
+}
+
+
+/* ---------- Galerie d'images des fiches produit ---------- */
+.galerie { position: relative; border-radius: 16px; overflow: hidden; background: var(--fond-clair); }
+.galerie-piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.galerie-piste::-webkit-scrollbar { display: none; }
+.galerie-slide { flex: 0 0 100%; scroll-snap-align: center; }
+.galerie .galerie-slide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; display: block; background: var(--fond-clair); }
+.galerie-fleche { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: none; background: white; color: var(--nuit); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22); z-index: 3; transition: transform 0.2s, opacity 0.2s; padding: 0 0 4px; }
+.galerie-prec { left: 12px; } .galerie-suiv { right: 12px; }
+.galerie-fleche:disabled { opacity: 0; pointer-events: none; }
+.galerie-points { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; z-index: 3; }
+.galerie-point { width: 10px; height: 10px; border-radius: 999px; border: none; padding: 0; background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); cursor: pointer; transition: width 0.25s, background-color 0.25s; }
+.galerie-point.actif { width: 26px; background: var(--nuit); box-shadow: none; }
+.galerie-piste:focus-visible { outline: 3px solid var(--achat); outline-offset: -3px; }
+@media (hover: hover) { .galerie-fleche:hover { transform: translateY(-50%) scale(1.12); } }
+.fiche-photo .badge-promo { z-index: 4; }
+@media (prefers-reduced-motion: no-preference) {
+  .galerie-slide img { transition: transform 0.6s ease; }
+  .galerie-slide:hover img { transform: scale(1.04); }
+}
+
+.galerie-slide { position: relative; }
+.galerie-legende { position: absolute; left: 14px; top: 14px; z-index: 3; background: rgba(255, 255, 255, 0.92); color: var(--nuit); font-weight: 700; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+.fiche-photo .galerie-legende { max-width: calc(100% - 28px); }
+
+
+/* Choix de l'objet à personnaliser */
+.perso-objets { display: flex; flex-wrap: wrap; gap: 10px; }
+.perso-objet { position: relative; cursor: pointer; }
+.perso-objet input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.perso-objet span { display: block; padding: 12px 18px; border: 1px solid var(--bordure); border-radius: 999px; font-weight: 700; background: white; color: var(--nuit); transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.perso-objet input:checked + span { background: var(--nuit); color: white; border-color: var(--nuit); }
+.perso-objet input:focus-visible + span { outline: 3px solid var(--achat); outline-offset: 2px; }
+@media (hover: hover) { .perso-objet:hover span { transform: translateY(-3px); border-color: var(--nuit); } }
+
+/* =========================================================
+   FONDS D'IMAGES — motifs discrets derrière les sections
+   (courbes de niveau = carte, points = grille, radar = suivi).
+   Ils sont posés sur un calque ::before pour ne jamais gêner
+   la lecture du texte.
+   ========================================================= */
+.section, .appel-final { position: relative; isolation: isolate; overflow: hidden; }
+.section::before, .appel-final::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--fond-img) center / cover no-repeat;
+}
+/* même fond (courbes de niveau) sur toutes les sections */
+.section { --fond-img: url("images/fond-courbes.svg"); }
+.appel-final { --fond-img: url("images/fond-radar.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  /* léger glissement lent : le fond vit sans distraire */
+  .section::before, .appel-final::before { background-size: 112% auto; animation: derive-fond 40s ease-in-out infinite alternate; }
+  @keyframes derive-fond { from { background-position: 0% 40%; } to { background-position: 100% 60%; } }
+}
+
+/* ---------- Tableau « Quelle montre choisir ? » : Oui en vert clair, Non en rouge clair ---------- */
+.tableau td.oui { background: #dcf5e7; color: #0f5c3a; font-weight: 600; }
+.tableau td.non { background: #fde4e1; color: #a3281f; font-weight: 600; }
+.tableau td.oui::before { content: "✓ "; }
+.tableau td.non::before { content: "✕ "; }
+
+/* ---------- Colonne « Kidloc Ultra » (la plus complète) mise en avant en noir ---------- */
+.tableau thead th:nth-child(7) { background: #000; }
+/* pastilles « Le plus choisi » / « Le plus complet », comme sur les fiches */
+.tableau thead th:nth-child(3)::before, .tableau thead th:nth-child(7)::before { display: block; width: max-content; margin: 0 0 8px; background: white; color: var(--nuit); font-family: var(--police-texte, inherit); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.tableau thead th:nth-child(3)::before { content: "Le plus choisi"; }
+.tableau thead th:nth-child(7)::before { content: "Le plus complet"; }
+
+/* bordure de colonne, comme la carte « Le plus choisi » (2 px bleu nuit) */
+.tableau { border-collapse: separate; border-spacing: 0; }
+.tableau thead th:nth-child(3), .tableau tbody td:nth-child(3),
+.tableau thead th:nth-child(7), .tableau tbody td:nth-child(7) { border-left: 2px solid var(--nuit); border-right: 2px solid var(--nuit); }
+.tableau thead th:nth-child(3), .tableau thead th:nth-child(7) { border-top: 2px solid var(--nuit); }
+.tableau tbody tr:last-child td:nth-child(3), .tableau tbody tr:last-child td:nth-child(7) { border-bottom: 2px solid var(--nuit); }
+
+/* ---------- Section « Achetez l'esprit tranquille » ---------- */
+.confiance-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.confiance-carte { background: white; border: 1px solid var(--bordure); border-radius: 14px; padding: 24px; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+.confiance-carte svg { color: var(--vert); margin-bottom: 12px; }
+.confiance-carte h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.confiance-carte p { margin: 0; color: var(--texte-doux); font-size: 0.95rem; }
+.confiance-carte:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18,38,63,0.10); border-color: var(--nuit); }
+.moyens-paiement { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; }
+.moyens-paiement li { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border: 1px solid var(--bordure); border-radius: 6px; color: var(--nuit); background: var(--fond-clair); }
+.retour-bloc { margin-top: 36px; background: white; border: 1px solid var(--bordure); border-radius: 14px; padding: 28px; }
+.retour-bloc h3 { margin: 0 0 18px; }
+.retour-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.retour-etapes li { display: flex; gap: 14px; align-items: flex-start; }
+.retour-etapes li > span { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--nuit); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.retour-etapes p { margin: 2px 0 0; color: var(--texte-doux); font-size: 0.92rem; }
+@media (max-width: 900px) { .confiance-grille { grid-template-columns: repeat(2, 1fr); } .retour-etapes { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .confiance-grille { grid-template-columns: 1fr; } }
+
+/* ---------- Personnalisation des montres : prénom gravé ---------- */
+.grave-champ { margin: 0 0 14px; }
+.grave-champ label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--nuit); margin-bottom: 6px; }
+.grave-champ small { font-weight: 400; color: var(--texte-doux); }
+.grave-champ input { width: 100%; max-width: 280px; padding: 10px 12px; border: 1px solid var(--bordure); border-radius: 8px; font: inherit; background: white; }
+.grave-champ input:focus { outline: 2px solid var(--nuit); outline-offset: 1px; }
+
+/* ---------- Une seule montre : carte large, photo à gauche, infos à droite ---------- */
+.produits.produits-unique { display: block; max-width: 920px; margin: 0 auto; }
+.produits-unique .produit { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+.produits-unique .produit-photo { height: 100%; min-height: 380px; }
+.produits-unique .produit-photo img { height: 100%; object-fit: contain; }
+@media (max-width: 760px) { .produits-unique .produit { grid-template-columns: 1fr; } .produits-unique .produit-photo { min-height: 280px; } }
+
+/* ---------- Fiche montre : bandeau de confiance, blocs « Acheter en confiance » et FAQ ---------- */
+.fiche-confiance { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--bordure); }
+.fiche-confiance li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--nuit); }
+.fiche-confiance svg { color: var(--vert); }
+.promesses-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 12px; }
+.promesse { background: var(--fond-clair); border: 1px solid var(--bordure); border-radius: 12px; padding: 20px; transition: transform 0.25s, box-shadow 0.25s; }
+.promesse svg { color: var(--vert); margin-bottom: 8px; }
+.promesse h3 { font-size: 1rem; margin-bottom: 4px; }
+.promesse p { margin: 0; font-size: 0.92rem; color: var(--texte-doux); }
+.promesse:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(18,38,63,0.10); }
+.faq-fiche details { border-bottom: 1px solid var(--bordure); padding: 14px 0; }
+.faq-fiche summary { cursor: pointer; font-weight: 600; color: var(--nuit); }
+.faq-fiche p { margin: 10px 0 0; color: var(--texte-doux); }
+@media (max-width: 800px) { .promesses-grille { grid-template-columns: 1fr; } .fiche-confiance { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- NOUVELLES ANIMATIONS (désactivées si « réduire les animations ») ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* La montre flotte doucement et un signal GPS pulse derrière elle */
+  .produit-vedette .produit-photo { position: relative; }
+  .produit-vedette .produit-photo .photo { animation: flotte-montre 4s ease-in-out infinite; transition: transform 0.2s ease-out; will-change: transform; }
+  .produit-vedette .produit-photo::before, .produit-vedette .produit-photo::after { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid rgba(75,143,212,0.55); animation: signal-gps 3s ease-out infinite; pointer-events: none; z-index: 0; }
+  .produit-vedette .produit-photo::after { animation-delay: 1.5s; }
+  .produit-vedette .produit-photo .photo { position: relative; z-index: 1; }
+  @keyframes flotte-montre { 0%, 100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -10px; rotate: 1deg; } }
+  @keyframes signal-gps { 0% { transform: scale(0.5); opacity: 0.8; } 100% { transform: scale(3.2); opacity: 0; } }
+
+  /* Cartes de confiance : icône qui sautille au survol, reflet qui passe */
+  .confiance-carte, .promesse { position: relative; overflow: hidden; }
+  .confiance-carte::after, .promesse::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.7), transparent); transform: skewX(-18deg); pointer-events: none; }
+  .confiance-carte:hover::after, .promesse:hover::after { animation: passage 0.9s ease; }
+  .confiance-carte:hover svg, .promesse:hover svg { animation: saute-icone 0.6s ease; }
+  @keyframes saute-icone { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-7px) scale(1.15); } 70% { transform: translateY(0) scale(0.95); } }
+
+  /* Bandeau de confiance de la fiche : les icônes apparaissent l'une après l'autre */
+  .fiche-confiance li { animation: monte 0.6s ease both; }
+  .fiche-confiance li:nth-child(2) { animation-delay: 0.12s; }
+  .fiche-confiance li:nth-child(3) { animation-delay: 0.24s; }
+  .fiche-confiance li:nth-child(4) { animation-delay: 0.36s; }
+
+  /* Boutons d'achat : léger rebond au survol et reflet régulier */
+  [data-ajouter] { position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  [data-ajouter]:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 22px rgba(18,38,63,0.22); }
+  [data-ajouter]:active { transform: scale(0.97); }
+  [data-ajouter]::after { content: ""; position: absolute; top: 0; left: -70%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent); transform: skewX(-20deg); animation: passage 4s ease-in-out infinite; pointer-events: none; }
+
+  /* Prix : petit éclat quand la promo apparaît */
+  .produit-vedette .badge-promo { animation: battement 2.4s ease-in-out infinite; }
+  .produit-vedette .liste-points li { animation: monte 0.6s ease both; }
+  .produit-vedette .liste-points li:nth-child(2) { animation-delay: 0.15s; }
+  .produit-vedette .liste-points li:nth-child(3) { animation-delay: 0.3s; }
+}
+
+/* Bandeau « site de démonstration » */
+.bandeau-demo { margin: 0; padding: 8px 16px; background: var(--nuit); color: white; text-align: center; font-size: 0.85rem; }

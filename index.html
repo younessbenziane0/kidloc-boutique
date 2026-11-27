@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidloc — Montres GPS pour enfants</title>
+  <meta name="description" content="Montre GPS 4G pour enfants à 55 €. Gardez le lien sans lui donner de téléphone.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/logo-icone.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ BANDEAU BLACK FRIDAY (avec compte à rebours) ============ -->
+  <div class="bf" id="bf" role="region" aria-label="Offre Black Friday">
+    <div class="conteneur bf-contenu">
+      <strong>BLACK FRIDAY</strong>
+      <span class="bf-texte" id="bf-texte">−5 % sur les montres à partir de 50 €</span>
+      <span class="bf-compte" id="bf-compte"></span>
+    </div>
+  </div>
+
+  <!-- Barre fine en haut : elle se remplit quand on fait défiler la page -->
+  <div class="progression" id="progression"></div>
+
+  <!-- ============ ÉCRAN D'ACCUEIL (s'affiche avant la boutique) ============ -->
+  <div class="accueil" id="accueil" role="dialog" aria-modal="true" aria-labelledby="accueil-titre">
+    <div class="accueil-contenu">
+      <div class="accueil-texte">
+        <p class="logo"><img src="images/logo-icone.svg" alt="" class="logo-icone" width="40" height="40">Kid<span>loc</span></p>
+        <p class="accueil-titre" id="accueil-titre">Gardez le lien avec votre enfant, sans lui donner de téléphone.</p>
+        <p class="accueil-sous">La montre 4G avec SMS et GPS pour enfants, à 55 €.</p>
+        <button class="btn btn-principal btn-accueil" id="entrer">Découvrir la boutique</button>
+        <ul class="accueil-points">
+          <li>Localisation en direct</li>
+          <li>Zones de sécurité</li>
+        </ul>
+      </div>
+      <div class="accueil-images" aria-hidden="true">
+        <img src="images/hero.jpg" alt="" class="accueil-photo" data-secours="images/montre-gps.svg">
+      </div>
+    </div>
+  </div>
+  <!-- Si l'écran d'accueil a déjà été vu pendant cette visite, on le cache tout de suite -->
+  <script>
+    try {
+      if (sessionStorage.getItem("accueil-vu")) {
+        document.getElementById("accueil").style.display = "none";
+      } else {
+        document.documentElement.classList.add("bloque");
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- ============ BARRE D'ANNONCE (tout en haut) ============ -->
+
+  <!-- Bandeau « démo » : le site est un projet d'apprentissage, pas une vraie boutique -->
+  <p class="bandeau-demo">Site de démonstration en cours de création : ce n'est pas une vraie boutique, aucune commande n'est possible.</p>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a href="#haut" class="logo"><img src="images/logo-icone.svg" alt="" class="logo-icone" width="40" height="40">Kid<span>loc</span></a>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="#montres">La montre</a>
+        <a href="#accessoires">Accessoires</a>
+        <a href="#appli">Comment ça marche</a>
+                <a href="#faq">Questions</a>
+      </nav>
+      <div class="entete-droite">
+        <form class="recherche" id="recherche" role="search" autocomplete="off">
+          <label for="recherche-texte" class="sr-seulement">Rechercher sur le site</label>
+          <svg class="recherche-icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.5-4.5"/></svg>
+          <input type="search" id="recherche-texte" placeholder="Rechercher une montre…" aria-controls="resultats" aria-expanded="false" maxlength="60">
+          <ul class="resultats" id="resultats" role="listbox" hidden></ul>
+        </form>
+        <button class="btn-panier" id="ouvrir-panier" aria-label="Ouvrir le panier">
+          Panier <span class="pastille" id="compteur">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="haut">
+    <!-- ============ HÉROS ============ -->
+    <section class="heros">
+      <div class="conteneur heros-contenu">
+        <div class="heros-texte">
+          <h1>Montre GPS 4G pour enfants</h1>
+          <p class="chapeau">Sachez où il est, sans lui donner de téléphone.</p>
+          <div class="boutons">
+            <a href="#montres" class="btn btn-principal">Voir la montre</a>
+            <a href="#appli" class="btn btn-secondaire">Comment ça marche</a>
+          </div>
+          <p class="ligne-confiance"><strong id="depuis">55 €</strong> · Retours sous 14 jours · Application pour les parents incluse</p>
+        </div>
+
+        <div class="heros-visuel">
+          <!-- Vidéo en boucle : si le fichier images/hero.mp4 n'existe pas, la photo (poster) s'affiche à la place -->
+          <video class="heros-photo" autoplay muted loop playsinline preload="metadata" poster="images/hero.jpg" aria-label="Montre connectée au bracelet clair">
+            <source src="images/hero.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GARANTIES (confiance) ============ -->
+    <section class="garanties" aria-label="Nos garanties">
+      <div class="conteneur">
+        <ul class="garanties-grille">
+          <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Garantie de 3 mois</strong><span>Une montre défectueuse est réparée ou remplacée.</span></div></li>
+          <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><div><strong>Retours sous 14 jours</strong><span>Vous changez d'avis ? Vous nous la renvoyez.</span></div></li>
+          <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><div><strong>Service client virtuel 24 h/24</strong><span>Notre assistant répond tout de suite. <a href="#" class="lien-chat">Lui poser une question</a></span></div></li>
+          <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Données protégées</strong><span>Jamais revendues. Suppression sur simple demande.</span></div></li>
+        </ul>
+        <p class="petit garanties-note">Engagements à confirmer et à publier dans les conditions de vente de la vraie boutique.</p>
+      </div>
+    </section>
+
+    <!-- ============ RÉASSURANCE ============ -->
+    <section class="reassurance" aria-label="Nos engagements">
+      <div class="ticker">
+        <div class="ticker-piste">
+          <ul class="ticker-groupe"><li>Localisation en direct</li><li>Zones de sécurité</li><li>Retours sous 14 jours</li><li>Sans réseaux sociaux</li><li>Application pour les parents</li></ul>
+          <ul class="ticker-groupe" aria-hidden="true"><li>Localisation en direct</li><li>Zones de sécurité</li><li>Retours sous 14 jours</li><li>Sans réseaux sociaux</li><li>Application pour les parents</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LES MONTRES ============ -->
+    <section class="section" id="montres">
+      <div class="conteneur">
+        <h2>La montre Kidloc Explorer</h2>
+        <p class="intro-section">Une seule montre, simple et complète. Choisissez sa couleur : bleu, rose ou noir.</p>
+
+        <div class="produits produits-unique">
+
+          <article id="produit-horizon" class="produit produit-vedette">
+            <div class="produit-photo">
+              <span class="badge-promo" data-promo="55"></span>
+              <a href="#montre-horizon" aria-label="Voir la fiche de Kidloc Explorer"><img src="images/montre-horizon-bleu.svg" alt="Montre Kidloc Explorer" class="photo" loading="lazy"></a>
+            </div>
+            <div class="produit-infos">
+              <h3><a href="#montre-horizon">Kidloc Explorer</a></h3>
+              <p class="produit-sous-titre">Puce 4G, SMS et GPS</p>
+              <p class="produit-note" data-note="horizon"></p>
+              <ul class="liste-points">
+                <li>Puce 4G intégrée</li>
+                <li>Messages SMS avec les contacts autorisés</li>
+                <li>Localisation GPS en temps réel</li>
+              </ul>
+              <a class="lien-fiche" href="#montre-horizon">Voir la fiche et les avis</a>
+
+              <fieldset class="offres">
+                <legend>Votre formule</legend>
+                <label class="offre">
+                  <input type="radio" name="offre-horizon" value="" checked>
+                  <span>Montre seule<small><span data-prix-texte="55">55 €</span></small></span>
+                </label>
+                <label class="offre">
+                  <input type="radio" name="offre-horizon" value="-abo">
+                  <span>Montre + forfait mensuel<small><span data-prix-texte="55">55 €</span> puis <span class="prix-forfait"></span> / mois</small></span>
+                </label>
+              </fieldset>
+
+              <div class="produit-bas">
+                <p class="produit-prix" data-prix="55">55 €</p>
+                <button class="btn btn-principal" data-ajouter="horizon">Ajouter au panier</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="mention-promo" id="mention-promo">Offre Black Friday du 24 au 30 novembre 2026 : −5 % sur la Kidloc Explorer (52 € au lieu de 55 €). Prix barré : prix le plus pratiqué au cours des 30 derniers jours.</p>
+      </div>
+    </section>
+
+    <!-- ============ ACCESSOIRES : bracelets changeables et coques ============ -->
+    <section class="section section-claire" id="accessoires">
+      <div class="conteneur">
+        <h2>Changez de style quand vous voulez</h2>
+        <p class="intro-section">Des coques de protection et des protections d'écran, pour que la montre résiste à la récré.</p>
+
+        <h3 class="accessoires-titre">Coques de protection</h3>
+        <div class="accessoires">
+          <article class="accessoire">
+            <div class="accessoire-photo"><a href="#accessoire-coque" aria-label="Voir la fiche du produit"><img src="images/coque-corail.svg" alt="Coque Corail" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-coque">Coque Corail</a></h3>
+              <p class="accessoire-prix" data-prix="9">9 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="coque-corail">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="accessoire">
+            <div class="accessoire-photo"><a href="#accessoire-coque" aria-label="Voir la fiche du produit"><img src="images/coque-menthe.svg" alt="Coque Menthe" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-coque">Coque Menthe</a></h3>
+              <p class="accessoire-prix" data-prix="9">9 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="coque-menthe">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="accessoire">
+            <div class="accessoire-photo"><a href="#accessoire-coque" aria-label="Voir la fiche du produit"><img src="images/coque-bleu.svg" alt="Coque Bleu ciel" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-coque">Coque Bleu ciel</a></h3>
+              <p class="accessoire-prix" data-prix="9">9 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="coque-bleu">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="accessoire">
+            <div class="accessoire-photo"><a href="#accessoire-coque" aria-label="Voir la fiche du produit"><img src="images/coque-jaune.svg" alt="Coque Jaune soleil" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-coque">Coque Jaune soleil</a></h3>
+              <p class="accessoire-prix" data-prix="9">9 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="coque-jaune">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="accessoire">
+            <div class="accessoire-photo"><a href="#accessoire-coque" aria-label="Voir la fiche du produit"><img src="images/coque-rose.svg" alt="Coque Rose" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-coque">Coque Rose</a></h3>
+              <p class="accessoire-prix" data-prix="9">9 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="coque-rose">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="accessoire">
+            <div class="accessoire-photo"><a href="#accessoire-coque" aria-label="Voir la fiche du produit"><img src="images/coque-nuit.svg" alt="Coque Bleu nuit" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-coque">Coque Bleu nuit</a></h3>
+              <p class="accessoire-prix" data-prix="9">9 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="coque-nuit">Ajouter au panier</button>
+            </div>
+          </article>
+        </div>
+        <h3 class="accessoires-titre">Protections pour la montre</h3>
+        <div class="accessoires accessoires-2">
+          <article class="accessoire accessoire-nouveau">
+            <span class="badge-nouveau">Nouveau</span>
+            <div class="accessoire-photo"><a href="#accessoire-film" aria-label="Voir la fiche du produit"><img src="images/film.svg" alt="Verre trempé (lot de 3)" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-film">Verre trempé (lot de 3)</a></h3>
+              <p class="accessoire-prix" data-prix="7">7 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="film">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="accessoire accessoire-nouveau">
+            <span class="badge-nouveau">Nouveau</span>
+            <div class="accessoire-photo"><a href="#accessoire-etui" aria-label="Voir la fiche du produit"><img src="images/etui.svg" alt="Étui de protection" width="400" height="520" loading="lazy" class="photo"></a></div>
+            <div class="accessoire-infos">
+              <h3><a href="#accessoire-etui">Étui de protection</a></h3>
+              <p class="accessoire-prix" data-prix="12">12 €</p>
+              <button class="btn btn-secondaire btn-large" data-ajouter="etui">Ajouter au panier</button>
+            </div>
+          </article>
+        </div>
+        <p class="petit">Accessoires d'exemple : prix et compatibilité à confirmer avec les vrais produits.</p>
+      </div>
+    </section>
+
+    <!-- ============ L'APPLICATION PARENTS ============ -->
+    <section class="section section-claire" id="appli">
+      <div class="conteneur appli">
+        <div class="appli-scene" id="appli-scene">
+          <img src="images/appli.svg" alt="Écran de l'application parents avec la carte, la zone de sécurité et la position de l'enfant" class="appli-img" loading="lazy">
+          <!-- Notifications d'exemple qui apparaissent l'une après l'autre autour du téléphone -->
+          <div class="notif n1" aria-hidden="true"><i></i><span><strong>Léo est arrivé à l'école</strong>8 h 20</span></div>
+          <div class="notif n2" aria-hidden="true"><i></i><span><strong>Zone « Maison » quittée</strong>8 h 05</span></div>
+          <div class="notif n3" aria-hidden="true"><i></i><span><strong>Nouveau trajet enregistré</strong>Il y a 2 min</span></div>
+        </div>
+        <div>
+          <h2>Comment ça marche</h2>
+          <p class="intro-section">Vous ouvrez l'application, vous voyez où il est. C'est tout.</p>
+          <ul class="fonctions">
+            <li><strong>La carte en direct</strong><span>Voyez où se trouve votre enfant, sur votre smartphone, à tout moment.</span></li>
+            <li><strong>Les zones de sécurité</strong><span>Dessinez l'école, la maison, chez les grands-parents. Vous êtes prévenu quand il arrive ou quand il part.</span></li>
+            <li><strong>L'historique des trajets</strong><span>Retrouvez par où il est passé dans la journée.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARATIF ============ -->
+    <!-- ============ POURQUOI UNE MONTRE ============ -->
+    <section class="section section-claire" id="pourquoi">
+      <div class="conteneur">
+        <h2>Pourquoi une montre plutôt qu'un téléphone ?</h2>
+        <div class="trois">
+          <div>
+            <h3>Pas d'écran addictif</h3>
+            <p>Pas de réseaux sociaux, pas de navigateur, pas de jeux en ligne. La montre sert à rassurer, pas à occuper.</p>
+          </div>
+          <div>
+            <h3>Vous gardez le contrôle</h3>
+            <p>Vous seul voyez la carte et choisissez les contacts autorisés. Vos données ne sont jamais vendues.</p>
+          </div>
+          <div>
+            <h3>Il reste un enfant</h3>
+            <p>Il joue, il explore, il rentre seul quand il est prêt : vous savez où il est sans l'appeler toutes les cinq minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <!-- ============ ÉTAPES DE LA COMMANDE (confiance) ============ -->
+    <section class="section" id="etapes">
+      <div class="conteneur">
+        <h2>Votre commande, étape par étape</h2>
+        <p class="intro-section">Pas de surprise : vous savez toujours où en est votre commande.</p>
+        <ol class="etapes">
+          <li><span class="etape-num">1</span><h3>Vous choisissez</h3><p>La montre, avec ou sans forfait mensuel. Le prix affiché est le prix à payer.</p></li>
+          <li><span class="etape-num">2</span><h3>Vous payez en sécurité</h3><p>Le paiement est confié à un prestataire spécialisé : vos données de carte ne passent pas par notre site.</p></li>
+          <li><span class="etape-num">3</span><h3>Nous préparons et expédions</h3><p>Vous recevez un email de confirmation, puis un suivi d'expédition.</p></li>
+          <li><span class="etape-num">4</span><h3>Vous activez la montre</h3><p>Vous installez l'application, vous associez la montre, et vous voyez où il est.</p></li>
+        </ol>
+        <p class="petit">Boutique d'entraînement : ces étapes décrivent le fonctionnement d'une vraie boutique, aucun paiement n'est réellement effectué ici.</p>
+      </div>
+    </section>
+
+    <!-- ============ DONNÉES ET VIE PRIVÉE ============ -->
+    <section class="section section-claire" id="donnees">
+      <div class="conteneur">
+        <h2>Sa sécurité, vos données</h2>
+        <p class="intro-section">Une montre pour enfant manipule des informations sensibles. Voici les règles que cette boutique doit respecter.</p>
+        <div class="quatre">
+          <div class="carte-texte"><h3>Position privée</h3><p>Seuls les parents autorisés voient la position de l'enfant.</p></div>
+          <div class="carte-texte"><h3>Contacts validés</h3><p>La montre n'appelle et ne reçoit des appels que de numéros choisis par les parents.</p></div>
+          <div class="carte-texte"><h3>Aucune publicité</h3><p>Pas de réseaux sociaux, pas de jeux en ligne, pas de revente de données.</p></div>
+          <div class="carte-texte"><h3>Vos droits (RGPD)</h3><p>Accès, correction et suppression des données sur simple demande.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="conteneur conteneur-etroit">
+        <h2>Questions fréquentes</h2>
+
+        <details>
+          <summary>Mon enfant a-t-il besoin d'un téléphone ?</summary>
+          <p>Non. C'est justement le but : vous gardez le lien avec lui sans lui donner de smartphone. C'est vous, le parent, qui utilisez l'application.</p>
+        </details>
+        <details>
+          <summary>Puis-je retourner ma montre ?</summary>
+          <p>Oui, vous disposez de 14 jours après réception pour changer d'avis.</p>
+        </details>
+        <details>
+          <summary>Quel âge pour porter la montre ?</summary>
+          <p>Le bracelet souple est pensé pour les poignets d'enfants. Les parents restent maîtres de la montre grâce à l'application.</p>
+        </details>
+        <details>
+          <summary>Que contient le forfait mensuel ?</summary>
+          <p>Il assure la connexion de la montre pour qu'elle envoie sa position à votre téléphone. Vous choisissez la formule au moment de la commande.</p>
+        </details>
+        <details>
+          <summary>Quel téléphone faut-il pour l'application ?</summary>
+          <p>L'application est pensée pour le téléphone du parent (iPhone ou Android). Exemple de fiche : à confirmer avec les vraies caractéristiques de vos montres.</p>
+        </details>
+        <details>
+          <summary>Faut-il une carte SIM ?</summary>
+          <p>Pour envoyer sa position en direct, la montre a besoin d'une connexion. C'est le rôle du forfait mensuel en option. Sans forfait, vérifiez les fonctions disponibles sur la fiche technique.</p>
+        </details>
+        <details>
+          <summary>Quelle est l'autonomie de la batterie ?</summary>
+          <p>Elle dépend du modèle : consultez la fiche technique de chaque montre. Les valeurs affichées sont des exemples à remplacer par les vraies.</p>
+        </details>
+        <details>
+          <summary>La montre résiste-t-elle à l'eau et aux chocs ?</summary>
+          <p>Les indices de résistance sont indiqués sur chaque fiche technique (valeurs d'exemple). Une montre pour enfant doit supporter la pluie, les éclaboussures et les jeux.</p>
+        </details>
+        <details>
+          <summary>Qui peut voir la position de mon enfant ?</summary>
+          <p>Seuls les parents ayant accès à l'application. Aucun réseau social, aucune publicité, aucune donnée revendue : c'est l'engagement que cette boutique doit tenir et publier dans sa politique de confidentialité.</p>
+        </details>
+        <details>
+          <summary>Comment vous contacter ?</summary>
+          <p>Notre service client est assuré par l'assistant virtuel, disponible jour et nuit : cliquez sur le bouton « Une question ? » en bas à droite de l'écran. <a href="#" class="lien-chat">Ouvrir l'assistant</a></p>
+        </details>
+        <details>
+          <summary>Mon paiement est-il sécurisé ?</summary>
+          <p>Dans une vraie boutique, le paiement par carte est traité par un prestataire de paiement spécialisé et sécurisé : le site ne voit jamais votre numéro de carte. Ici, c'est un site d'entraînement : aucun paiement n'est effectué.</p>
+        </details>
+        <details>
+          <summary>Les prix incluent-ils les taxes ?</summary>
+          <p>Les prix affichés sont des prix toutes taxes comprises. Le total du panier est le montant à payer, sans frais cachés ajoutés au moment de payer.</p>
+        </details>
+        <details>
+          <summary>Puis-je choisir la couleur de la montre ?</summary>
+          <p>Oui. Chaque montre existe en plusieurs couleurs de bracelet : choisissez la couleur sur la carte de la montre ou sur sa fiche, avant de l'ajouter au panier.</p>
+        </details>
+        <details>
+          <summary>Est-ce une vraie boutique ?</summary>
+          <p>Non, c'est un site d'entraînement : la commande est simulée et aucun paiement n'est effectué.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ INFORMATIONS LÉGALES (à compléter) ============ -->
+    <section class="section" id="infos">
+      <div class="conteneur conteneur-etroit">
+        <h2>Informations légales</h2>
+        <p class="petit">Textes d'exemple : une vraie boutique doit les remplir avec ses informations réelles.</p>
+        <details><summary>Mentions légales</summary><p>Nom de l'entreprise, forme juridique, adresse, numéro SIRET, directeur de la publication et hébergeur : à compléter.</p></details>
+        <details><summary>Conditions générales de vente</summary><p>Prix TTC, délais et frais de livraison, droit de rétractation de 14 jours, garantie de 3 mois (et garanties légales obligatoires), service après-vente : à compléter.</p></details>
+        <details><summary>Politique de confidentialité</summary><p>Données collectées, finalités, durée de conservation, droits d'accès et de suppression, protection particulière des données concernant les enfants : à compléter.</p></details>
+      </div>
+    </section>
+
+    <!-- ============ CONFIANCE : ACHAT EN SÉCURITÉ ============ -->
+    <section class="section section-claire" id="confiance">
+      <div class="conteneur">
+        <h2>Achetez l'esprit tranquille</h2>
+        <p class="intro-section">Ce qui se passe avant, pendant et après votre commande, expliqué simplement.</p>
+        <div class="confiance-grille">
+          <article class="confiance-carte"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><h3>Paiement sécurisé</h3><p>Vos coordonnées bancaires sont chiffrées et ne sont jamais conservées par la boutique.</p><ul class="moyens-paiement"><li>Carte bancaire</li><li>Apple Pay</li><li>PayPal</li></ul></article>
+          <article class="confiance-carte"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><h3>Suivi de votre colis</h3><p>Un e-mail à chaque étape : commande confirmée, expédiée, livrée. Vous savez toujours où elle est.</p></article>
+          <article class="confiance-carte"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Garantie de 3 mois</h3><p>Montre défectueuse : réparée ou remplacée, sans discussion.</p></article>
+          <article class="confiance-carte"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><h3>Une aide à tout moment</h3><p>Notre assistant répond 24 h/24. <a href="#" class="lien-chat">Lui poser une question</a></p></article>
+        </div>
+        <div class="retour-bloc">
+          <h3>Pas satisfait ? Retour en 3 étapes</h3>
+          <ol class="retour-etapes">
+            <li><span>1</span><div><strong>Vous nous prévenez</strong><p>Dans les 14 jours suivant la réception.</p></div></li>
+            <li><span>2</span><div><strong>Vous renvoyez la montre</strong><p>Dans son emballage, avec l'étiquette fournie.</p></div></li>
+            <li><span>3</span><div><strong>Vous êtes remboursé</strong><p>Sur le moyen de paiement utilisé, dès réception.</p></div></li>
+          </ol>
+        </div>
+        <p class="petit garanties-note">Engagements, délais et moyens de paiement donnés à titre d'exemple : à confirmer et à publier dans les conditions de vente de la vraie boutique.</p>
+      </div>
+    </section>
+
+    <!-- ============ APPEL FINAL ============ -->
+    <section class="appel-final">
+      <div class="conteneur appel-final-contenu">
+        <div>
+          <h2>Prêt à être rassuré ?</h2>
+          <p>55 €. Retours sous 14 jours.</p>
+        </div>
+        <a href="#montres" class="btn btn-principal">Choisir ma montre</a>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ============ FICHE PRODUIT (remplie par le script) ============ -->
+  <section class="fiche" id="fiche" aria-live="polite" hidden></section>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="pied">
+    <div class="conteneur pied-contenu">
+      <div>
+        <p class="logo logo-pied"><img src="images/logo-icone-clair.svg" alt="" class="logo-icone" width="40" height="40">Kid<span>loc</span></p>
+        <p>Des montres pour que les enfants grandissent à leur rythme.</p>
+      </div>
+      <div>
+        <p><strong>Boutique</strong></p>
+        <p><a href="#montres">La montre</a></p>
+        <p></p>
+        <p><a href="#faq">Questions</a></p>
+      </div>
+      <div>
+        <p><strong>Informations</strong></p>
+        <p><a href="#infos">Mentions légales</a></p>
+        <p><a href="#infos">CGV</a></p>
+        <p><a href="#donnees">Confidentialité</a></p>
+      </div>
+    </div>
+    <div class="conteneur pied-confiance"><span>Garantie de 3 mois</span><span>Retours sous 14 jours</span><span>Paiement sécurisé</span><span>Assistant virtuel 24 h/24</span><span>Données protégées</span></div>
+    <div class="conteneur pied-bas">Site d'entraînement. Boutique fictive. Photos : Walter Randlehoff (Unsplash), Deise Elen (Pexels).</div>
+  </footer>
+
+
+  <!-- ============ PANIER ============ -->
+  <div class="fond-noir" id="fond-noir" hidden></div>
+
+  <aside class="tiroir" id="tiroir" aria-label="Panier" aria-hidden="true">
+    <div class="tiroir-entete">
+      <h2>Votre panier</h2>
+      <button class="btn-fermer" id="fermer-panier" aria-label="Fermer le panier">×</button>
+    </div>
+
+    <ul class="lignes" id="lignes"></ul>
+    <p class="panier-vide" id="panier-vide">Votre panier est vide.</p>
+
+    <!-- Suggestions d'accessoires : elles apparaissent quand le panier contient une montre -->
+    <section class="tiroir-acc" id="tiroir-acc" aria-label="Accessoires conseillés" hidden></section>
+
+    <div class="tiroir-bas" id="tiroir-bas">
+      <p class="ligne-total ligne-mensuel" id="ligne-mensuel"><span>Puis chaque mois</span><strong id="mensuel"></strong></p>
+      <p class="ligne-total total"><span>Total aujourd'hui</span><strong id="total">0 €</strong></p>
+      <button class="btn btn-principal btn-large" id="btn-commander">Commander</button>
+      <p class="petit tiroir-confiance">Retours sous 14 jours · Garantie de 3 mois · Données protégées</p>
+    </div>
+
+    <form class="formulaire" id="formulaire" hidden>
+      <h3>Vos coordonnées</h3>
+      <label for="nom">Nom complet</label>
+      <input type="text" id="nom" required autocomplete="name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required autocomplete="email">
+
+      <label for="adresse">Adresse de livraison</label>
+      <input type="text" id="adresse" required autocomplete="street-address">
+
+      <button type="submit" class="btn btn-principal btn-large">Valider la commande</button>
+      <p class="petit">Mode démonstration : aucun paiement réel.</p>
+    </form>
+
+    <div class="confirmation" id="confirmation" hidden>
+      <h3>Merci pour votre commande !</h3>
+      <p id="message-confirmation"></p>
+      <p class="petit">Ceci est une démonstration : rien n'a été envoyé ni payé.</p>
+    </div>
+  </aside>
+
+
+  <!-- ============ ASSISTANT VIRTUEL (chat en bas à droite) ============ -->
+  <button class="chat-bouton" id="chat-ouvrir" aria-label="Poser une question à l'assistant" aria-expanded="false" aria-controls="chat">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+    <span>Une question ?</span>
+  </button>
+
+  <section class="chat" id="chat" aria-label="Assistant virtuel" hidden>
+    <div class="chat-entete">
+      <div>
+        <strong>Assistant Kidloc</strong>
+        <span>Assistant virtuel · répond tout de suite</span>
+      </div>
+      <button class="chat-fermer" id="chat-fermer" aria-label="Fermer l'assistant">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="chat-suggestions" id="chat-suggestions"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label for="chat-texte" class="sr-seulement">Votre question</label>
+      <input type="text" id="chat-texte" placeholder="Posez votre question…" maxlength="200">
+      <button type="submit" class="btn btn-principal">Envoyer</button>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

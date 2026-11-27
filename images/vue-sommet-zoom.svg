@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-label="Gros plan sur l'écran de la montre sommet">
+<defs><radialGradient id="ec" cx="0.5" cy="0.35" r="0.8"><stop offset="0" stop-color="#16333a"/><stop offset="1" stop-color="#08141a"/></radialGradient></defs>
+<rect width="400" height="520" fill="#f3f5f8"/>
+<rect x="30" y="40" width="340" height="440" rx="90" fill="#162227"/>
+<rect x="48" y="58" width="304" height="404" rx="74" fill="url(#ec)"/>
+<text x="200" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="78" font-weight="700" fill="#ffffff">14:32</text>
+<text x="200" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#9fb4bd">Mardi 25 novembre</text>
+<rect x="84" y="236" width="232" height="150" rx="26" fill="#1d3a42"/>
+<path d="M84 330 L316 300 M170 236 L190 386 M250 236 L240 386" stroke="#2b5560" stroke-width="10" stroke-linecap="round"/>
+<circle cx="200" cy="312" r="40" fill="#7a67b5" fill-opacity="0.2" stroke="#7a67b5" stroke-width="2"/>
+<circle cx="200" cy="312" r="10" fill="#7a67b5"><animate attributeName="r" values="10;14;10" dur="2s" repeatCount="indefinite"/></circle>
+<text x="200" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#7fd0b3">Position en direct</text>
+<path d="M70 110 q80 -50 190 -46" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="10" stroke-linecap="round"/>
+</svg>

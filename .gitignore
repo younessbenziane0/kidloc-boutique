@@ -1,0 +1,6 @@
+# Fichiers à ne pas envoyer sur GitHub
+.DS_Store
+Thumbs.db
+*.bak
+sauvegardes/
+_rendu/
