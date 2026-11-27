@@ -1445,3 +1445,40 @@ details[open] summary::after { transform: rotate(45deg); }
 .accessoire-titre-centre, .section .accessoires-titre { text-align: center; }
 @media (max-width: 700px) { .accessoires-2 { grid-template-columns: 1fr; } }
 .accessoires-2 + .petit { margin-top: 24px; text-align: center; }
+
+/* ---------- ANIMATIONS (ajout) : désactivées si le visiteur a demandé « réduire les animations » ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Photo des 3 montres : elle arrive depuis la droite, puis flotte doucement avec un reflet qui passe */
+  .heros-visuel { position: relative; }
+  .heros-visuel .heros-trio { animation: arrive-droite 1s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.2s, flotte-trio 5s ease-in-out 1.3s infinite alternate; }
+  .heros-visuel::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: -40%; width: 25%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); transform: skewX(-18deg); pointer-events: none; animation: reflet-trio 6s ease-in-out 2s infinite; border-radius: 12px; }
+  @keyframes arrive-droite { from { opacity: 0; translate: 60px 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes flotte-trio { from { translate: 0 0; } to { translate: 0 -10px; } }
+  @keyframes reflet-trio { 0%, 60% { left: -40%; } 100% { left: 130%; } }
+
+  /* Les deux boutons du titre : le bouton orange envoie une onde régulière pour attirer l'œil */
+  .heros-texte .btn-principal { position: relative; animation: onde-bouton 2.8s ease-out 2s infinite; }
+  @keyframes onde-bouton { 0% { box-shadow: 0 0 0 0 rgba(196, 61, 14, 0.45); } 70%, 100% { box-shadow: 0 0 0 16px rgba(196, 61, 14, 0); } }
+
+  /* Pastilles de couleur : la pastille choisie fait un petit « pop » */
+  .pastille-couleur input:checked + span { animation: pop-pastille 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  @keyframes pop-pastille { 0% { transform: scale(0.8); } 100% { transform: scale(1.1); } }
+
+  /* Galerie de la fiche : quand on change de couleur, les nouvelles photos apparaissent en fondu */
+  .fiche-photo .galerie { animation: entre-galerie 0.5s ease both; }
+  @keyframes entre-galerie { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+
+  /* Verre trempé et étui : chaque carte arrive d'un côté quand elle apparaît à l'écran */
+  @supports (animation-timeline: view()) {
+    .accessoires-2 .accessoire:nth-child(1) { animation: glisse-gauche linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .accessoires-2 .accessoire:nth-child(2) { animation: glisse-droite linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes glisse-gauche { from { opacity: 0; translate: -70px 0; } to { opacity: 1; translate: 0 0; } }
+    @keyframes glisse-droite { from { opacity: 0; translate: 70px 0; } to { opacity: 1; translate: 0 0; } }
+  }
+
+  /* Le prix de la carte et de la fiche « s'allume » une fois quand la page s'ouvre */
+  .fiche-prix, .produit-vedette .produit-prix { animation: monte 0.7s ease both 0.3s; }
+
+  /* Pastille du panier : petit rebond quand le nombre change (la classe est déjà posée par le script) */
+  .pastille { transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); }
+}
