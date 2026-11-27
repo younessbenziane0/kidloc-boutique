@@ -67,18 +67,21 @@ const PHOTOS_MONTRE = {
     { src: "images/photos/bleu-face.jpg",    legende: "Vue de face" },
     { src: "images/photos/bleu-studio.jpg",  legende: "Trois-quarts" },
     { src: "images/photos/bleu-dos.jpg",     legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/bleu-poignet.jpg", legende: "Au poignet" }
+    { src: "images/photos/bleu-poignet.jpg", legende: "Au poignet" },
+    { src: "images/photos/bleu-appli.jpg", legende: "Avec l'application" }
   ],
   rose: [
     { src: "images/photos/rose-face.jpg",    legende: "Vue de face" },
     { src: "images/photos/rose-dos.jpg",     legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/rose-poignet.jpg", legende: "Au poignet" }
+    { src: "images/photos/rose-poignet.jpg", legende: "Au poignet" },
+    { src: "images/photos/rose-appli.jpg", legende: "Avec l'application" }
   ],
   noir: [
     { src: "images/photos/noir-face.jpg",    legende: "Vue de face" },
     { src: "images/photos/noir-studio.jpg",  legende: "Trois-quarts" },
     { src: "images/photos/noir-dos.jpg",     legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/noir-poignet.jpg", legende: "Au poignet" }
+    { src: "images/photos/noir-poignet.jpg", legende: "Au poignet" },
+    { src: "images/photos/noir-appli.jpg", legende: "Avec l'application" }
   ]
 };
 // Photo principale d'une couleur (carte produit, panier, recherche)
