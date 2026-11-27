@@ -42,12 +42,6 @@ const produits = {
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
   // Accessoires (prix d'exemple)
-  "coque-corail":    { nom: "Coque Corail", prix: 9, mensuel: 0, image: "images/coque-corail.svg", secours: "images/coque-corail.svg" },
-  "coque-menthe":    { nom: "Coque Menthe", prix: 9, mensuel: 0, image: "images/coque-menthe.svg", secours: "images/coque-menthe.svg" },
-  "coque-bleu":    { nom: "Coque Bleu ciel", prix: 9, mensuel: 0, image: "images/coque-bleu.svg", secours: "images/coque-bleu.svg" },
-  "coque-jaune":    { nom: "Coque Jaune soleil", prix: 9, mensuel: 0, image: "images/coque-jaune.svg", secours: "images/coque-jaune.svg" },
-  "coque-rose":    { nom: "Coque Rose", prix: 9, mensuel: 0, image: "images/coque-rose.svg", secours: "images/coque-rose.svg" },
-  "coque-nuit":    { nom: "Coque Bleu nuit", prix: 9, mensuel: 0, image: "images/coque-nuit.svg", secours: "images/coque-nuit.svg" }
 };
 
 
@@ -290,7 +284,7 @@ function afficherSuggestionsAccessoires() {
   if (!zone) return;
   const estAccessoire = function (id) { return /^coque-/.test(id) || /^etui-perso/.test(id) || ["film", "etui"].indexOf(id) !== -1; };
   const aUneMontre = Object.keys(panier).some(function (id) { return !estAccessoire(id); });
-  const groupes = [["coque", "Coques de protection"]];
+  const groupes = [];   // plus de coques en vente : seulement « Et aussi » (verre trempé, étui)
   let html = "";
   groupes.forEach(function (g) {
     const items = Object.keys(produits).filter(function (id) { return id.indexOf(g[0] + "-") === 0 && !panier[id]; });
@@ -555,8 +549,8 @@ auDefilement();
 const prixForfaitTexte = formaterPrix(PRIX_FORFAIT);
 
 const connaissances = [
-  { mots: ["couleur", "couleurs", "bracelet", "coque", "accessoire"], poids: 14,
-    reponse: "La Kidloc Explorer existe en trois couleurs : bleu, rose et noir. Choisissez la couleur sur la carte de la montre ou sur sa fiche. Nous proposons aussi des coques de protection (9 €), du verre trempé (7 €) et un étui de protection (12 €)." },
+  { mots: ["couleur", "couleurs", "bracelet", "accessoire"], poids: 14,
+    reponse: "La Kidloc Explorer existe en trois couleurs : bleu, rose et noir. Choisissez la couleur sur la carte de la montre ou sur sa fiche. Nous proposons aussi du verre trempé (7 €) et un étui de protection (12 €)." },
   { mots: ["promo", "black friday", "reduction", "solde", "remise", "code promo", "offre"], poids: 15,
     reponse: PROMO.actif ? "Black Friday : −" + Math.round(PROMO.taux * 100) + " % sur la Kidloc Explorer (" + tarif(55) + "), jusqu\'au 30 novembre. Le prix affiché est déjà remisé, aucun code n\'est nécessaire." : "L'offre Black Friday est terminée. Les prix affichés sont les prix normaux." },
 
@@ -782,7 +776,6 @@ setTimeout(function () {
 // =========================================================
 const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose noir choisir" },
-  { titre: "Coques de protection · 9 €", type: "Accessoire", cible: "#accessoires", mots: "coque coques protection choc accessoire etui" },
   { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose noir 55" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
@@ -1322,7 +1315,7 @@ function rendreFiche(cle) {
 
 // Le "routeur" : selon l'adresse (#montre-lien, #montres...), on affiche la fiche ou la page d'accueil.
 function afficherVue() {
-  const accessoire = /^#accessoire-(coque|film|etui)$/.exec(location.hash);
+  const accessoire = /^#accessoire-(film|etui)$/.exec(location.hash);
   if (accessoire) {
     rendreFicheAccessoire(accessoire[1]);
     elPrincipal.hidden = true;
