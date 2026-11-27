@@ -26,6 +26,35 @@
   <!-- Barre fine en haut : elle se remplit quand on fait défiler la page -->
   <div class="progression" id="progression"></div>
 
+  <!-- ============ ÉCRAN D'ACCUEIL (s'affiche avant la boutique) ============ -->
+  <div class="accueil" id="accueil" role="dialog" aria-modal="true" aria-labelledby="accueil-titre">
+    <div class="accueil-contenu">
+      <div class="accueil-texte">
+        <p class="logo"><img src="images/logo-icone.svg" alt="" class="logo-icone" width="40" height="40">Kid<span>loc</span></p>
+        <p class="accueil-titre" id="accueil-titre">Gardez le lien avec votre enfant, sans lui donner de téléphone.</p>
+        <p class="accueil-sous">La montre 4G avec SMS et GPS pour enfants, à 55 €.</p>
+        <button class="btn btn-principal btn-accueil" id="entrer">Découvrir la boutique</button>
+        <ul class="accueil-points">
+          <li>Localisation en direct</li>
+          <li>Zones de sécurité</li>
+        </ul>
+      </div>
+      <div class="accueil-images" aria-hidden="true">
+        <img src="images/photos/bleu-face.jpg" alt="" class="accueil-photo" data-secours="images/montre-gps.svg">
+      </div>
+    </div>
+  </div>
+  <!-- Si l'écran d'accueil a déjà été vu pendant cette visite, on le cache tout de suite -->
+  <script>
+    try {
+      if (sessionStorage.getItem("accueil-vu")) {
+        document.getElementById("accueil").style.display = "none";
+      } else {
+        document.documentElement.classList.add("bloque");
+      }
+    } catch (e) {}
+  </script>
+
   <!-- ============ BARRE D'ANNONCE (tout en haut) ============ -->
 
   <!-- Bandeau « démo » : le site est un projet d'apprentissage, pas une vraie boutique -->
