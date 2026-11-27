@@ -1423,3 +1423,11 @@ details[open] summary::after { transform: rotate(45deg); }
 .heros-visuel .heros-photo { object-fit: contain; background: #fff; }
 .accueil-photo { object-fit: contain; background: #fff; }
 .heros-visuel .heros-photo { aspect-ratio: 1000 / 914; }
+
+/* Diaporama du haut de page : les photos se fondent l'une dans l'autre */
+.heros-diapo { position: relative; aspect-ratio: 1 / 1 !important; background: #fff; overflow: hidden; }
+.heros-diapo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.9s ease; }
+.heros-diapo img.actif { opacity: 1; }
+.diapo-points { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+.diapo-points button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: rgba(18,38,63,0.25); cursor: pointer; transition: width 0.3s, background 0.3s; }
+.diapo-points button.actif { width: 26px; border-radius: 6px; background: var(--nuit); }

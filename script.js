@@ -1654,3 +1654,34 @@ if (!moinsAnim) {
   });
   elements.forEach(function (el) { obs.observe(el); });
 })();
+
+
+// 14) DIAPORAMA DU HAUT : les photos défilent toutes seules (toutes les 4 s), les points permettent de choisir.
+// Si le visiteur a demandé « réduire les animations », il n'y a pas de défilement automatique.
+(function () {
+  const diapo = document.querySelector(".heros-diapo");
+  if (!diapo) return;
+  const images = diapo.querySelectorAll("img");
+  const zonePoints = diapo.querySelector(".diapo-points");
+  let courant = 0, minuteur = null;
+  function afficher(n) {
+    courant = (n + images.length) % images.length;
+    images.forEach(function (im, k) { im.classList.toggle("actif", k === courant); });
+    zonePoints.querySelectorAll("button").forEach(function (p, k) { p.classList.toggle("actif", k === courant); });
+  }
+  images.forEach(function (im, k) {
+    const p = document.createElement("button");
+    p.type = "button";
+    p.setAttribute("aria-label", "Photo " + (k + 1));
+    p.addEventListener("click", function () { afficher(k); lancer(); });
+    zonePoints.appendChild(p);
+  });
+  function lancer() {
+    clearInterval(minuteur);
+    if (!moinsAnim) minuteur = setInterval(function () { afficher(courant + 1); }, 4000);
+  }
+  diapo.addEventListener("mouseenter", function () { clearInterval(minuteur); });
+  diapo.addEventListener("mouseleave", lancer);
+  afficher(0);
+  lancer();
+})();
