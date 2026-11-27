@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo-icone.svg">
-  <link rel="stylesheet" href="style.css?v=202611271030">
+  <link rel="stylesheet" href="style.css?v=202611271035">
 </head>
 <body>
 
@@ -53,6 +53,16 @@
         document.documentElement.classList.add("bloque");
       }
     } catch (e) {}
+
+    // Sécurité : le bouton marche même si le fichier script.js est ancien ou en retard (cache du navigateur).
+    document.getElementById("entrer").addEventListener("click", function () {
+      var accueil = document.getElementById("accueil");
+      accueil.classList.add("cache");
+      document.documentElement.classList.remove("bloque");
+      try { sessionStorage.setItem("accueil-vu", "1"); } catch (e) {}
+      setTimeout(function () { accueil.style.display = "none"; }, 600);
+      window.scrollTo(0, 0);
+    });
   </script>
 
   <!-- ============ BARRE D'ANNONCE (tout en haut) ============ -->
@@ -489,6 +499,6 @@
     </form>
   </section>
 
-  <script src="script.js?v=202611271030"></script>
+  <script src="script.js?v=202611271035"></script>
 </body>
 </html>
