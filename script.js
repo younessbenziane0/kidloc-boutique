@@ -480,25 +480,7 @@ formulaire.addEventListener("submit", function (evenement) {
 afficherPanier();
 
 
-// 8) L'ÉCRAN D'ACCUEIL : il se ferme quand on clique sur "Découvrir la boutique".
-const accueil = document.getElementById("accueil");
-
-function fermerAccueil() {
-  accueil.classList.add("cache");
-  document.querySelector(".heros").classList.add("entree");                 // fondu de disparition
-  document.documentElement.classList.remove("bloque");
-  try { sessionStorage.setItem("accueil-vu", "1"); } catch (erreur) {}
-  setTimeout(function () { accueil.style.display = "none"; }, 600);
-  window.scrollTo(0, 0);
-}
-
-document.getElementById("entrer").addEventListener("click", fermerAccueil);
-// Touche Échap : on peut aussi fermer l'accueil au clavier
-document.addEventListener("keydown", function (evenement) {
-  if (evenement.key === "Escape" && !accueil.classList.contains("cache") && accueil.style.display !== "none") {
-    fermerAccueil();
-  }
-});
+// 8) (L'écran d'accueil « Découvrir la boutique » a été supprimé : le site s'ouvre directement.)
 
 
 // 9) EFFET 3D : la photo du haut s'incline légèrement en suivant la souris.
@@ -781,14 +763,12 @@ if (titreHeros && !moinsAnim) {
   });
 }
 
-// Si l'écran d'accueil a déjà été vu, on lance directement l'animation d'arrivée.
-if (accueil.style.display === "none") {
-  document.querySelector(".heros").classList.add("entree");
-}
+// On lance directement l'animation d'arrivée du haut de page.
+document.querySelector(".heros").classList.add("entree");
 
 // 14) Le bouton de discussion fait un petit rebond au bout de quelques secondes pour attirer l'oeil.
 setTimeout(function () {
-  if (!moinsAnim && elChat.hidden && accueil.style.display === "none") {
+  if (!moinsAnim && elChat.hidden) {
     elChatBouton.classList.add("salut");
     setTimeout(function () { elChatBouton.classList.remove("salut"); }, 1000);
   }

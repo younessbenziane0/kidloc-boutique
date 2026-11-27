@@ -26,35 +26,6 @@
   <!-- Barre fine en haut : elle se remplit quand on fait défiler la page -->
   <div class="progression" id="progression"></div>
 
-  <!-- ============ ÉCRAN D'ACCUEIL (s'affiche avant la boutique) ============ -->
-  <div class="accueil" id="accueil" role="dialog" aria-modal="true" aria-labelledby="accueil-titre">
-    <div class="accueil-contenu">
-      <div class="accueil-texte">
-        <p class="logo"><img src="images/logo-icone.svg" alt="" class="logo-icone" width="40" height="40">Kid<span>loc</span></p>
-        <p class="accueil-titre" id="accueil-titre">Gardez le lien avec votre enfant, sans lui donner de téléphone.</p>
-        <p class="accueil-sous">La montre 4G avec SMS et GPS pour enfants, à 55 €.</p>
-        <button class="btn btn-principal btn-accueil" id="entrer">Découvrir la boutique</button>
-        <ul class="accueil-points">
-          <li>Localisation en direct</li>
-          <li>Zones de sécurité</li>
-        </ul>
-      </div>
-      <div class="accueil-images" aria-hidden="true">
-        <img src="images/photos/bleu-face.jpg" alt="" class="accueil-photo" data-secours="images/montre-gps.svg">
-      </div>
-    </div>
-  </div>
-  <!-- Si l'écran d'accueil a déjà été vu pendant cette visite, on le cache tout de suite -->
-  <script>
-    try {
-      if (sessionStorage.getItem("accueil-vu")) {
-        document.getElementById("accueil").style.display = "none";
-      } else {
-        document.documentElement.classList.add("bloque");
-      }
-    } catch (e) {}
-  </script>
-
   <!-- ============ BARRE D'ANNONCE (tout en haut) ============ -->
 
   <!-- Bandeau « démo » : le site est un projet d'apprentissage, pas une vraie boutique -->
@@ -103,16 +74,6 @@
           <p class="ligne-confiance"><strong id="depuis">55 €</strong> · Retours sous 14 jours · Application pour les parents incluse</p>
         </div>
 
-        <div class="heros-visuel">
-          <!-- Diaporama des photos de la montre : les images se fondent l'une dans l'autre (voir le script, partie « diaporama du haut ») -->
-          <div class="heros-photo heros-diapo" aria-label="Photos de la montre Kidloc Explorer">
-            <img src="images/photos/bleu-face.jpg" alt="Montre Kidloc Explorer bleue, vue de trois-quarts" class="actif">
-            <img src="images/photos/bleu-poignet.jpg" alt="Montre Kidloc Explorer bleue portée au poignet d'un enfant" loading="lazy">
-            <img src="images/photos/bleu-dos.jpg" alt="Dos de la montre Kidloc Explorer bleue" loading="lazy">
-            <img src="images/photos/noir-dos.jpg" alt="Dos de la montre Kidloc Explorer noire" loading="lazy">
-            <div class="diapo-points" role="group" aria-label="Choisir une photo"></div>
-          </div>
-        </div>
       </div>
     </section>
 
