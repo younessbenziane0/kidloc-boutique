@@ -1432,13 +1432,5 @@ details[open] summary::after { transform: rotate(45deg); }
 .diapo-points button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: rgba(18,38,63,0.25); cursor: pointer; transition: width 0.3s, background 0.3s; }
 .diapo-points button.actif { width: 26px; border-radius: 6px; background: var(--nuit); }
 
-/* Grande photo tout en haut du site */
-.banniere-haut { background: #fff; text-align: center; border-bottom: 1px solid var(--bordure); }
-.banniere-haut img { display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto; }
-@media (prefers-reduced-motion: no-preference) { .banniere-haut img { animation: zoom-entree 1.1s ease both; } }
-
-/* Le haut de page n'a plus de photo à droite : le texte est centré */
-.heros-contenu { grid-template-columns: 1fr; max-width: 760px; text-align: center; justify-items: center; }
-.heros-contenu .btn-ligne, .heros-contenu .heros-boutons { justify-content: center; }
-.banniere-haut + .heros { padding: 48px 0 56px; }
-.heros-texte .boutons { justify-content: center; }
+/* Photo des trois montres à droite du titre : coins arrondis, ombre légère */
+.heros-visuel .heros-trio { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 24px 50px rgba(18, 38, 63, 0.18); }
