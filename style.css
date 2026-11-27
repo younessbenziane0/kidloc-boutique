@@ -1415,3 +1415,11 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* Bandeau « site de démonstration » */
 .bandeau-demo { margin: 0; padding: 8px 16px; background: var(--nuit); color: white; text-align: center; font-size: 0.85rem; }
+
+/* Vraies photos des montres : on voit toute la montre (pas de recadrage), sur fond blanc comme les photos */
+.galerie .galerie-slide img { object-fit: contain; background: #fff; }
+.produit-photo { background: #fff; }
+.produit-photo .photo { object-fit: contain; }
+.heros-visuel .heros-photo { object-fit: contain; background: #fff; }
+.accueil-photo { object-fit: contain; background: #fff; }
+.heros-visuel .heros-photo { aspect-ratio: 1000 / 914; }

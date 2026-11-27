@@ -36,8 +36,8 @@ function htmlPrix(prix) {
 // 1) LE CATALOGUE.
 //    Chaque produit existe en 2 versions : montre seule, ou montre + forfait ("-abo").
 const produits = {
-  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/montre-horizon-bleu.svg", secours: "images/montre-horizon-bleu.svg" },
-  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/montre-horizon-bleu.svg", secours: "images/montre-horizon-bleu.svg" },
+  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg" },
+  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg" },
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
@@ -61,14 +61,42 @@ const couleursMontres = [
 ];
 const imageModele = { horizon: "horizon" };
 
-function vueMontre(modele, vue) { return "images/vue-" + imageModele[modele] + "-" + vue + ".svg"; }
-function imageCouleur(modele, couleur) { return "images/montre-" + imageModele[modele] + "-" + couleur + ".svg"; }
+// Les vraies photos de chaque couleur : quand on choisit une couleur, on n'affiche QUE les photos de cette couleur.
+const PHOTOS_MONTRE = {
+  bleu: [
+    { src: "images/photos/bleu-face.jpg",    legende: "Vue de face" },
+    { src: "images/photos/bleu-studio.jpg",  legende: "Trois-quarts" },
+    { src: "images/photos/bleu-dos.jpg",     legende: "Au dos : capteurs et charge" },
+    { src: "images/photos/bleu-poignet.jpg", legende: "Au poignet" }
+  ],
+  rose: [
+    { src: "images/photos/rose-face.jpg",    legende: "Vue de face" },
+    { src: "images/photos/rose-dos.jpg",     legende: "Au dos : capteurs et charge" },
+    { src: "images/photos/rose-poignet.jpg", legende: "Au poignet" }
+  ],
+  noir: [
+    { src: "images/photos/noir-face.jpg",    legende: "Vue de face" },
+    { src: "images/photos/noir-studio.jpg",  legende: "Trois-quarts" },
+    { src: "images/photos/noir-dos.jpg",     legende: "Au dos : capteurs et charge" },
+    { src: "images/photos/noir-poignet.jpg", legende: "Au poignet" }
+  ]
+};
+// Photo principale d'une couleur (carte produit, panier, recherche)
+function imageCouleur(modele, couleur) { return (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu)[0].src; }
+// Diapositives de la galerie de la fiche pour une couleur donnée
+function diapositivesFiche(nom, couleur) {
+  const liste = (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu).map(function (p) {
+    return { src: p.src, alt: nom + " " + nomCouleur(couleur).toLowerCase() + " : " + p.legende.toLowerCase(), legende: p.legende };
+  });
+  liste.push({ src: "images/appli.svg", alt: "L'application pour les parents : la carte et la position de l'enfant", legende: "L'application" });
+  return liste;
+}
 
 // Les pastilles de couleur (la première, "Standard", garde la photo d'origine)
-function htmlPastillesMontre(modele) {
+function htmlPastillesMontre(modele, prefixe) {
   let html = "";
   couleursMontres.forEach(function (c, i) {
-    html += '<label class="pastille-couleur"><input type="radio" name="couleur-' + modele + '" value="' + c.cle + '"' + (i === 0 ? " checked" : "") + '><span style="background:' + c.hex + '"></span><em>' + c.nom + "</em></label>";
+    html += '<label class="pastille-couleur"><input type="radio" name="' + (prefixe || "") + 'couleur-' + modele + '" value="' + c.cle + '"' + (i === 0 ? " checked" : "") + '><span style="background:' + c.hex + '"></span><em>' + c.nom + "</em></label>";
   });
   return html;
 }
@@ -883,7 +911,7 @@ document.addEventListener("click", function (evenement) {
 // =========================================================
 const fiches = {
   horizon: {
-    nom: "Kidloc Explorer", prix: 55, image: "images/montre-horizon-bleu.svg", secours: "images/montre-horizon-bleu.svg",
+    nom: "Kidloc Explorer", prix: 55, image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg",
     accroche: "Puce 4G, SMS et GPS : la montre qui garde le lien",
     description: [
       "Kidloc Explorer est une montre simple et complète pour les enfants. Sa puce 4G la garde connectée, et le GPS indique à tout moment où se trouve votre enfant sur la carte de l'application.",
@@ -1182,22 +1210,14 @@ function rendreFiche(cle) {
     '<div class="conteneur">' +
       '<a class="fiche-retour" href="#montres">← Retour aux montres</a>' +
       '<div class="fiche-haut">' +
-        '<div class="fiche-photo"><span class="badge-promo" data-promo="' + f.prix + '"></span>' + htmlGalerie([
-          { src: f.image, alt: "Montre " + f.nom, secours: f.secours, legende: "Vue de face" },
-          { src: vueMontre(cle, "troisquarts"), alt: f.nom + " vue de trois-quarts", legende: "Trois-quarts" },
-          { src: vueMontre(cle, "profil"), alt: f.nom + " vue de profil", legende: "De profil" },
-          { src: vueMontre(cle, "dos"), alt: f.nom + " vue de dos avec les capteurs", legende: "Au dos : capteurs et charge" },
-          { src: vueMontre(cle, "poignet"), alt: f.nom + " portée au poignet", legende: "Au poignet" },
-          { src: vueMontre(cle, "zoom"), alt: "Gros plan sur l'écran de " + f.nom, legende: "Gros plan sur l'écran" },
-          { src: "images/appli.svg", alt: "L'application pour les parents : la carte et la position de l'enfant", legende: "L'application" }
-        ]) + '</div>' +
+        '<div class="fiche-photo"><span class="badge-promo" data-promo="' + f.prix + '"></span>' + htmlGalerie(diapositivesFiche(f.nom, "bleu")) + '</div>' +
         "<div>" +
           '<h1 class="fiche-titre">' + f.nom + "</h1>" +
           '<p class="fiche-accroche">' + f.accroche + "</p>" +
           '<div class="fiche-note">' + etoiles(s.moyenne) + "<strong>" + nombreFr(s.moyenne) + '</strong> <a href="#" class="lien-avis">' + s.total + (s.clients === 0 ? " avis d'exemple" : " avis") + "</a></div>" +
           htmlInfosProduit(cle) +
           '<p class="fiche-prix">' + htmlPrix(f.prix) + "</p>" +
-          '<fieldset class="offres"><legend>Couleur : <strong id="fiche-couleur-nom">Bleu</strong></legend><div class="pastilles-couleur">' + htmlPastillesMontre(cle) + "</div></fieldset>" +
+          '<fieldset class="offres"><legend>Couleur : <strong id="fiche-couleur-nom">Bleu</strong></legend><div class="pastilles-couleur">' + htmlPastillesMontre(cle, "fiche-") + "</div></fieldset>" +
           '<div class="grave-champ"><label for="grave-fiche">Personnaliser : prénom gravé au dos <small>(facultatif, gratuit, 10 lettres max.)</small></label><input type="text" id="grave-fiche" maxlength="10" placeholder="Ex. : Léo" autocomplete="off"></div>' +
           '<fieldset class="offres"><legend>Votre formule</legend>' +
             '<label class="offre"><input type="radio" name="fiche-offre" value="" checked><span>Montre seule<small>' + formaterPrix(prixVente(f.prix)) + "</small></span></label>" +
@@ -1286,17 +1306,18 @@ function rendreFiche(cle) {
   // Bouton "Ajouter au panier" : on regarde quelle formule est cochée
   document.getElementById("fiche-ajouter").addEventListener("click", function () {
     const choix = elFiche.querySelector('input[name="fiche-offre"]:checked');
-    const couleur = elFiche.querySelector('input[name="couleur-' + cle + '"]:checked');
+    const couleur = elFiche.querySelector('input[name="fiche-couleur-' + cle + '"]:checked');
     const champGrave = document.getElementById("grave-fiche");
     const grave = champGrave ? nettoyerTexte(champGrave.value) : "";
     ajouter(cle + (choix ? choix.value : "") + (couleur && couleur.value ? "@" + couleur.value : "") + (grave ? "~" + encodeURIComponent(grave) : ""));
   });
-  const photoFiche = elFiche.querySelector(".fiche-photo img");
-  const origineFiche = photoFiche.getAttribute("src");
-  elFiche.querySelectorAll('input[name="couleur-' + cle + '"]').forEach(function (radio) {
+  // Changement de couleur : on remplace TOUTE la galerie par les photos de la couleur choisie
+  elFiche.querySelectorAll('input[name="fiche-couleur-' + cle + '"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       document.getElementById("fiche-couleur-nom").textContent = nomCouleur(radio.value);
-      photoFiche.src = radio.value ? imageCouleur(cle, radio.value) : origineFiche;
+      const zone = elFiche.querySelector(".fiche-photo");
+      zone.querySelector(".galerie").outerHTML = htmlGalerie(diapositivesFiche(f.nom, radio.value));
+      activerGalerie(zone);
     });
   });
 
