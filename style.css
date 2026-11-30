@@ -1605,3 +1605,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
   .comparatif th, .comparatif td { padding: 12px 10px; font-size: 0.9rem; }
   .comparatif tbody th { width: 32%; }
 }
+
+/* Logo minimaliste : un repère en trait + le mot « kidloc » en minuscules, une seule couleur */
+.logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em; gap: 8px; }
+.logo-icone { width: 30px; height: 30px; }
+.logo-pied { font-size: 1.4rem; }
+@media (max-width: 600px) { .logo { font-size: 1.25rem; } .logo-icone { width: 26px; height: 26px; } }
