@@ -668,8 +668,8 @@ details[open] summary::after { transform: rotate(45deg); }
 .mot { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ticker-piste { animation: defilement 36s linear infinite; }
-  .ticker:hover .ticker-piste { animation-play-state: paused; }       /* pause au survol */
+  
+  
   @keyframes defilement { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* Grand titre : les mots montent l'un après l'autre */
@@ -895,7 +895,7 @@ details[open] summary::after { transform: rotate(45deg); }
   .hero-montres li:nth-child(6) { animation-delay: 1s; animation-duration: 3.7s; }
 
   /* Deuxième ligne du bandeau défilant : elle va dans l'autre sens */
-  .ticker-piste { animation-duration: 28s; }
+  
 
   /* Étoiles : elles scintillent */
   .etoiles::before { animation: scintille 3s ease-in-out infinite; }
@@ -914,8 +914,7 @@ details[open] summary::after { transform: rotate(45deg); }
   .ligne:nth-child(3) { animation-delay: 0.12s; }
 
   /* Bouton de discussion : onde douce en continu */
-  .chat-bouton { animation: onde-chat 2.8s ease-out infinite; }
-  @keyframes onde-chat { 0% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(18, 38, 63, 0.45); } 70%, 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 16px rgba(18, 38, 63, 0); } }
+  
 
   /* Image de l'appli : elle se redresse en défilant */
   .appli-img { animation: flotte 7s ease-in-out infinite alternate; }
@@ -1573,3 +1572,36 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
   .avec-barre-achat .pied { padding-bottom: 96px; }
 }
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) { .barre-achat { transition: none; } }
+
+
+/* =========================================================
+   VERSION CALME ET LISIBLE : plus de défilement, contrastes corrigés
+   ========================================================= */
+
+/* Bande d'engagements : une ligne fixe qui passe à la ligne sur téléphone (plus de texte qui défile) */
+.ticker { -webkit-mask-image: none; mask-image: none; padding: 16px 0; }
+.ticker-groupe { flex-wrap: wrap; justify-content: center; gap: 8px 28px; white-space: normal; padding: 0 16px; }
+.ticker-groupe li { gap: 28px; }
+.ticker-groupe li:last-child::after { display: none; }
+@media (max-width: 600px) { .ticker-groupe { gap: 6px 18px; font-size: 0.9rem; } .ticker-groupe li { gap: 18px; } }
+
+/* Contrastes */
+.pied .logo span, .logo-pied span { color: #ff9a62; }          /* orange clair sur bleu nuit */
+.tableau tbody tr:hover td, .tableau tbody tr:hover th { background: var(--fond-clair); color: var(--nuit); }
+.tableau tbody tr:hover .prix-promo { color: var(--achat); }
+.tableau tbody tr:hover .prix-barre { color: var(--texte-doux); }
+
+/* Tableau comparatif : montre ou téléphone */
+.comparatif-defile { margin-top: 36px; overflow-x: auto; }
+.comparatif { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--bordure); border-radius: 12px; overflow: hidden; }
+.comparatif caption { text-align: left; font-family: var(--police-titre); font-weight: 800; font-size: 1.2rem; color: var(--nuit); padding: 0 0 12px; }
+.comparatif th, .comparatif td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+.comparatif tbody tr:last-child th, .comparatif tbody tr:last-child td { border-bottom: 0; }
+.comparatif thead th { background: var(--nuit); color: white; font-family: var(--police-titre); }
+.comparatif tbody th { font-weight: 700; color: var(--nuit); width: 34%; }
+.comparatif td { color: var(--texte-doux); }
+.comparatif td.oui { color: var(--vert); font-weight: 700; background: #f1faf8; }
+@media (max-width: 600px) {
+  .comparatif th, .comparatif td { padding: 12px 10px; font-size: 0.9rem; }
+  .comparatif tbody th { width: 32%; }
+}
