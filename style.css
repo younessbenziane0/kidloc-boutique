@@ -1517,3 +1517,37 @@ html, body { overflow-x: clip; }          /* plus de défilement de côté */
   .tiroir { padding: 18px 16px; }
   .chat-bouton { padding: 10px 14px; font-size: 0.9rem; }
 }
+
+/* =========================================================
+   FINITIONS : fondu de couleur, panier, détails du navigateur
+   ========================================================= */
+
+/* Détails du navigateur aux couleurs du site */
+::selection { background: var(--nuit); color: white; }
+input, textarea { caret-color: var(--achat); }
+html { scrollbar-color: #9aa8ba var(--fond-clair); }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
+
+/* Retour tactile : sur téléphone, la carte et le bouton réagissent au doigt */
+@media (hover: none) {
+  .btn:active, .btn-panier:active, .produit:active { transform: scale(0.98); }
+  .btn, .btn-panier, .produit { transition: transform 0.12s ease-out; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Changement de couleur : fondu + léger zoom de la photo */
+  .photo { transition: opacity 0.18s ease-out, filter 0.18s ease-out; }
+  .photo.photo-change { opacity: 0; filter: blur(4px); }
+
+  /* Pastille de couleur choisie : petit rebond */
+  .pastille-couleur input:checked + span { animation: choix 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes choix { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
+
+  /* Panier : le fond s'assombrit en fondu, les lignes arrivent en cascade */
+  .fond-noir:not([hidden]) { animation: apparait 0.25s ease-out both; }
+  .tiroir { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .tiroir.entree .ligne { animation: monte 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .tiroir.entree .ligne:nth-child(2) { animation-delay: 0.06s; }
+  .tiroir.entree .ligne:nth-child(3) { animation-delay: 0.12s; }
+  .tiroir.entree .ligne:nth-child(n+4) { animation-delay: 0.18s; }
+}

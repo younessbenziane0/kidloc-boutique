@@ -369,6 +369,10 @@ function afficherPanier() {
 
 // 6) Ouvrir / fermer le tiroir
 function ouvrirPanier() {
+  if (!tiroir.classList.contains("ouvert")) {
+    tiroir.classList.add("entree");                       // les lignes arrivent l'une après l'autre
+    setTimeout(function () { tiroir.classList.remove("entree"); }, 900);
+  }
   tiroir.classList.add("ouvert");
   tiroir.setAttribute("aria-hidden", "false");
   fondNoir.hidden = false;
@@ -1560,11 +1564,24 @@ document.querySelectorAll(".produit").forEach(function (carte) {
   bloc.addEventListener("change", function () {
     const choix = bloc.querySelector("input:checked").value;
     bloc.querySelector(".couleur-nom").textContent = nomCouleur(choix);
-    photo.src = choix ? imageCouleur(modele, choix) : origine;
+    changerPhotoEnFondu(photo, choix ? imageCouleur(modele, choix) : origine);
     if (!choix && secoursOrigine) photo.dataset.secours = secoursOrigine;
   });
 });
 
+
+// La photo change de couleur en fondu : l'ancienne s'estompe, la nouvelle se charge, puis réapparaît.
+function changerPhotoEnFondu(photo, nouvelleSource) {
+  if (moinsAnim) { photo.src = nouvelleSource; return; }
+  photo.classList.add("photo-change");
+  const suivante = new Image();
+  const afficher = function () {
+    photo.src = nouvelleSource;
+    requestAnimationFrame(function () { photo.classList.remove("photo-change"); });
+  };
+  suivante.onload = suivante.onerror = afficher;
+  setTimeout(function () { suivante.src = nouvelleSource; }, 140);   // laisse finir l'estompage
+}
 
 // 21) EFFETS À LA SOURIS : photos qui s'inclinent en 3D, fond du haut qui suit le curseur
 (function () {
