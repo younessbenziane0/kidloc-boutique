@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo-icone.svg?v=2">
-  <link rel="stylesheet" href="style.css?v=202611306">
+  <link rel="stylesheet" href="style.css?v=202611307">
 </head>
 <body>
   <a class="lien-evitement" href="#montres">Aller directement à la montre</a>
@@ -209,6 +209,23 @@
             <li><strong>Les zones de sécurité</strong><span>Dessinez l'école, la maison, chez les grands-parents. Vous êtes prévenu quand il arrive ou quand il part.</span></li>
             <li><strong>L'historique des trajets</strong><span>Retrouvez par où il est passé dans la journée.</span></li>
           </ul>
+
+          <!-- Démo à essayer : on déplace l'enfant sur la carte, l'alerte se déclenche en sortant de la zone -->
+          <div class="demo-carte" id="demo-carte">
+            <h3>Essayez : déplacez Léo</h3>
+            <div class="demo-zone" id="demo-zone">
+              <svg viewBox="0 0 300 180" class="demo-svg" aria-hidden="true">
+                <rect width="300" height="180" fill="#eaf0f6"/>
+                <path d="M0 120 C60 100 90 150 150 130 S260 90 300 110" fill="none" stroke="#ffffff" stroke-width="12"/>
+                <path d="M70 0 C80 60 60 110 90 180" fill="none" stroke="#ffffff" stroke-width="9"/>
+                <circle cx="110" cy="85" r="52" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="110" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0b5a54" font-family="Figtree, Arial, sans-serif">Zone « École »</text>
+              </svg>
+              <button type="button" class="demo-leo" id="demo-leo" aria-label="Léo : déplacez-le avec la souris, le doigt ou les flèches du clavier" style="left:36.7%;top:47%"></button>
+            </div>
+            <p class="demo-etat" id="demo-etat" role="status" aria-live="polite">Léo est dans la zone « École ».</p>
+            <p class="petit">Démonstration : voici comment l'application vous prévient quand il sort d'une zone.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -394,6 +411,8 @@
   <section class="fiche" id="fiche" aria-live="polite" hidden></section>
 
   <!-- ============ PIED DE PAGE ============ -->
+  <button type="button" class="haut-page" id="haut-page" aria-label="Retour en haut de la page" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
   <!-- Barre d'achat collée en bas sur téléphone : apparaît quand la fiche produit n'est plus visible -->
   <div class="barre-achat" id="barre-achat" hidden>
     <div><strong id="barre-prix">52 €</strong><span>Kidloc Explorer</span></div>
@@ -410,6 +429,7 @@
         <p><strong>Boutique</strong></p>
         <p><a href="#montres">La montre</a></p>
         <p><a href="#faq">Questions</a></p>
+        <p><button type="button" class="lien-bouton" id="partager">Partager la boutique</button></p>
       </div>
       <div>
         <p><strong>Informations</strong></p>
@@ -491,6 +511,6 @@
     </form>
   </section>
 
-  <script src="script.js?v=202611304"></script>
+  <script src="script.js?v=202611307"></script>
 </body>
 </html>

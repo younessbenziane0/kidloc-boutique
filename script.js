@@ -1708,3 +1708,76 @@ if (!moinsAnim) {
   new MutationObserver(mettreAJour).observe(tiroir, { attributes: true, attributeFilter: ["class"] });
   mettreAJour();
 })();
+
+
+// 26) DÉMO DE LA CARTE : Léo se déplace (souris, doigt ou flèches) et l'alerte se déclenche quand il sort de la zone.
+(function () {
+  const zone = document.getElementById("demo-zone");
+  const leo = document.getElementById("demo-leo");
+  const carte = document.getElementById("demo-carte");
+  const etat = document.getElementById("demo-etat");
+  if (!zone || !leo) return;
+  const centre = { x: 110 / 300, y: 85 / 180 };         // centre de la zone, en proportion de la carte
+  const rayon = 52 / 300;                                  // rayon de la zone, en proportion de la largeur
+  let x = 0.367, y = 0.47;                                 // position de Léo (0 à 1)
+
+  function placer() {
+    leo.style.left = (x * 100) + "%";
+    leo.style.top = (y * 100) + "%";
+    const l = zone.clientWidth, h = zone.clientHeight;
+    const dx = (x - centre.x) * l, dy = (y - centre.y) * h;
+    const dehors = Math.sqrt(dx * dx + dy * dy) > rayon * l;
+    const etaitDehors = carte.classList.contains("dehors");
+    carte.classList.toggle("dehors", dehors);
+    if (dehors !== etaitDehors) {
+      etat.textContent = dehors ? "Alerte : Léo vient de quitter la zone « École »." : "Léo est dans la zone « École ».";
+    }
+  }
+  function deplacer(clientX, clientY) {
+    const r = zone.getBoundingClientRect();
+    x = Math.min(0.97, Math.max(0.03, (clientX - r.left) / r.width));
+    y = Math.min(0.95, Math.max(0.05, (clientY - r.top) / r.height));
+    placer();
+  }
+  leo.addEventListener("pointerdown", function (e) { leo.setPointerCapture(e.pointerId); e.preventDefault(); });
+  leo.addEventListener("pointermove", function (e) { if (leo.hasPointerCapture(e.pointerId)) deplacer(e.clientX, e.clientY); });
+  leo.addEventListener("keydown", function (e) {
+    const pas = 0.04, touches = { ArrowLeft: [-pas, 0], ArrowRight: [pas, 0], ArrowUp: [0, -pas], ArrowDown: [0, pas] };
+    if (!touches[e.key]) return;
+    e.preventDefault();
+    x = Math.min(0.97, Math.max(0.03, x + touches[e.key][0]));
+    y = Math.min(0.95, Math.max(0.05, y + touches[e.key][1]));
+    placer();
+  });
+  window.addEventListener("resize", placer);
+})();
+
+
+// 27) RETOUR EN HAUT : le bouton apparaît quand on a bien descendu la page.
+(function () {
+  const bouton = document.getElementById("haut-page");
+  if (!bouton) return;
+  window.addEventListener("scroll", function () {
+    const montrer = window.scrollY > 900;
+    if (montrer && bouton.hidden) bouton.hidden = false;
+    requestAnimationFrame(function () { bouton.classList.toggle("visible", montrer); });
+  }, { passive: true });
+  bouton.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: moinsAnim ? "auto" : "smooth" }); });
+})();
+
+
+// 28) PARTAGER LA BOUTIQUE : le menu de partage du téléphone, sinon on copie le lien.
+(function () {
+  const bouton = document.getElementById("partager");
+  if (!bouton) return;
+  bouton.addEventListener("click", function () {
+    const donnees = { title: document.title, text: "Kidloc : montre GPS 4G pour enfants", url: location.href.split("#")[0] };
+    if (navigator.share) { navigator.share(donnees).catch(function () {}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(donnees.url).then(function () {
+        bouton.textContent = "Lien copié";
+        setTimeout(function () { bouton.textContent = "Partager la boutique"; }, 2000);
+      }).catch(function () {});
+    }
+  });
+})();
