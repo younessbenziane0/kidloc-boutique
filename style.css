@@ -1551,3 +1551,25 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
   .tiroir.entree .ligne:nth-child(3) { animation-delay: 0.12s; }
   .tiroir.entree .ligne:nth-child(n+4) { animation-delay: 0.18s; }
 }
+
+/* =========================================================
+   TOUCHES PRO : lien d'évitement, barre d'achat mobile
+   ========================================================= */
+
+/* Lien d'évitement : invisible, il apparaît au clavier (Tab) pour aller droit au contenu */
+.lien-evitement { position: fixed; top: 8px; left: 8px; z-index: 100; background: var(--nuit); color: white; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; transform: translateY(-150%); transition: transform 0.2s ease-out; }
+.lien-evitement:focus { transform: none; }
+
+/* Barre d'achat : seulement sur téléphone */
+.barre-achat { display: none; }
+@media (max-width: 800px) {
+  .barre-achat { position: fixed; left: 0; right: 0; bottom: 0; z-index: 28; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: white; border-top: 1px solid var(--bordure); box-shadow: 0 -6px 18px rgba(18, 38, 63, 0.12); transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .barre-achat[hidden] { display: none; }
+  .barre-achat.visible { transform: none; }
+  .barre-achat strong { display: block; font-family: var(--police-titre); font-size: 1.25rem; color: var(--nuit); line-height: 1.2; }
+  .barre-achat span { font-size: 0.8rem; color: var(--texte-doux); }
+  .barre-achat .btn { padding: 12px 20px; flex: none; }
+  .avec-barre-achat .chat-bouton { bottom: 84px; }
+  .avec-barre-achat .pied { padding-bottom: 96px; }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) { .barre-achat { transition: none; } }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://younessbenziane0.github.io/kidloc-boutique/sitemap.xml

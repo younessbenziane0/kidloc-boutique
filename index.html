@@ -6,13 +6,28 @@
   <title>Kidloc — Montres GPS pour enfants</title>
   <meta name="description" content="Montre GPS 4G pour enfants à 55 €. Gardez le lien sans lui donner de téléphone.">
 
+  <meta name="theme-color" content="#12263f">
+  <link rel="canonical" href="https://younessbenziane0.github.io/kidloc-boutique/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Kidloc">
+  <meta property="og:title" content="Kidloc — Montres GPS pour enfants">
+  <meta property="og:description" content="Montre GPS 4G pour enfants à 55 €. Gardez le lien sans lui donner de téléphone.">
+  <meta property="og:url" content="https://younessbenziane0.github.io/kidloc-boutique/">
+  <meta property="og:image" content="https://younessbenziane0.github.io/kidloc-boutique/images/photos/trio.jpg">
+  <meta property="og:image:alt" content="Les trois couleurs de la montre Kidloc Explorer : noir, bleu et rose">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Product","name":"Kidloc Explorer","description":"Montre GPS 4G pour enfants avec SMS et localisation en temps réel.","image":"https://younessbenziane0.github.io/kidloc-boutique/images/photos/trio.jpg","brand":{"@type":"Brand","name":"Kidloc"},"offers":{"@type":"Offer","price":"55","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://younessbenziane0.github.io/kidloc-boutique/#montres"}}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo-icone.svg">
-  <link rel="stylesheet" href="style.css?v=202611302">
+  <link rel="stylesheet" href="style.css?v=202611303">
 </head>
 <body>
+  <a class="lien-evitement" href="#montres">Aller directement à la montre</a>
 
   <!-- ============ BANDEAU BLACK FRIDAY (avec compte à rebours) ============ -->
   <div class="bf" id="bf" role="region" aria-label="Offre Black Friday">
@@ -368,6 +383,12 @@
   <section class="fiche" id="fiche" aria-live="polite" hidden></section>
 
   <!-- ============ PIED DE PAGE ============ -->
+  <!-- Barre d'achat collée en bas sur téléphone : apparaît quand la fiche produit n'est plus visible -->
+  <div class="barre-achat" id="barre-achat" hidden>
+    <div><strong id="barre-prix">52 €</strong><span>Kidloc Explorer</span></div>
+    <button type="button" class="btn btn-principal" id="barre-bouton">Ajouter au panier</button>
+  </div>
+
   <footer class="pied">
     <div class="conteneur pied-contenu">
       <div>
@@ -377,7 +398,6 @@
       <div>
         <p><strong>Boutique</strong></p>
         <p><a href="#montres">La montre</a></p>
-        <p></p>
         <p><a href="#faq">Questions</a></p>
       </div>
       <div>
@@ -460,6 +480,6 @@
     </form>
   </section>
 
-  <script src="script.js?v=202611302"></script>
+  <script src="script.js?v=202611304"></script>
 </body>
 </html>

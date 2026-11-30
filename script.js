@@ -1678,3 +1678,33 @@ if (!moinsAnim) {
   afficher(0);
   lancer();
 })();
+
+
+// 25) BARRE D'ACHAT SUR TÉLÉPHONE : une fois la fiche de la montre dépassée, un bouton « Ajouter au panier » reste en bas de l'écran.
+(function () {
+  const barre = document.getElementById("barre-achat");
+  const produit = document.getElementById("produit-horizon");
+  const boutonProduit = produit && produit.querySelector("[data-ajouter]");
+  if (!barre || !boutonProduit) return;
+  const prix = produit.querySelector(".produit-prix");
+  const prixBarre = document.getElementById("barre-prix");
+  let visible = false;
+
+  function mettreAJour() {
+    const depasse = produit.getBoundingClientRect().bottom < 80;   // la fiche est sortie par le haut
+    const doitMontrer = depasse && !tiroir.classList.contains("ouvert") && window.matchMedia("(max-width: 800px)").matches;
+    if (doitMontrer === visible) return;
+    visible = doitMontrer;
+    const prixFinal = prix && (prix.querySelector(".prix-promo") || prix);
+    if (prixFinal) prixBarre.textContent = prixFinal.textContent.replace(/\s+/g, " ").trim();
+    if (visible) { barre.hidden = false; requestAnimationFrame(function () { barre.classList.add("visible"); }); }
+    else { barre.classList.remove("visible"); setTimeout(function () { if (!visible) barre.hidden = true; }, moinsAnim ? 0 : 300); }
+    document.body.classList.toggle("avec-barre-achat", visible);
+  }
+
+  document.getElementById("barre-bouton").addEventListener("click", function () { boutonProduit.click(); });
+  window.addEventListener("scroll", mettreAJour, { passive: true });
+  window.addEventListener("resize", mettreAJour);
+  new MutationObserver(mettreAJour).observe(tiroir, { attributes: true, attributeFilter: ["class"] });
+  mettreAJour();
+})();
