@@ -41,6 +41,8 @@ const produits = {
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
+  // Montre pour adulte (prix d'exemple, à remplacer par le vrai prix)
+  "adulte":  { nom: "Kidloc Active (adulte)",       prix: 79, mensuel: 0, image: "images/adulte.svg",  secours: "images/adulte.svg" },
   // Accessoires (prix d'exemple)
 };
 
@@ -282,7 +284,7 @@ function retirer(id) {
 function afficherSuggestionsAccessoires() {
   const zone = document.getElementById("tiroir-acc");
   if (!zone) return;
-  const estAccessoire = function (id) { return /^coque-/.test(id) || /^etui-perso/.test(id) || ["film", "etui"].indexOf(id) !== -1; };
+  const estAccessoire = function (id) { return /^coque-/.test(id) || /^etui-perso/.test(id) || ["film", "etui", "adulte"].indexOf(id) !== -1; };
   const aUneMontre = Object.keys(panier).some(function (id) { return !estAccessoire(id); });
   const groupes = [];   // plus de coques en vente : seulement « Et aussi » (verre trempé, étui)
   let html = "";
@@ -781,6 +783,7 @@ setTimeout(function () {
 const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose noir choisir" },
   { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose noir 55" },
+  { titre: "Kidloc Active · montre adulte · " + formaterPrix(prixVente(79)), type: "Montre", cible: "#accessoire-adulte", mots: "adulte active montre connectee sport sante sommeil frequence cardiaque pas bluetooth homme femme" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
   { titre: "Comment ça marche", type: "Rubrique", cible: "#appli", mots: "comment marche application appli carte zone securite historique trajet installer" },
@@ -981,6 +984,7 @@ const infosProduits = {
 };
 function htmlInfosProduit(cle) {
   const i = infosProduits[cle];
+  if (!i) return "";                          // produit récent : aucun chiffre de ventes affiché
   return '<p class="fiche-infos"><span><strong>' + i.ventes.toLocaleString("fr-FR") + '</strong> vendus</span>' +
          '<span>Mis en vente en <strong>' + i.depuis + '</strong></span>' +
          '<em>Chiffres d\'exemple</em></p>';
@@ -996,6 +1000,16 @@ const couleursAccessoires = [
 ];
 
 const fichesAccessoires = {
+  adulte: {
+    unique: true, titre: "Kidloc Active (montre adulte)", pluriel: "Kidloc Active", prix: 79,
+    accroche: "Une montre connectée sobre pour suivre sa journée, ses pas et son sommeil.",
+    description: [
+      "Kidloc Active est une montre connectée pour adulte, au cadran rond et au bracelet noir discret. Elle affiche l'heure, les notifications du téléphone et suit l'activité de la journée : pas, fréquence cardiaque et sommeil.",
+      "Elle se connecte au téléphone en Bluetooth et se recharge par un câble magnétique. Un seul produit, simple à utiliser au quotidien."
+    ],
+    caracteristiques: [["Écran", "Rond, 1,4 pouce, tactile couleur (exemple)"], ["Suivi santé", "Pas, fréquence cardiaque, sommeil (exemple)"], ["Notifications", "Appels, SMS et applications (exemple)"], ["Connexion", "Bluetooth 5.0, iPhone et Android (exemple)"], ["Résistance à l'eau", "5 ATM (exemple)"], ["Autonomie", "Jusqu'à 7 jours (exemple)"], ["Charge", "Câble USB magnétique (exemple)"], ["Couleur", "Noir"]],
+    garanties: ["Garantie de 3 mois", "Retours sous 14 jours", "Câble de charge inclus"]
+  },
   film: {
     unique: true, titre: "Verre trempé (lot de 3)", pluriel: "Verre trempé", prix: 7,
     accroche: "Trois verres trempés pour protéger l'écran des chocs et des rayures.",
@@ -1087,6 +1101,7 @@ function activerGalerie(racine) {
 
 function rendreFicheAccessoire(type) {
   const f = fichesAccessoires[type];
+  const estMontreAdulte = type === "adulte";
   const autreType = type === "film" ? "etui" : (type === "etui" ? "film" : "etui");
   const autre = fichesAccessoires[autreType];
   const unique = !!f.unique;
@@ -1095,23 +1110,24 @@ function rendreFicheAccessoire(type) {
            '<span style="background:' + c.hex + '"></span><em>' + c.nom + "</em></label>";
   }).join("");
   const lignes = f.caracteristiques.map(function (l) { return '<tr><th scope="row">' + l[0] + "</th><td>" + l[1] + "</td></tr>"; }).join("");
-  const moyenneAcc = Math.round(f.avis.reduce(function (t, a) { return t + a.note; }, 0) / f.avis.length * 10) / 10;
-  const avisAcc = f.avis.map(function (a) {
+  const avisListe = f.avis || [];
+  const moyenneAcc = avisListe.length ? Math.round(avisListe.reduce(function (t, a) { return t + a.note; }, 0) / avisListe.length * 10) / 10 : 0;
+  const avisAcc = avisListe.map(function (a) {
     return '<article class="avis"><div class="avis-entete">' + etoiles(a.note) + "<strong>" + echapper(a.nom) + '</strong><span class="etiquette-avis">Avis d\'exemple</span></div>' +
            "<h3>" + echapper(a.titre) + "</h3><p>" + echapper(a.texte) + "</p></article>";
   }).join("");
 
   elFiche.innerHTML =
     '<div class="conteneur">' +
-      '<a class="fiche-retour" href="#accessoires">← Retour aux accessoires</a>' +
+      (estMontreAdulte ? '<a class="fiche-retour" href="#montres-adulte">← Retour aux montres</a>' : '<a class="fiche-retour" href="#accessoires">← Retour aux accessoires</a>') +
       '<div class="fiche-haut">' +
         '<div class="fiche-photo">' + (unique ? '<img id="acc-photo" src="images/' + type + '.svg" alt="' + f.titre + '">' : htmlGalerie(couleursAccessoires.map(function (c) { return { src: "images/" + type + "-" + c.cle + ".svg", alt: f.titre + " " + c.nom }; }))) + '</div>' +
         "<div>" +
           '<h1 class="fiche-titre" id="acc-titre">' + f.titre + (unique ? "" : " Corail") + "</h1>" +
           '<p class="fiche-accroche">' + f.accroche + "</p>" +
-          '<div class="fiche-note">' + etoiles(moyenneAcc) + "<strong>" + nombreFr(moyenneAcc) + '</strong> <a href="#" class="lien-avis">' + f.avis.length + " avis d'exemple</a></div>" +
+          (avisListe.length ? '<div class="fiche-note">' + etoiles(moyenneAcc) + "<strong>" + nombreFr(moyenneAcc) + '</strong> <a href="#" class="lien-avis">' + avisListe.length + " avis d'exemple</a></div>" : "") +
           htmlInfosProduit(type) +
-          '<p class="fiche-prix">' + formaterPrix(f.prix) + "</p>" +
+          '<p class="fiche-prix">' + htmlPrix(f.prix) + "</p>" +
           (unique ? "" : '<fieldset class="offres"><legend>Couleur : <strong id="acc-couleur-nom">Corail</strong></legend><div class="pastilles-couleur">' + pastilles + "</div></fieldset>") +
           '<button class="btn btn-principal btn-large" id="acc-ajouter">Ajouter au panier</button>' +
           '<ul class="fiche-garanties">' + f.garanties.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul>" +
@@ -1122,16 +1138,17 @@ function rendreFicheAccessoire(type) {
         '<div><h2>Caractéristiques</h2><table class="fiche-table"><tbody>' + lignes + "</tbody></table>" +
         '<p class="petit">Valeurs d\'exemple : à remplacer par les données du vrai produit.</p></div>' +
       "</div>" +
-      '<div class="fiche-bloc" id="avis"><h2>Avis et notes</h2>' +
+      (avisListe.length ? '<div class="fiche-bloc" id="avis"><h2>Avis et notes</h2>' +
         '<p class="avis-info">Ces avis sont des <strong>exemples écrits pour la démonstration</strong>. Sur une vraie boutique, seuls les avis de vrais clients doivent être affichés.</p>' +
-        '<div class="avis-liste">' + avisAcc + "</div></div>" +
-      '<div class="fiche-bloc"><h2>À associer</h2><div class="fiche-autres">' +
-        '<a class="fiche-autre" href="#accessoire-' + autreType + '"><strong>' + autre.pluriel + "</strong><span>" + formaterPrix(autre.prix) + " · " + autre.accroche + "</span></a>" +
+        '<div class="avis-liste">' + avisAcc + "</div></div>" : "") +
+      '<div class="fiche-bloc"><h2>' + (estMontreAdulte ? "Pour votre enfant" : "À associer") + '</h2><div class="fiche-autres">' +
+        (estMontreAdulte ? "" : '<a class="fiche-autre" href="#accessoire-' + autreType + '"><strong>' + autre.pluriel + "</strong><span>" + formaterPrix(autre.prix) + " · " + autre.accroche + "</span></a>") +
         '<a class="fiche-autre" href="#montres"><strong>La montre Kidloc Explorer</strong><span>Kidloc Explorer · 55 € · SMS, GPS et puce 4G</span></a>' +
       "</div></div>" +
     "</div>";
 
-  elFiche.querySelector(".lien-avis").addEventListener("click", function (e) {
+  const lienAvis = elFiche.querySelector(".lien-avis");
+  if (lienAvis) lienAvis.addEventListener("click", function (e) {
     e.preventDefault();
     document.getElementById("avis").scrollIntoView({ behavior: "smooth" });
   });
@@ -1333,7 +1350,7 @@ function rendreFiche(cle) {
 
 // Le "routeur" : selon l'adresse (#montre-lien, #montres...), on affiche la fiche ou la page d'accueil.
 function afficherVue() {
-  const accessoire = /^#accessoire-(film|etui)$/.exec(location.hash);
+  const accessoire = /^#accessoire-(film|etui|adulte)$/.exec(location.hash);
   if (accessoire) {
     rendreFicheAccessoire(accessoire[1]);
     elPrincipal.hidden = true;

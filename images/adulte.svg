@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-label="Montre connectée pour adulte">
+  <rect width="400" height="520" fill="#f3f5f8"/>
+  <!-- Bracelet -->
+  <rect x="165" y="30" width="70" height="170" rx="22" fill="#2b2f36"/>
+  <rect x="165" y="320" width="70" height="170" rx="22" fill="#2b2f36"/>
+  <g fill="#3b4048"><circle cx="200" cy="395" r="4"/><circle cx="200" cy="415" r="4"/><circle cx="200" cy="435" r="4"/></g>
+  <!-- Boîtier rond -->
+  <circle cx="200" cy="260" r="112" fill="#c9cfd6"/>
+  <circle cx="200" cy="260" r="104" fill="#1b1f25"/>
+  <circle cx="200" cy="260" r="92" fill="#0b1117"/>
+  <rect x="304" y="236" width="14" height="48" rx="6" fill="#aeb6bf"/>
+  <!-- Cadran : heure, anneau d'activité et cœur -->
+  <circle cx="200" cy="260" r="78" fill="none" stroke="#1d3a36" stroke-width="8"/>
+  <path d="M200 182 a78 78 0 0 1 67 117" fill="none" stroke="#7fd0b3" stroke-width="8" stroke-linecap="round"/>
+  <text x="200" y="272" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="46" font-weight="800" fill="#ffffff">09:41</text>
+  <text x="200" y="304" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="16" fill="#9fb1c4">72 bpm · 6 480 pas</text>
+</svg>

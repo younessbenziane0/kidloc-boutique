@@ -1656,3 +1656,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 .dans-la-boite { list-style: none; margin: 0 0 12px; padding: 0; }
 .dans-la-boite li { position: relative; padding: 8px 0 8px 28px; border-bottom: 1px solid var(--bordure); }
 .dans-la-boite li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 12px; height: 7px; border-left: 2.5px solid var(--vert); border-bottom: 2.5px solid var(--vert); transform: rotate(-45deg); }
+
+/* Une seule carte produit (montre adulte) : centrée, largeur raisonnable */
+.accessoires-1 { grid-template-columns: minmax(0, 340px); justify-content: center; }
+.accessoires-1 .produit-sous-titre { margin: 0 0 6px; color: var(--texte-doux); font-size: 0.92rem; }
