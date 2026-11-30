@@ -1660,3 +1660,11 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 /* Une seule carte produit (montre adulte) : centrée, largeur raisonnable */
 .accessoires-1 { grid-template-columns: minmax(0, 340px); justify-content: center; }
 .accessoires-1 .produit-sous-titre { margin: 0 0 6px; color: var(--texte-doux); font-size: 0.92rem; }
+
+/* Pack montre + étui */
+.produits-unique .produit-pack { margin-top: 28px; }
+.produit-pack .produit-photo { position: relative; }
+.badge-pack { right: auto; left: 14px; }
+.pack-etui { position: absolute; right: 14px; bottom: 14px; width: 84px; height: auto; aspect-ratio: 400 / 520; object-fit: cover; border-radius: 10px; border: 3px solid white; box-shadow: 0 8px 20px rgba(18, 38, 63, 0.22); background: var(--fond-clair); z-index: 2; }
+.liste-points s { color: var(--texte-doux); }
+.produits-unique .produit-pack .produit-photo img.pack-etui { width: 84px; height: auto; max-width: none; object-fit: cover; }

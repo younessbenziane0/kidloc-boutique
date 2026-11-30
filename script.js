@@ -41,6 +41,8 @@ const produits = {
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
+  // Pack : la montre + l'étui pour 60 € (au lieu de 55 € + 12 € = 67 €)
+  "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg" },
   // Montre pour adulte (prix d'exemple, à remplacer par le vrai prix)
   "adulte":  { nom: "Kidloc Active (adulte)",       prix: 79, mensuel: 0, image: "images/adulte.svg",  secours: "images/adulte.svg" },
   // Accessoires (prix d'exemple)
@@ -55,7 +57,7 @@ const couleursMontres = [
   { cle: "rose",   nom: "Rose",  hex: "#f19ac0" },
   { cle: "noir",   nom: "Noir",  hex: "#2b2b2b" }
 ];
-const imageModele = { horizon: "horizon" };
+const imageModele = { horizon: "horizon", pack: "pack" };
 
 // Les vraies photos de chaque couleur : quand on choisit une couleur, on n'affiche QUE les photos de cette couleur.
 const PHOTOS_MONTRE = {
@@ -299,7 +301,8 @@ function afficherSuggestionsAccessoires() {
     });
     html += "</ul>";
   });
-  const autres = ["film", "etui"].filter(function (id) { return !panier[id]; });
+  const aUnPack = Object.keys(panier).some(function (id) { return id.indexOf("pack") === 0; });
+  const autres = ["film", "etui"].filter(function (id) { return !panier[id] && !(aUnPack && id === "etui"); });
   if (autres.length) {
     html += '<h3>Et aussi</h3><ul class="acc-liste">';
     autres.forEach(function (id) {
@@ -784,6 +787,7 @@ const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose noir choisir" },
   { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose noir 55" },
   { titre: "Kidloc Active · montre adulte · " + formaterPrix(prixVente(79)), type: "Montre", cible: "#accessoire-adulte", mots: "adulte active montre connectee sport sante sommeil frequence cardiaque pas bluetooth homme femme" },
+  { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(60)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 60 kidloc explorer protection" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
   { titre: "Comment ça marche", type: "Rubrique", cible: "#appli", mots: "comment marche application appli carte zone securite historique trajet installer" },
