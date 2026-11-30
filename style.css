@@ -1482,3 +1482,38 @@ details[open] summary::after { transform: rotate(45deg); }
   /* Pastille du panier : petit rebond quand le nombre change (la classe est déjà posée par le script) */
   .pastille { transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); }
 }
+
+/* =========================================================
+   TÉLÉPHONE : correctifs pour les petits écrans (≤ 600 px)
+   ========================================================= */
+html, body { overflow-x: clip; }          /* plus de défilement de côté */
+
+@media (max-width: 600px) {
+  .conteneur { padding: 0 16px; }
+
+  /* Bandeaux du haut plus compacts */
+  .bf { font-size: 0.8rem; }
+  .bf-contenu { gap: 2px 10px; padding-top: 6px; padding-bottom: 6px; }
+  .bandeau-demo { font-size: 0.75rem; padding: 6px 12px; line-height: 1.35; }
+
+  /* En-tête : logo + recherche + panier tiennent sur une ligne */
+  .entete-contenu { height: 60px; gap: 8px; }
+  .entete.defile .entete-contenu { height: 54px; }
+  .logo { font-size: 1.15rem; gap: 6px; }
+  .logo-icone { width: 28px; height: 28px; }
+  .entete-droite { flex: 1; min-width: 0; gap: 8px; justify-content: flex-end; }
+  .recherche { flex: 1; min-width: 0; }
+  .recherche input, .recherche input:focus { width: 100%; font-size: 16px; }
+  .btn-panier { padding: 9px 12px; flex: none; }
+
+  /* Haut de page */
+  .heros { padding: 36px 0 44px; }
+  .boutons .btn { flex: 1 1 100%; text-align: center; }
+  .btn { padding: 14px 20px; }
+
+  /* Fiche produit et panier */
+  .produit-bas { flex-wrap: wrap; gap: 12px; }
+  .produit-bas .btn { flex: 1 1 100%; text-align: center; }
+  .tiroir { padding: 18px 16px; }
+  .chat-bouton { padding: 10px 14px; font-size: 0.9rem; }
+}
