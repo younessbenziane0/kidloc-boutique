@@ -1637,3 +1637,22 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 
 .lien-bouton { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
 .lien-bouton:hover { text-decoration: underline; }
+
+/* =========================================================
+   DÉTAILS DE DESCRIPTION : chiffres clés, points forts, contenu de la boîte
+   ========================================================= */
+.chiffres-cles { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chiffres-cles li { padding: 10px 6px; text-align: center; border: 1px solid var(--bordure); border-radius: 10px; background: var(--fond-clair); }
+.chiffres-cles strong { display: block; font-family: var(--police-titre); font-size: 1.05rem; color: var(--nuit); line-height: 1.2; }
+.chiffres-cles span { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--texte-doux); line-height: 1.3; }
+.note-valeurs { margin: 0 0 8px; }
+@media (max-width: 480px) { .chiffres-cles { grid-template-columns: repeat(2, 1fr); } }
+
+.points-forts { margin: 0; }
+.points-forts > div { padding: 12px 0; border-bottom: 1px solid var(--bordure); }
+.points-forts > div:first-child { padding-top: 0; }
+.points-forts dt { font-family: var(--police-titre); font-weight: 700; color: var(--nuit); }
+.points-forts dd { margin: 2px 0 0; color: var(--texte-doux); }
+.dans-la-boite { list-style: none; margin: 0 0 12px; padding: 0; }
+.dans-la-boite li { position: relative; padding: 8px 0 8px 28px; border-bottom: 1px solid var(--bordure); }
+.dans-la-boite li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 12px; height: 7px; border-left: 2.5px solid var(--vert); border-bottom: 2.5px solid var(--vert); transform: rotate(-45deg); }

@@ -897,6 +897,14 @@ const fiches = {
       "Kidloc Explorer est une montre simple et complète pour les enfants. Sa puce 4G la garde connectée, et le GPS indique à tout moment où se trouve votre enfant sur la carte de l'application.",
       "Votre enfant peut échanger des SMS avec les contacts que vous avez autorisés, et personne d'autre ne peut le joindre. Elle existe en trois couleurs : bleu, rose et noir."
     ],
+    pointsForts: [
+      ["Localisation précise", "GPS, Wi-Fi et 4G combinés, avec une mise à jour toutes les 1 à 5 minutes (réglable)."],
+      ["Zones de sécurité", "Jusqu'à 5 zones (école, maison, grands-parents…) avec une alerte à l'arrivée et au départ."],
+      ["Contacts maîtrisés", "20 contacts autorisés au maximum. Les numéros inconnus sont bloqués."],
+      ["Prête pour la récré", "Résistante aux éclaboussures (IP65), bracelet en silicone souple hypoallergénique."],
+      ["Autonomie", "Jusqu'à 3 jours, avec une charge d'environ 2 h par câble USB magnétique."]
+    ],
+    boite: ["1 montre Kidloc Explorer (bleu, rose ou noir)", "1 câble de charge USB magnétique", "Accès à l'application pour les parents (iPhone et Android)"],
     caracteristiques: [["Puce 4G intégrée", "Oui"], ["Localisation GPS en temps réel", "Oui"], ["SMS avec contacts autorisés", "Oui"], ["Application pour les parents", "Incluse"], ["Couleurs", "Bleu, rose, noir"]],
     technique: [
       {"groupe": "Localisation", "lignes": [["Positionnement", "GPS, Wi-Fi et 4G"], ["Localisation en temps réel", "Oui"], ["Fréquence de mise à jour", "Toutes les 1 à 5 minutes (réglable)"], ["Historique des trajets", "30 jours"], ["Zones de sécurité", "5 zones avec alertes arrivée / départ"]]},
@@ -1218,6 +1226,12 @@ function rendreFiche(cle) {
         '<div class="fiche-texte"><h2>Description</h2>' + f.description.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
         "<div><h2>Caractéristiques</h2><table class=\"fiche-table\"><tbody>" + caracteristiques + "</tbody></table></div>" +
       "</div>" +
+
+      (f.pointsForts ? '<div class="fiche-bloc fiche-colonnes fiche-details">' +
+        '<div><h2>Les points forts</h2><dl class="points-forts">' + f.pointsForts.map(function (l) { return "<div><dt>" + l[0] + "</dt><dd>" + l[1] + "</dd></div>"; }).join("") + "</dl></div>" +
+        '<div><h2>Dans la boîte</h2><ul class="dans-la-boite">' + f.boite.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>" +
+        '<p class="petit">Valeurs indicatives pour la démonstration : elles seront remplacées par les données exactes du fabricant.</p></div>' +
+      "</div>" : "") +
 
       '<div class="fiche-bloc" id="technique"><h2>Fiche technique</h2>' +
         '<p class="avis-info">Valeurs <strong>indicatives pour la démonstration</strong>. Sur une vraie boutique, elles doivent être remplacées par les données exactes du fabricant.</p>' +
