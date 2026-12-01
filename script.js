@@ -61,11 +61,17 @@ const PHOTOS_MONTRE = {
   // Pour ajouter une photo : ajouter une ligne { src: "...", legende: "..." } dans la liste de la couleur.
   bleu: [
     { src: "images/photos/produit.jpg", legende: "Vue de face" },
-    { src: "images/photos/bleu-trois-quarts.jpg", legende: "Trois-quarts" }
+    { src: "images/photos/bleu-trois-quarts.jpg", legende: "Trois-quarts" },
+    { src: "images/photos/visuel-fonctions.jpg", legende: "Ses fonctions" },
+    { src: "images/photos/visuel-gps.jpg", legende: "Avec l'application" },
+    { src: "images/photos/visuel-duo.jpg", legende: "Bleu et rose" }
   ],
   rose: [
     { src: "images/photos/rose-trois-quarts.jpg", legende: "Trois-quarts" },
-    { src: "images/photos/rose-dos.jpg", legende: "Au dos : capteurs et charge" }
+    { src: "images/photos/rose-dos.jpg", legende: "Au dos : capteurs et charge" },
+    { src: "images/photos/visuel-fonctions.jpg", legende: "Ses fonctions" },
+    { src: "images/photos/visuel-gps.jpg", legende: "Avec l'application" },
+    { src: "images/photos/visuel-duo.jpg", legende: "Bleu et rose" }
   ]
 };
 // Photo principale d'une couleur (carte produit, panier, recherche)
