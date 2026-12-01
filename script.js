@@ -58,20 +58,19 @@ const imageModele = { horizon: "horizon", pack: "pack" };
 
 // Les vraies photos de chaque couleur : quand on choisit une couleur, on n'affiche QUE les photos de cette couleur.
 const PHOTOS_MONTRE = {
-  // Pour ajouter une photo : ajouter une ligne { src: "...", legende: "..." } dans la liste de la couleur.
+  // Les images sont classées par couleur : chaque couleur n'affiche que ses propres images.
+  // Pour ajouter une image : ajouter une ligne { src: "...", legende: "..." } dans la liste de la couleur.
   bleu: [
     { src: "images/photos/produit.jpg", legende: "Vue de face" },
     { src: "images/photos/bleu-trois-quarts.jpg", legende: "Trois-quarts" },
-    { src: "images/photos/visuel-fonctions.jpg", legende: "Ses fonctions" },
-    { src: "images/photos/visuel-gps.jpg", legende: "Avec l'application" },
-    { src: "images/photos/visuel-duo.jpg", legende: "Bleu et rose" }
+    { src: "images/photos/visuel-fonctions-bleu.jpg", legende: "Ses fonctions" },
+    { src: "images/photos/visuel-gps-bleu.jpg", legende: "Avec l'application" }
   ],
   rose: [
     { src: "images/photos/rose-trois-quarts.jpg", legende: "Trois-quarts" },
     { src: "images/photos/rose-dos.jpg", legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/visuel-fonctions.jpg", legende: "Ses fonctions" },
-    { src: "images/photos/visuel-gps.jpg", legende: "Avec l'application" },
-    { src: "images/photos/visuel-duo.jpg", legende: "Bleu et rose" }
+    { src: "images/photos/visuel-fonctions-rose.jpg", legende: "Ses fonctions" },
+    { src: "images/photos/visuel-gps-rose.jpg", legende: "Avec l'application" }
   ]
 };
 // Photo principale d'une couleur (carte produit, panier, recherche)
