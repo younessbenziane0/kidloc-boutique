@@ -64,12 +64,14 @@ const PHOTOS_MONTRE = {
     { src: "images/photos/bleu-trois-quarts.jpg", legende: "Trois-quarts" },
     { src: "images/photos/produit.jpg", legende: "Vue de face" },
     { src: "images/photos/visuel-fonctions-bleu.jpg", legende: "Ses fonctions" },
+    { src: "images/photos/visuel-solidite-bleu.jpg", legende: "Solide et légère" },
     { src: "images/photos/visuel-gps-bleu.jpg", legende: "Avec l'application" }
   ],
   rose: [
     { src: "images/photos/rose-trois-quarts.jpg", legende: "Trois-quarts" },
     { src: "images/photos/rose-dos.jpg", legende: "Au dos : capteurs et charge" },
     { src: "images/photos/visuel-fonctions-rose.jpg", legende: "Ses fonctions" },
+    { src: "images/photos/visuel-solidite-rose.jpg", legende: "Solide et légère" },
     { src: "images/photos/visuel-gps-rose.jpg", legende: "Avec l'application" }
   ]
 };
