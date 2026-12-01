@@ -43,8 +43,6 @@ const produits = {
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
   // Pack : la montre + l'étui pour 60 € (au lieu de 55 € + 12 € = 67 €)
   "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
-  // Montre pour adulte (prix d'exemple, à remplacer par le vrai prix)
-  "adulte":  { nom: "Kidloc Active (adulte)",       prix: 79, mensuel: 0, image: "images/adulte.svg",  secours: "images/adulte.svg" },
   // Accessoires (prix d'exemple)
 };
 
@@ -273,7 +271,7 @@ function retirer(id) {
 function afficherSuggestionsAccessoires() {
   const zone = document.getElementById("tiroir-acc");
   if (!zone) return;
-  const estAccessoire = function (id) { return /^coque-/.test(id) || /^etui-perso/.test(id) || ["film", "etui", "adulte"].indexOf(id) !== -1; };
+  const estAccessoire = function (id) { return /^coque-/.test(id) || /^etui-perso/.test(id) || ["film", "etui"].indexOf(id) !== -1; };
   const aUneMontre = Object.keys(panier).some(function (id) { return !estAccessoire(id); });
   const groupes = [];   // plus de coques en vente : seulement « Et aussi » (verre trempé, étui)
   let html = "";
@@ -773,7 +771,6 @@ setTimeout(function () {
 const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose choisir" },
   { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
-  { titre: "Kidloc Active · montre adulte · " + formaterPrix(prixVente(79)), type: "Montre", cible: "#accessoire-adulte", mots: "adulte active montre connectee sport sante sommeil frequence cardiaque pas bluetooth homme femme" },
   { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(60)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 60 kidloc explorer protection" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
@@ -991,16 +988,6 @@ const couleursAccessoires = [
 ];
 
 const fichesAccessoires = {
-  adulte: {
-    unique: true, titre: "Kidloc Active (montre adulte)", pluriel: "Kidloc Active", prix: 79,
-    accroche: "Une montre connectée sobre pour suivre sa journée, ses pas et son sommeil.",
-    description: [
-      "Kidloc Active est une montre connectée pour adulte, au cadran rond et au bracelet noir discret. Elle affiche l'heure, les notifications du téléphone et suit l'activité de la journée : pas, fréquence cardiaque et sommeil.",
-      "Elle se connecte au téléphone en Bluetooth et se recharge par un câble magnétique. Un seul produit, simple à utiliser au quotidien."
-    ],
-    caracteristiques: [["Écran", "Rond, 1,4 pouce, tactile couleur (exemple)"], ["Suivi santé", "Pas, fréquence cardiaque, sommeil (exemple)"], ["Notifications", "Appels, SMS et applications (exemple)"], ["Connexion", "Bluetooth 5.0, iPhone et Android (exemple)"], ["Résistance à l'eau", "5 ATM (exemple)"], ["Autonomie", "Jusqu'à 7 jours (exemple)"], ["Charge", "Câble USB magnétique (exemple)"], ["Couleur", "Noir"]],
-    garanties: ["Garantie de 3 mois", "Retours sous 14 jours", "Câble de charge inclus"]
-  },
   film: {
     unique: true, titre: "Verre trempé (lot de 3)", pluriel: "Verre trempé", prix: 7,
     accroche: "Trois verres trempés pour protéger l'écran des chocs et des rayures.",
@@ -1341,7 +1328,7 @@ function rendreFiche(cle) {
 
 // Le "routeur" : selon l'adresse (#montre-lien, #montres...), on affiche la fiche ou la page d'accueil.
 function afficherVue() {
-  const accessoire = /^#accessoire-(film|etui|adulte)$/.exec(location.hash);
+  const accessoire = /^#accessoire-(film|etui)$/.exec(location.hash);
   if (accessoire) {
     rendreFicheAccessoire(accessoire[1]);
     elPrincipal.hidden = true;
