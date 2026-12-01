@@ -1668,3 +1668,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 .pack-etui { position: absolute; right: 14px; bottom: 14px; width: 84px; height: auto; aspect-ratio: 400 / 520; object-fit: cover; border-radius: 10px; border: 3px solid white; box-shadow: 0 8px 20px rgba(18, 38, 63, 0.22); background: var(--fond-clair); z-index: 2; }
 .liste-points s { color: var(--texte-doux); }
 .produits-unique .produit-pack .produit-photo img.pack-etui { width: 84px; height: auto; max-width: none; object-fit: cover; }
+
+/* Pack : photo de la montre + photo de l'étui, sur la carte et dans le panier */
+.produit-pack .produit-photo .pack-etui, .produits-unique .produit-pack .produit-photo img.pack-etui { width: 38%; max-width: 190px; right: 16px; bottom: 16px; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgba(18, 38, 63, 0.22); }
+.ligne-duo { position: relative; width: 64px; height: 64px; flex: none; }
+.ligne-duo img:first-child { width: 64px; height: 64px; }
+.ligne .ligne-duo-etui { position: absolute; right: -10px; bottom: -6px; width: 38px; height: 48px; padding: 2px; background: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(18, 38, 63, 0.25); object-fit: cover; }
+.ligne-detail { font-size: 0.82rem; color: var(--texte-doux); margin-bottom: 2px; }

@@ -331,10 +331,17 @@ function afficherPanier() {
 
     const ligne = document.createElement("li");
     ligne.className = "ligne";
+    // Un pack montre le produit ET son étui : la photo de la montre avec, devant, la photo de l'étui
+    const estPack = id.indexOf("pack") === 0;
+    const photoLigne = estPack
+      ? '<div class="ligne-duo"><img src="' + produit.image + '" alt="" width="64" height="64" data-secours="' + produit.secours + '">' +
+        '<img src="images/etui.svg" alt="Étui de protection" class="ligne-duo-etui" width="40" height="52"></div>'
+      : '<img src="' + produit.image + '" alt="" width="64" height="64" data-secours="' + produit.secours + '">';
     ligne.innerHTML =
-      '<img src="' + produit.image + '" alt="" width="64" height="64" data-secours="' + produit.secours + '">' +
+      photoLigne +
       '<div>' +
         '<div class="ligne-nom">' + produit.nom + '</div>' +
+        (estPack ? '<div class="ligne-detail">Montre + étui de protection</div>' : '') +
         '<div class="ligne-prix">' + detailPrix + '</div>' +
         '<div class="quantite">' +
           '<button aria-label="Moins" data-moins="' + id + '">−</button>' +
