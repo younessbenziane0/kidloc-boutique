@@ -77,7 +77,11 @@ const PHOTOS_MONTRE = {
 function imageCouleur(modele, couleur) { return (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu)[0].src; }
 // Diapositives de la galerie de la fiche pour une couleur donnée
 function diapositivesFiche(nom, couleur) {
-  const liste = (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu).map(function (p) {
+  // Sur la fiche, la photo de trois-quarts passe en premier (la carte de la boutique garde sa photo de face).
+  const photos = (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu).slice().sort(function (a, b) {
+    return (b.src.indexOf("trois-quarts") > -1) - (a.src.indexOf("trois-quarts") > -1);
+  });
+  const liste = photos.map(function (p) {
     return { src: p.src, alt: nom + " " + nomCouleur(couleur).toLowerCase() + " : " + p.legende.toLowerCase(), legende: p.legende };
   });
   liste.push({ src: "images/appli.svg", alt: "L'application pour les parents : la carte et la position de l'enfant", legende: "L'application" });
