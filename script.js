@@ -1062,6 +1062,7 @@ function htmlGalerie(images) {
         return '<div class="galerie-slide">' + (im.legende ? '<span class="galerie-legende">' + im.legende + "</span>" : "") + '<img src="' + im.src + '" alt="' + im.alt + '"' + (im.secours ? ' data-secours="' + im.secours + '"' : "") + (i === 0 ? ' id="galerie-premiere"' : ' loading="lazy"') + "></div>";
       }).join("") +
     "</div>" +
+    '<button type="button" class="galerie-zoom" aria-label="Agrandir la photo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M10.500 7.500v6M7.500 10.500h6"/></svg></button>' +
     '<button type="button" class="galerie-fleche galerie-prec" aria-label="Image précédente">‹</button>' +
     '<button type="button" class="galerie-fleche galerie-suiv" aria-label="Image suivante">›</button>' +
     '<div class="galerie-points">' + images.map(function (im, i) { return '<button type="button" class="galerie-point" aria-label="Image ' + (i + 1) + '"></button>'; }).join("") + "</div>" +
@@ -1808,6 +1809,108 @@ if (!moinsAnim) {
         bouton.textContent = "Lien copié";
         setTimeout(function () { bouton.textContent = "Partager la boutique"; }, 2000);
       }).catch(function () {});
+    }
+  });
+})();
+
+
+// ============================================================
+// 29) ZOOM SUR LES PHOTOS : un clic (ou la loupe) ouvre la photo en grand.
+//     Dans la visionneuse : clic = zoom, flèches = photo suivante, Échap = fermer.
+// ============================================================
+(function () {
+  let boite = null, liste = [], pos = 0, dernierFocus = null;
+
+  function creer() {
+    boite = document.createElement("div");
+    boite.className = "visionneuse";
+    boite.id = "visionneuse";
+    boite.setAttribute("role", "dialog");
+    boite.setAttribute("aria-modal", "true");
+    boite.setAttribute("aria-label", "Photo agrandie");
+    boite.hidden = true;
+    boite.innerHTML =
+      '<button type="button" class="vis-bouton vis-fermer" aria-label="Fermer">×</button>' +
+      '<button type="button" class="vis-bouton vis-prec" aria-label="Photo précédente">‹</button>' +
+      '<button type="button" class="vis-bouton vis-suiv" aria-label="Photo suivante">›</button>' +
+      '<div class="vis-cadre"><img alt=""></div>' +
+      '<p class="vis-legende" aria-live="polite"></p>';
+    document.body.appendChild(boite);
+    boite.addEventListener("click", function (e) {
+      if (e.target.closest(".vis-fermer") || e.target === boite || e.target.classList.contains("vis-cadre")) fermer();
+      else if (e.target.closest(".vis-prec")) aller(pos - 1);
+      else if (e.target.closest(".vis-suiv")) aller(pos + 1);
+      else if (e.target.tagName === "IMG") basculerZoom(e);
+    });
+  }
+
+  function aller(i) {
+    pos = Math.max(0, Math.min(liste.length - 1, i));
+    const cadre = boite.querySelector(".vis-cadre"), img = cadre.querySelector("img");
+    boite.classList.remove("zoome");
+    img.src = liste[pos].src;
+    img.alt = liste[pos].alt;
+    cadre.scrollTo(0, 0);
+    boite.querySelector(".vis-legende").textContent = (liste[pos].legende ? liste[pos].legende + " · " : "") + (pos + 1) + " / " + liste.length + " · touchez la photo pour zoomer";
+    boite.querySelector(".vis-prec").hidden = pos === 0;
+    boite.querySelector(".vis-suiv").hidden = pos === liste.length - 1;
+  }
+
+  function basculerZoom(e) {
+    const cadre = boite.querySelector(".vis-cadre"), img = cadre.querySelector("img");
+    if (boite.classList.contains("zoome")) {
+      boite.classList.remove("zoome");
+      cadre.scrollTo(0, 0);
+      return;
+    }
+    const r = img.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    boite.classList.add("zoome");
+    cadre.scrollLeft = fx * img.offsetWidth - cadre.clientWidth / 2;
+    cadre.scrollTop = fy * img.offsetHeight - cadre.clientHeight / 2;
+  }
+
+  function ouvrir(galerie, rang) {
+    if (!boite) creer();
+    liste = Array.prototype.map.call(galerie.querySelectorAll(".galerie-slide"), function (sl) {
+      const img = sl.querySelector("img"), leg = sl.querySelector(".galerie-legende");
+      return { src: img.currentSrc || img.src, alt: img.alt, legende: leg ? leg.textContent : "" };
+    });
+    if (!liste.length) return;
+    dernierFocus = document.activeElement;
+    boite.hidden = false;
+    document.body.style.overflow = "hidden";
+    aller(rang);
+    boite.querySelector(".vis-fermer").focus();
+  }
+
+  function fermer() {
+    if (!boite || boite.hidden) return;
+    boite.hidden = true;
+    boite.classList.remove("zoome");
+    document.body.style.overflow = "";
+    if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    const galerie = e.target.closest && e.target.closest(".galerie");
+    if (!galerie || e.target.closest(".galerie-fleche, .galerie-point")) return;
+    const piste = galerie.querySelector(".galerie-piste");
+    if (e.target.closest(".galerie-zoom") || e.target.closest(".galerie-slide img")) {
+      ouvrir(galerie, Math.round(piste.scrollLeft / piste.clientWidth));
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!boite || boite.hidden) return;
+    if (e.key === "Escape") fermer();
+    else if (e.key === "ArrowLeft") aller(pos - 1);
+    else if (e.key === "ArrowRight") aller(pos + 1);
+    else if (e.key === "Tab") {
+      const b = Array.prototype.filter.call(boite.querySelectorAll("button"), function (x) { return !x.hidden; });
+      const premier = b[0], dernier = b[b.length - 1];
+      if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+      else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
     }
   });
 })();
