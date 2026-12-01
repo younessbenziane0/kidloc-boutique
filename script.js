@@ -36,12 +36,12 @@ function htmlPrix(prix) {
 // 1) LE CATALOGUE.
 //    Chaque produit existe en 2 versions : montre seule, ou montre + forfait ("-abo").
 const produits = {
-  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
-  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
+  "horizon":     { nom: "Kidloc Explorer",                   prix: 54.99, mensuel: 0,            image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
+  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 54.99, mensuel: PRIX_FORFAIT, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
-  // Pack : la montre + l'étui pour 60 € (au lieu de 55 € + 12 € = 67 €)
+  // Pack : la montre + l'étui pour 60 € (au lieu de 54,99 € + 12 € = 66,99 €)
   "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Accessoires (prix d'exemple)
 };
@@ -563,20 +563,20 @@ const connaissances = [
   { mots: ["couleur", "couleurs", "bracelet", "accessoire"], poids: 14,
     reponse: "La Kidloc Explorer existe en deux couleurs : bleu et rose. Choisissez la couleur sur la carte de la montre ou sur sa fiche. Nous proposons aussi du verre trempé (7 €) et un étui de protection (12 €)." },
   { mots: ["promo", "black friday", "reduction", "solde", "remise", "code promo", "offre"], poids: 15,
-    reponse: PROMO.actif ? "Black Friday : −" + Math.round(PROMO.taux * 100) + " % sur la Kidloc Explorer (" + tarif(55) + "), jusqu\'au 30 novembre. Le prix affiché est déjà remisé, aucun code n\'est nécessaire." : "L'offre Black Friday est terminée. Les prix affichés sont les prix normaux." },
+    reponse: PROMO.actif ? "Black Friday : −" + Math.round(PROMO.taux * 100) + " % sur la Kidloc Explorer (" + tarif(54.99) + "), jusqu\'au 30 novembre. Le prix affiché est déjà remisé, aucun code n\'est nécessaire." : "L'offre Black Friday est terminée. Les prix affichés sont les prix normaux." },
 
   { mots: ["bonjour", "salut", "coucou", "hello", "bonsoir"],
     reponse: "Bonjour ! Je suis l'assistant virtuel de Kidloc. Posez-moi vos questions sur nos montres, les prix, la livraison ou le forfait." },
 
   { mots: ["prix", "tarif", "combien", "cout", "coute", "cher"],
-    reponse: "La Kidloc Explorer coûte " + tarif(55) + ". En option, le forfait mensuel est à " + prixForfaitTexte + " par mois." },
+    reponse: "La Kidloc Explorer coûte " + tarif(54.99) + ". En option, le forfait mensuel est à " + prixForfaitTexte + " par mois." },
 
   { mots: ["4g", "sms", "gps", "puce", "message", "appel", "appeler", "joindre", "parler", "sos", "photo", "camera", "ecran"], poids: 14,
-    reponse: "La Kidloc Explorer (" + tarif(55) + ") a une puce 4G, le GPS pour voir où est votre enfant en temps réel et l'envoi de SMS avec les contacts que vous avez autorisés. Elle existe en bleu et en rose.",
+    reponse: "La Kidloc Explorer (" + tarif(54.99) + ") a une puce 4G, le GPS pour voir où est votre enfant en temps réel et l'envoi de SMS avec les contacts que vous avez autorisés. Elle existe en bleu et en rose.",
     action: { texte: "Ajouter Kidloc Explorer au panier", id: "horizon" } },
 
   { mots: ["age", "ans", "maternelle", "primaire", "college", "difference", "comparer", "choisir", "quelle montre", "conseil", "recommande", "laquelle", "meilleur"], poids: 12,
-    reponse: "Nous proposons une seule montre : la Kidloc Explorer (" + tarif(55) + "), avec puce 4G, SMS et GPS, en bleu ou rose. Elle convient aux enfants qui peuvent la porter au poignet et utiliser de simples messages.",
+    reponse: "Nous proposons une seule montre : la Kidloc Explorer (" + tarif(54.99) + "), avec puce 4G, SMS et GPS, en bleu ou rose. Elle convient aux enfants qui peuvent la porter au poignet et utiliser de simples messages.",
     action: { texte: "Ajouter Kidloc Explorer au panier", id: "horizon" } },
 
   { mots: ["livraison", "livrer", "expedi", "frais de port", "delai", "recevoir"],
@@ -787,7 +787,7 @@ setTimeout(function () {
 // =========================================================
 const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose choisir" },
-  { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
+  { titre: "Kidloc Explorer · " + formaterPrix(prixVente(54.99)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
   { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(60)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 60 kidloc explorer protection" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
@@ -899,7 +899,7 @@ document.addEventListener("click", function (evenement) {
 // =========================================================
 const fiches = {
   horizon: {
-    nom: "Kidloc Explorer", prix: 55, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg",
+    nom: "Kidloc Explorer", prix: 54.99, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg",
     accroche: "Puce 4G, SMS et GPS : la montre qui garde le lien",
     description: [
       "Kidloc Explorer est une montre simple et complète pour les enfants. Sa puce 4G la garde connectée, et le GPS indique à tout moment où se trouve votre enfant sur la carte de l'application.",
@@ -1138,7 +1138,7 @@ function rendreFicheAccessoire(type) {
         '<div class="avis-liste">' + avisAcc + "</div></div>" : "") +
       '<div class="fiche-bloc"><h2>' + (estMontreAdulte ? "Pour votre enfant" : "À associer") + '</h2><div class="fiche-autres">' +
         (estMontreAdulte ? "" : '<a class="fiche-autre" href="#accessoire-' + autreType + '"><strong>' + autre.pluriel + "</strong><span>" + formaterPrix(autre.prix) + " · " + autre.accroche + "</span></a>") +
-        '<a class="fiche-autre" href="#montres"><strong>La montre Kidloc Explorer</strong><span>Kidloc Explorer · 55 € · SMS, GPS et puce 4G</span></a>' +
+        '<a class="fiche-autre" href="#montres"><strong>La montre Kidloc Explorer</strong><span>Kidloc Explorer · 54,99 € · SMS, GPS et puce 4G</span></a>' +
       "</div></div>" +
     "</div>";
 
@@ -1396,7 +1396,7 @@ function majPrixPage() {
   });
   // "Dès 24 €" dans le haut de page
   const depuis = document.getElementById("depuis");
-  if (depuis) depuis.textContent = formaterPrix(prixVente(55));
+  if (depuis) depuis.textContent = formaterPrix(prixVente(54.99));
   const mention = document.getElementById("mention-promo");
   if (mention) mention.hidden = !PROMO.actif;
   document.getElementById("bf").hidden = !PROMO.actif;
