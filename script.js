@@ -65,6 +65,7 @@ const PHOTOS_MONTRE = {
     { src: "images/photos/produit.jpg", legende: "Vue de face" },
     { src: "images/photos/visuel-fonctions-bleu.jpg", legende: "Ses fonctions" },
     { src: "images/photos/visuel-solidite-bleu.jpg", legende: "Solide et légère" },
+    { src: "images/photos/visuel-parents-bleu.jpg", legende: "Pour les parents" },
     { src: "images/photos/visuel-gps-bleu.jpg", legende: "Avec l'application" }
   ],
   rose: [
@@ -72,6 +73,7 @@ const PHOTOS_MONTRE = {
     { src: "images/photos/rose-dos.jpg", legende: "Au dos : capteurs et charge" },
     { src: "images/photos/visuel-fonctions-rose.jpg", legende: "Ses fonctions" },
     { src: "images/photos/visuel-solidite-rose.jpg", legende: "Solide et légère" },
+    { src: "images/photos/visuel-parents-rose.jpg", legende: "Pour les parents" },
     { src: "images/photos/visuel-gps-rose.jpg", legende: "Avec l'application" }
   ]
 };
