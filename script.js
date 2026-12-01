@@ -60,7 +60,8 @@ const imageModele = { horizon: "horizon", pack: "pack" };
 const PHOTOS_MONTRE = {
   // Pour ajouter une photo : ajouter une ligne { src: "...", legende: "..." } dans la liste de la couleur.
   bleu: [
-    { src: "images/photos/produit.jpg", legende: "Vue de face" }
+    { src: "images/photos/produit.jpg", legende: "Vue de face" },
+    { src: "images/photos/bleu-trois-quarts.jpg", legende: "Trois-quarts" }
   ],
   rose: [
     { src: "images/photos/rose-trois-quarts.jpg", legende: "Trois-quarts" },
