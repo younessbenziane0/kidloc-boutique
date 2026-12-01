@@ -36,13 +36,13 @@ function htmlPrix(prix) {
 // 1) LE CATALOGUE.
 //    Chaque produit existe en 2 versions : montre seule, ou montre + forfait ("-abo").
 const produits = {
-  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
-  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
+  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
+  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
   // Pack : la montre + l'étui pour 60 € (au lieu de 55 € + 12 € = 67 €)
-  "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
+  "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Accessoires (prix d'exemple)
 };
 
@@ -61,8 +61,8 @@ const PHOTOS_MONTRE = {
   // Les images sont classées par couleur : chaque couleur n'affiche que ses propres images.
   // Pour ajouter une image : ajouter une ligne { src: "...", legende: "..." } dans la liste de la couleur.
   bleu: [
-    { src: "images/photos/produit.jpg", legende: "Vue de face" },
     { src: "images/photos/bleu-trois-quarts.jpg", legende: "Trois-quarts" },
+    { src: "images/photos/produit.jpg", legende: "Vue de face" },
     { src: "images/photos/visuel-fonctions-bleu.jpg", legende: "Ses fonctions" },
     { src: "images/photos/visuel-gps-bleu.jpg", legende: "Avec l'application" }
   ],
@@ -899,7 +899,7 @@ document.addEventListener("click", function (evenement) {
 // =========================================================
 const fiches = {
   horizon: {
-    nom: "Kidloc Explorer", prix: 55, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg",
+    nom: "Kidloc Explorer", prix: 55, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg",
     accroche: "Puce 4G, SMS et GPS : la montre qui garde le lien",
     description: [
       "Kidloc Explorer est une montre simple et complète pour les enfants. Sa puce 4G la garde connectée, et le GPS indique à tout moment où se trouve votre enfant sur la carte de l'application.",
