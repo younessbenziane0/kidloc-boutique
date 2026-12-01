@@ -41,8 +41,8 @@ const produits = {
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
-  // Pack : la montre + l'étui pour 60 € (au lieu de 54,99 € + 12 € = 66,99 €)
-  "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
+  // Pack : la montre + l'étui pour 65,99 € (au lieu de 54,99 € + 12 € = 66,99 €)
+  "pack":    { nom: "Pack Explorer + étui",         prix: 65.99, mensuel: 0, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Accessoires (prix d'exemple)
 };
 
@@ -788,7 +788,7 @@ setTimeout(function () {
 const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose choisir" },
   { titre: "Kidloc Explorer · " + formaterPrix(prixVente(54.99)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
-  { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(60)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 60 kidloc explorer protection" },
+  { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(65.99)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 65 99 kidloc explorer protection" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
   { titre: "Comment ça marche", type: "Rubrique", cible: "#appli", mots: "comment marche application appli carte zone securite historique trajet installer" },
