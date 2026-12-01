@@ -36,13 +36,13 @@ function htmlPrix(prix) {
 // 1) LE CATALOGUE.
 //    Chaque produit existe en 2 versions : montre seule, ou montre + forfait ("-abo").
 const produits = {
-  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg" },
-  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg" },
+  "horizon":     { nom: "Kidloc Explorer",                   prix: 55, mensuel: 0,            image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
+  "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 55, mensuel: PRIX_FORFAIT, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
   "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
   // Pack : la montre + l'étui pour 60 € (au lieu de 55 € + 12 € = 67 €)
-  "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg" },
+  "pack":    { nom: "Pack Explorer + étui",         prix: 60, mensuel: 0, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg" },
   // Montre pour adulte (prix d'exemple, à remplacer par le vrai prix)
   "adulte":  { nom: "Kidloc Active (adulte)",       prix: 79, mensuel: 0, image: "images/adulte.svg",  secours: "images/adulte.svg" },
   // Accessoires (prix d'exemple)
@@ -61,29 +61,11 @@ const imageModele = { horizon: "horizon", pack: "pack" };
 
 // Les vraies photos de chaque couleur : quand on choisit une couleur, on n'affiche QUE les photos de cette couleur.
 const PHOTOS_MONTRE = {
-  bleu: [
-    { src: "images/photos/bleu-face.jpg",    legende: "Vue de face" },
-    { src: "images/photos/bleu-studio.jpg",  legende: "Trois-quarts" },
-    { src: "images/photos/bleu-dos.jpg",     legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/bleu-poignet.jpg", legende: "Au poignet" },
-    { src: "images/photos/bleu-appli.jpg", legende: "Avec l'application" },
-    { src: "images/photos/bleu-visuel.jpg", legende: "En résumé" }
-  ],
-  rose: [
-    { src: "images/photos/rose-face.jpg",    legende: "Vue de face" },
-    { src: "images/photos/rose-studio.jpg",  legende: "Trois-quarts" },
-    { src: "images/photos/rose-dos.jpg",     legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/rose-bracelet.jpg", legende: "Bracelet et boucle" },
-    { src: "images/photos/rose-poignet.jpg", legende: "Au poignet" },
-    { src: "images/photos/rose-appli.jpg", legende: "Avec l'application" }
-  ],
-  noir: [
-    { src: "images/photos/noir-face.jpg",    legende: "Vue de face" },
-    { src: "images/photos/noir-studio.jpg",  legende: "Trois-quarts" },
-    { src: "images/photos/noir-dos.jpg",     legende: "Au dos : capteurs et charge" },
-    { src: "images/photos/noir-poignet.jpg", legende: "Au poignet" },
-    { src: "images/photos/noir-appli.jpg", legende: "Avec l'application" }
-  ]
+  // En attendant les autres photos : la même image pour les trois couleurs.
+  // Pour ajouter d'autres photos d'une couleur, il suffit d'ajouter une ligne { src: "...", legende: "..." } dans sa liste.
+  bleu: [ { src: "images/photos/produit.jpg", legende: "La montre Kidloc Explorer" } ],
+  rose: [ { src: "images/photos/produit.jpg", legende: "La montre Kidloc Explorer" } ],
+  noir: [ { src: "images/photos/produit.jpg", legende: "La montre Kidloc Explorer" } ]
 };
 // Photo principale d'une couleur (carte produit, panier, recherche)
 function imageCouleur(modele, couleur) { return (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu)[0].src; }
@@ -901,7 +883,7 @@ document.addEventListener("click", function (evenement) {
 // =========================================================
 const fiches = {
   horizon: {
-    nom: "Kidloc Explorer", prix: 55, image: "images/photos/bleu-face.jpg", secours: "images/photos/bleu-face.jpg",
+    nom: "Kidloc Explorer", prix: 55, image: "images/photos/produit.jpg", secours: "images/photos/produit.jpg",
     accroche: "Puce 4G, SMS et GPS : la montre qui garde le lien",
     description: [
       "Kidloc Explorer est une montre simple et complète pour les enfants. Sa puce 4G la garde connectée, et le GPS indique à tout moment où se trouve votre enfant sur la carte de l'application.",
