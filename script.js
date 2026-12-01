@@ -54,18 +54,20 @@ const produits = {
 // ============================================================
 const couleursMontres = [
   { cle: "bleu",   nom: "Bleu",  hex: "#4b8fd4" },
-  { cle: "rose",   nom: "Rose",  hex: "#f19ac0" },
-  { cle: "noir",   nom: "Noir",  hex: "#2b2b2b" }
+  { cle: "rose",   nom: "Rose",  hex: "#f19ac0" }
 ];
 const imageModele = { horizon: "horizon", pack: "pack" };
 
 // Les vraies photos de chaque couleur : quand on choisit une couleur, on n'affiche QUE les photos de cette couleur.
 const PHOTOS_MONTRE = {
-  // En attendant les autres photos : la même image pour les trois couleurs.
-  // Pour ajouter d'autres photos d'une couleur, il suffit d'ajouter une ligne { src: "...", legende: "..." } dans sa liste.
-  bleu: [ { src: "images/photos/produit.jpg", legende: "La montre Kidloc Explorer" } ],
-  rose: [ { src: "images/photos/produit.jpg", legende: "La montre Kidloc Explorer" } ],
-  noir: [ { src: "images/photos/produit.jpg", legende: "La montre Kidloc Explorer" } ]
+  // Pour ajouter une photo : ajouter une ligne { src: "...", legende: "..." } dans la liste de la couleur.
+  bleu: [
+    { src: "images/photos/produit.jpg", legende: "Vue de face" }
+  ],
+  rose: [
+    { src: "images/photos/rose-trois-quarts.jpg", legende: "Trois-quarts" },
+    { src: "images/photos/rose-dos.jpg", legende: "Au dos : capteurs et charge" }
+  ]
 };
 // Photo principale d'une couleur (carte produit, panier, recherche)
 function imageCouleur(modele, couleur) { return (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu)[0].src; }
@@ -544,7 +546,7 @@ const prixForfaitTexte = formaterPrix(PRIX_FORFAIT);
 
 const connaissances = [
   { mots: ["couleur", "couleurs", "bracelet", "accessoire"], poids: 14,
-    reponse: "La Kidloc Explorer existe en trois couleurs : bleu, rose et noir. Choisissez la couleur sur la carte de la montre ou sur sa fiche. Nous proposons aussi du verre trempé (7 €) et un étui de protection (12 €)." },
+    reponse: "La Kidloc Explorer existe en deux couleurs : bleu et rose. Choisissez la couleur sur la carte de la montre ou sur sa fiche. Nous proposons aussi du verre trempé (7 €) et un étui de protection (12 €)." },
   { mots: ["promo", "black friday", "reduction", "solde", "remise", "code promo", "offre"], poids: 15,
     reponse: PROMO.actif ? "Black Friday : −" + Math.round(PROMO.taux * 100) + " % sur la Kidloc Explorer (" + tarif(55) + "), jusqu\'au 30 novembre. Le prix affiché est déjà remisé, aucun code n\'est nécessaire." : "L'offre Black Friday est terminée. Les prix affichés sont les prix normaux." },
 
@@ -555,11 +557,11 @@ const connaissances = [
     reponse: "La Kidloc Explorer coûte " + tarif(55) + ". En option, le forfait mensuel est à " + prixForfaitTexte + " par mois." },
 
   { mots: ["4g", "sms", "gps", "puce", "message", "appel", "appeler", "joindre", "parler", "sos", "photo", "camera", "ecran"], poids: 14,
-    reponse: "La Kidloc Explorer (" + tarif(55) + ") a une puce 4G, le GPS pour voir où est votre enfant en temps réel et l'envoi de SMS avec les contacts que vous avez autorisés. Elle existe en bleu, rose et noir.",
+    reponse: "La Kidloc Explorer (" + tarif(55) + ") a une puce 4G, le GPS pour voir où est votre enfant en temps réel et l'envoi de SMS avec les contacts que vous avez autorisés. Elle existe en bleu et en rose.",
     action: { texte: "Ajouter Kidloc Explorer au panier", id: "horizon" } },
 
   { mots: ["age", "ans", "maternelle", "primaire", "college", "difference", "comparer", "choisir", "quelle montre", "conseil", "recommande", "laquelle", "meilleur"], poids: 12,
-    reponse: "Nous proposons une seule montre : la Kidloc Explorer (" + tarif(55) + "), avec puce 4G, SMS et GPS, en bleu, rose ou noir. Elle convient aux enfants qui peuvent la porter au poignet et utiliser de simples messages.",
+    reponse: "Nous proposons une seule montre : la Kidloc Explorer (" + tarif(55) + "), avec puce 4G, SMS et GPS, en bleu ou rose. Elle convient aux enfants qui peuvent la porter au poignet et utiliser de simples messages.",
     action: { texte: "Ajouter Kidloc Explorer au panier", id: "horizon" } },
 
   { mots: ["livraison", "livrer", "expedi", "frais de port", "delai", "recevoir"],
@@ -769,8 +771,8 @@ setTimeout(function () {
 // Pour ajouter une page à la recherche : ajoute une ligne { titre, type, cible, mots }.
 // =========================================================
 const indexRecherche = [
-  { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose noir choisir" },
-  { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose noir 55" },
+  { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose choisir" },
+  { titre: "Kidloc Explorer · " + formaterPrix(prixVente(55)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
   { titre: "Kidloc Active · montre adulte · " + formaterPrix(prixVente(79)), type: "Montre", cible: "#accessoire-adulte", mots: "adulte active montre connectee sport sante sommeil frequence cardiaque pas bluetooth homme femme" },
   { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(60)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 60 kidloc explorer protection" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
@@ -887,7 +889,7 @@ const fiches = {
     accroche: "Puce 4G, SMS et GPS : la montre qui garde le lien",
     description: [
       "Kidloc Explorer est une montre simple et complète pour les enfants. Sa puce 4G la garde connectée, et le GPS indique à tout moment où se trouve votre enfant sur la carte de l'application.",
-      "Votre enfant peut échanger des SMS avec les contacts que vous avez autorisés, et personne d'autre ne peut le joindre. Elle existe en trois couleurs : bleu, rose et noir."
+      "Votre enfant peut échanger des SMS avec les contacts que vous avez autorisés, et personne d'autre ne peut le joindre. Elle existe en deux couleurs : bleu et rose."
     ],
     pointsForts: [
       ["Localisation précise", "GPS, Wi-Fi et 4G combinés, avec une mise à jour toutes les 1 à 5 minutes (réglable)."],
@@ -896,21 +898,21 @@ const fiches = {
       ["Prête pour la récré", "Résistante aux éclaboussures (IP65), bracelet en silicone souple hypoallergénique."],
       ["Autonomie", "Jusqu'à 3 jours, avec une charge d'environ 2 h par câble USB magnétique."]
     ],
-    boite: ["1 montre Kidloc Explorer (bleu, rose ou noir)", "1 câble de charge USB magnétique", "Accès à l'application pour les parents (iPhone et Android)"],
-    caracteristiques: [["Puce 4G intégrée", "Oui"], ["Localisation GPS en temps réel", "Oui"], ["SMS avec contacts autorisés", "Oui"], ["Application pour les parents", "Incluse"], ["Couleurs", "Bleu, rose, noir"]],
+    boite: ["1 montre Kidloc Explorer (bleu ou rose)", "1 câble de charge USB magnétique", "Accès à l'application pour les parents (iPhone et Android)"],
+    caracteristiques: [["Puce 4G intégrée", "Oui"], ["Localisation GPS en temps réel", "Oui"], ["SMS avec contacts autorisés", "Oui"], ["Application pour les parents", "Incluse"], ["Couleurs", "Bleu, rose"]],
     technique: [
       {"groupe": "Localisation", "lignes": [["Positionnement", "GPS, Wi-Fi et 4G"], ["Localisation en temps réel", "Oui"], ["Fréquence de mise à jour", "Toutes les 1 à 5 minutes (réglable)"], ["Historique des trajets", "30 jours"], ["Zones de sécurité", "5 zones avec alertes arrivée / départ"]]},
       {"groupe": "Communication", "lignes": [["Puce 4G", "Oui"], ["Réseau", "4G (LTE), carte SIM (forfait mensuel en option)"], ["SMS", "Oui, avec les contacts autorisés"], ["Contacts autorisés", "20 maximum"], ["Contacts inconnus", "Bloqués"], ["Wi-Fi", "Oui"], ["Bluetooth", "5.0"]]},
       {"groupe": "Écran", "lignes": [["Taille", "1,4 pouce"], ["Type", "Tactile couleur"], ["Luminosité", "Réglable"], ["Verre", "Protection anti-rayures"]]},
       {"groupe": "Batterie", "lignes": [["Capacité", "500 mAh"], ["Autonomie", "Jusqu'à 3 jours"], ["Charge", "Câble USB magnétique (fourni)"], ["Temps de charge", "Environ 2 h"]]},
-      {"groupe": "Construction", "lignes": [["Résistance à l'eau", "Éclaboussures (IP65)"], ["Boîtier", "Plastique renforcé"], ["Bracelet", "Silicone souple, hypoallergénique"], ["Dimensions", "42 × 36 × 13 mm"], ["Poids", "42 g"], ["Couleurs", "Bleu, rose, noir"]]},
+      {"groupe": "Construction", "lignes": [["Résistance à l'eau", "Éclaboussures (IP65)"], ["Boîtier", "Plastique renforcé"], ["Bracelet", "Silicone souple, hypoallergénique"], ["Dimensions", "42 × 36 × 13 mm"], ["Poids", "42 g"], ["Couleurs", "Bleu, rose"]]},
       {"groupe": "Application pour les parents", "lignes": [["Compatibilité", "iPhone (iOS) et Android"], ["Fonctions", "Carte en direct, zones de sécurité, historique, SMS, réglage des contacts"], ["Comptes parents", "Plusieurs parents peuvent suivre la montre"], ["Mises à jour", "Gratuites"]]},
       {"groupe": "Sécurité et données", "lignes": [["Position de l'enfant", "Visible uniquement par les parents autorisés"], ["Chiffrement", "Données chiffrées pendant le transfert"], ["Revente des données", "Jamais"], ["Suppression", "Sur simple demande"]]},
       {"groupe": "Garantie et service", "lignes": [["Garantie", "3 mois : réparation ou remplacement"], ["Retours", "14 jours après réception"], ["Service client", "Assistant virtuel 24 h/24"]]}
     ],
     avis: [
       { nom: "Laura", note: 5, titre: "Simple et rassurante", texte: "Je vois où est mon fils sur la carte et on s'écrit des petits SMS. C'est exactement ce qu'il nous fallait." },
-      { nom: "Karim", note: 4, titre: "Bon rapport qualité-prix", texte: "La 4G fonctionne bien et la montre est facile à régler. La version noire est très sobre." },
+      { nom: "Karim", note: 4, titre: "Bon rapport qualité-prix", texte: "La 4G fonctionne bien et la montre est facile à régler. La version bleue est très jolie." },
       { nom: "Élodie", note: 5, titre: "Ma fille adore la rose", texte: "Elle la porte tous les jours. Je reçois sa position quand elle sort de l'école." },
       { nom: "Pierre", note: 3, titre: "Correct", texte: "Elle fait ce qui est annoncé. J'aurais aimé une autonomie un peu plus longue." },
       { nom: "Chloé", note: 5, titre: "Top", texte: "Facile à utiliser, même pour moi." }
