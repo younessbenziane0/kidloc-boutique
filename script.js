@@ -1023,6 +1023,11 @@ const fichesAccessoires = {
   },
   etui: {
     unique: true, titre: "Étui de protection", pluriel: "Étui de protection", prix: 12,
+    images: [
+      { src: "images/photos/etui-studio.jpg", alt: "Étui de protection Kidloc bleu nuit avec fermeture éclair", legende: "L'étui" },
+      { src: "images/photos/etui-contenu.jpg", alt: "L'étui Kidloc avec la montre qui dépasse", legende: "Tout se range dedans" },
+      { src: "images/photos/etui-details.jpg", alt: "Étui Kidloc : fermeture éclair, tissu rembourré, pour le cartable et le voyage", legende: "Protégée partout" }
+    ],
     accroche: "Pour la protéger dans le sac, en voyage ou à la maison.",
     description: ["L'étui à fermeture éclair protège la montre dans le cartable, en voyage ou en colonie.", "Il est assez grand pour la montre, le bracelet de rechange et le câble."],
     caracteristiques: [["Matière", "Tissu rembourré (exemple)"], ["Fermeture", "Fermeture éclair"], ["Rangement", "Montre, bracelet et câble"], ["Couleur", "Bleu nuit"]],
@@ -1121,7 +1126,7 @@ function rendreFicheAccessoire(type) {
     '<div class="conteneur">' +
       (estMontreAdulte ? '<a class="fiche-retour" href="#montres-adulte">← Retour aux montres</a>' : '<a class="fiche-retour" href="#accessoires">← Retour aux accessoires</a>') +
       '<div class="fiche-haut">' +
-        '<div class="fiche-photo">' + (unique ? '<img id="acc-photo" src="images/' + type + '.svg" alt="' + f.titre + '">' : htmlGalerie(couleursAccessoires.map(function (c) { return { src: "images/" + type + "-" + c.cle + ".svg", alt: f.titre + " " + c.nom }; }))) + '</div>' +
+        '<div class="fiche-photo">' + (f.images ? htmlGalerie(f.images) : unique ? '<img id="acc-photo" src="images/' + type + '.svg" alt="' + f.titre + '">' : htmlGalerie(couleursAccessoires.map(function (c) { return { src: "images/" + type + "-" + c.cle + ".svg", alt: f.titre + " " + c.nom }; }))) + '</div>' +
         "<div>" +
           '<h1 class="fiche-titre" id="acc-titre">' + f.titre + (unique ? "" : " Corail") + "</h1>" +
           '<p class="fiche-accroche">' + f.accroche + "</p>" +
@@ -1152,7 +1157,7 @@ function rendreFicheAccessoire(type) {
     e.preventDefault();
     document.getElementById("avis").scrollIntoView({ behavior: "smooth" });
   });
-  const galerieAcc = unique ? null : activerGalerie(elFiche);
+  const galerieAcc = (unique && !f.images) ? null : activerGalerie(elFiche);
   elFiche.querySelectorAll('input[name="acc-couleur"]').forEach(function (radio, rang) {
     radio.addEventListener("change", function () {
       const c = couleursAccessoires.filter(function (x) { return x.cle === radio.value; })[0];
