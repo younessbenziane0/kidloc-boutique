@@ -2,6 +2,25 @@
 // SCRIPT.JS — panier, formules et commande
 // =========================================================
 
+// ----- RÉGLAGES DE L'ESPACE ADMINISTRATEUR (prix et photos modifiés dans admin.html) -----
+const REGLAGES = (function () {
+  let local = {};
+  try { local = JSON.parse(localStorage.getItem("kidloc-admin") || "{}"); } catch (e) {}
+  const pub = window.REGLAGES_PUBLICS || {};
+  return { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images) };
+})();
+function remplacerImages(objet) {
+  Object.keys(objet).forEach(function (k) {
+    const v = objet[k];
+    if (typeof v === "string" && REGLAGES.images[v]) objet[k] = REGLAGES.images[v];
+    else if (v && typeof v === "object") remplacerImages(v);
+  });
+}
+function prixReglage(id, defaut) {
+  const p = Number(REGLAGES.prix[id]);
+  return p > 0 ? p : defaut;
+}
+
 // ----- RÉGLAGES À MODIFIER FACILEMENT -----
 // Prix du forfait mensuel (en euros par mois). À remplacer par ton vrai prix !
 const PRIX_FORFAIT = 9.9;
@@ -77,6 +96,24 @@ const PHOTOS_MONTRE = {
     { src: "images/photos/visuel-gps-rose.jpg", legende: "Avec l'application" }
   ]
 };
+
+// Prix et photos choisis dans l'espace administrateur
+["horizon", "horizon-abo"].forEach(function (id) { produits[id].prix = prixReglage("horizon", produits[id].prix); });
+produits.pack.prix = prixReglage("pack", produits.pack.prix);
+produits.film.prix = prixReglage("film", produits.film.prix);
+produits.etui.prix = prixReglage("etui", produits.etui.prix);
+remplacerImages(produits);
+remplacerImages(PHOTOS_MONTRE);
+document.querySelectorAll("img").forEach(function (img) {
+  const src = img.getAttribute("src") || "";
+  Object.keys(REGLAGES.images).forEach(function (k) { if (src.indexOf(k) === 0) img.src = REGLAGES.images[k]; });
+});
+const ANCIENS_PRIX = { "54.99": "horizon", "65.99": "pack", "7": "film", "12": "etui" };
+document.querySelectorAll("[data-prix],[data-prix-texte]").forEach(function (z) {
+  const attr = z.hasAttribute("data-prix") ? "data-prix" : "data-prix-texte";
+  const id = ANCIENS_PRIX[z.getAttribute(attr)];
+  if (id && REGLAGES.prix[id]) z.setAttribute(attr, prixReglage(id, Number(z.getAttribute(attr))));
+});
 // Photo principale d'une couleur (carte produit, panier, recherche)
 function imageCouleur(modele, couleur) { return (PHOTOS_MONTRE[couleur] || PHOTOS_MONTRE.bleu)[0].src; }
 // Diapositives de la galerie de la fiche pour une couleur donnée
@@ -567,20 +604,20 @@ const connaissances = [
   { mots: ["couleur", "couleurs", "bracelet", "accessoire"], poids: 14,
     reponse: "La Kidloc Explorer existe en deux couleurs : bleu et rose. Choisissez la couleur sur la carte de la montre ou sur sa fiche. Nous proposons aussi du verre trempé (7 €) et un étui de protection (12 €)." },
   { mots: ["promo", "black friday", "reduction", "solde", "remise", "code promo", "offre"], poids: 15,
-    reponse: PROMO.actif ? "Black Friday : −" + Math.round(PROMO.taux * 100) + " % sur la Kidloc Explorer (" + tarif(54.99) + "), jusqu\'au 30 novembre. Le prix affiché est déjà remisé, aucun code n\'est nécessaire." : "L'offre Black Friday est terminée. Les prix affichés sont les prix normaux." },
+    reponse: PROMO.actif ? "Black Friday : −" + Math.round(PROMO.taux * 100) + " % sur la Kidloc Explorer (" + tarif(produits.horizon.prix) + "), jusqu\'au 30 novembre. Le prix affiché est déjà remisé, aucun code n\'est nécessaire." : "L'offre Black Friday est terminée. Les prix affichés sont les prix normaux." },
 
   { mots: ["bonjour", "salut", "coucou", "hello", "bonsoir"],
     reponse: "Bonjour ! Je suis l'assistant virtuel de Kidloc. Posez-moi vos questions sur nos montres, les prix, la livraison ou le forfait." },
 
   { mots: ["prix", "tarif", "combien", "cout", "coute", "cher"],
-    reponse: "La Kidloc Explorer coûte " + tarif(54.99) + ". En option, le forfait mensuel est à " + prixForfaitTexte + " par mois." },
+    reponse: "La Kidloc Explorer coûte " + tarif(produits.horizon.prix) + ". En option, le forfait mensuel est à " + prixForfaitTexte + " par mois." },
 
   { mots: ["4g", "sms", "gps", "puce", "message", "appel", "appeler", "joindre", "parler", "sos", "photo", "camera", "ecran"], poids: 14,
-    reponse: "La Kidloc Explorer (" + tarif(54.99) + ") a une puce 4G, le GPS pour voir où est votre enfant en temps réel et l'envoi de SMS avec les contacts que vous avez autorisés. Elle existe en bleu et en rose.",
+    reponse: "La Kidloc Explorer (" + tarif(produits.horizon.prix) + ") a une puce 4G, le GPS pour voir où est votre enfant en temps réel et l'envoi de SMS avec les contacts que vous avez autorisés. Elle existe en bleu et en rose.",
     action: { texte: "Ajouter Kidloc Explorer au panier", id: "horizon" } },
 
   { mots: ["age", "ans", "maternelle", "primaire", "college", "difference", "comparer", "choisir", "quelle montre", "conseil", "recommande", "laquelle", "meilleur"], poids: 12,
-    reponse: "Nous proposons une seule montre : la Kidloc Explorer (" + tarif(54.99) + "), avec puce 4G, SMS et GPS, en bleu ou rose. Elle convient aux enfants qui peuvent la porter au poignet et utiliser de simples messages.",
+    reponse: "Nous proposons une seule montre : la Kidloc Explorer (" + tarif(produits.horizon.prix) + "), avec puce 4G, SMS et GPS, en bleu ou rose. Elle convient aux enfants qui peuvent la porter au poignet et utiliser de simples messages.",
     action: { texte: "Ajouter Kidloc Explorer au panier", id: "horizon" } },
 
   { mots: ["livraison", "livrer", "expedi", "frais de port", "delai", "recevoir"],
@@ -791,8 +828,8 @@ setTimeout(function () {
 // =========================================================
 const indexRecherche = [
   { titre: "Couleurs des montres", type: "Rubrique", cible: "#montres", mots: "couleur couleurs bracelet corail menthe bleu jaune rose choisir" },
-  { titre: "Kidloc Explorer · " + formaterPrix(prixVente(54.99)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
-  { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(65.99)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 65 99 kidloc explorer protection" },
+  { titre: "Kidloc Explorer · " + formaterPrix(prixVente(produits.horizon.prix)), type: "Montre", cible: "#montre-horizon", mots: "horizon explorer kidloc explorer kidloc 4g montre 4g sms gps puce localisation messages bleu rose 55" },
+  { titre: "Pack Explorer + étui · " + formaterPrix(prixVente(produits.pack.prix)), type: "Pack", cible: "#pack", mots: "pack montre etui offre lot economie 65 99 kidloc explorer protection" },
   { titre: "Black Friday", type: "Promo", cible: "#montres", mots: "black friday promo promotion reduction solde remise 5 offre" },
   { titre: "Forfait mensuel", type: "Prix", cible: "#montres",   mots: "forfait abonnement mensuel sim connexion mois prix" },
   { titre: "Comment ça marche", type: "Rubrique", cible: "#appli", mots: "comment marche application appli carte zone securite historique trajet installer" },
@@ -1055,6 +1092,12 @@ const fichesAccessoires = {
     garanties: ["Garantie de 3 mois", "Retours sous 14 jours", "Se pose et se retire facilement"]
   }
 };
+
+fiches.horizon.prix = prixReglage("horizon", fiches.horizon.prix);
+fichesAccessoires.film.prix = prixReglage("film", fichesAccessoires.film.prix);
+fichesAccessoires.etui.prix = prixReglage("etui", fichesAccessoires.etui.prix);
+remplacerImages(fiches);
+remplacerImages(fichesAccessoires);
 
 // ============================================================
 // GALERIE D'IMAGES des fiches produit : on fait défiler les images (souris, doigt, flèches ou points)
@@ -1406,7 +1449,7 @@ function majPrixPage() {
   });
   // "Dès 24 €" dans le haut de page
   const depuis = document.getElementById("depuis");
-  if (depuis) depuis.textContent = formaterPrix(prixVente(54.99));
+  if (depuis) depuis.textContent = formaterPrix(prixVente(produits.horizon.prix));
   const mention = document.getElementById("mention-promo");
   if (mention) mention.hidden = !PROMO.actif;
   document.getElementById("bf").hidden = !PROMO.actif;
