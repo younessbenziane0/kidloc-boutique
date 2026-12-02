@@ -7,7 +7,7 @@ const REGLAGES = (function () {
   let local = {};
   try { local = JSON.parse(localStorage.getItem("kidloc-admin") || "{}"); } catch (e) {}
   const pub = window.REGLAGES_PUBLICS || {};
-  return { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images) };
+  return { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images), textes: Object.assign({}, pub.textes, local.textes) };
 })();
 function remplacerImages(objet) {
   Object.keys(objet).forEach(function (k) {
@@ -23,7 +23,7 @@ function prixReglage(id, defaut) {
 
 // ----- RÉGLAGES À MODIFIER FACILEMENT -----
 // Prix du forfait mensuel (en euros par mois). À remplacer par ton vrai prix !
-const PRIX_FORFAIT = 9.9;
+const PRIX_FORFAIT = prixReglage("forfait", 9.9);
 const PRIX_ETUI_PERSO = 16;    // étui personnalisé : 12 € l'étui + 4 € de personnalisation (prix d'exemple)
 const PRIX_COQUE_PERSO = 13;   // coque personnalisée : 9 € la coque + 4 € de personnalisation (prix d'exemple)
 
@@ -108,6 +108,14 @@ document.querySelectorAll("img").forEach(function (img) {
   const src = img.getAttribute("src") || "";
   Object.keys(REGLAGES.images).forEach(function (k) { if (src.indexOf(k) === 0) img.src = REGLAGES.images[k]; });
 });
+// Textes choisis dans l'espace administrateur
+(function () {
+  const t = REGLAGES.textes;
+  const h1 = document.querySelector(".heros-texte h1"), chap = document.querySelector(".heros-texte .chapeau"), bandeau = document.querySelector(".bandeau-demo");
+  if (t.titre && h1) h1.textContent = t.titre;
+  if (t.chapeau && chap) chap.textContent = t.chapeau;
+  if (t.bandeau !== undefined && t.bandeau !== null && bandeau) { if (t.bandeau === "") bandeau.hidden = true; else bandeau.textContent = t.bandeau; }
+})();
 const ANCIENS_PRIX = { "54.99": "horizon", "65.99": "pack", "7": "film", "12": "etui" };
 document.querySelectorAll("[data-prix],[data-prix-texte]").forEach(function (z) {
   const attr = z.hasAttribute("data-prix") ? "data-prix" : "data-prix-texte";

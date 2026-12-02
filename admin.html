@@ -48,7 +48,7 @@
 
     <!-- Tableau de bord -->
     <div id="tableau" hidden>
-      <p class="info"><strong>Comment ça marche :</strong> « Enregistrer » applique les changements <b>sur cet appareil</b> pour les voir tout de suite sur le site. Pour que <b>tout le monde</b> les voie, clique « Télécharger pour publication » et donne le fichier <code>reglages.js</code> à celui qui met le site en ligne.</p>
+      <p class="info"><strong>Comment ça marche :</strong> « Enregistrer » = aperçu sur cet appareil seulement. « Publier sur le site » = le changement est mis en ligne pour tout le monde (il faut relier GitHub une fois, voir plus bas).</p>
 
       <section class="carte">
         <h2>Prix</h2>
@@ -56,8 +56,33 @@
       </section>
 
       <section class="carte">
+        <h2>Textes du haut de la page</h2>
+        <label for="t-titre">Grand titre</label><input type="text" id="t-titre" maxlength="80" style="max-width:100%">
+        <label for="t-chapeau">Phrase sous le titre</label><input type="text" id="t-chapeau" maxlength="140" style="max-width:100%">
+        <label for="t-bandeau">Bandeau tout en haut (laisser vide pour le cacher)</label><input type="text" id="t-bandeau" maxlength="200" style="max-width:100%">
+        <p style="font-size:.9rem;color:#55657a">Laisse un champ comme il est pour garder le texte d'origine.</p>
+      </section>
+
+      <section class="carte">
         <h2>Photos</h2>
         <div class="photos" id="photos"></div>
+      </section>
+
+      <section class="carte" id="carte-publier">
+        <h2>Publier sur le site (pour tout le monde)</h2>
+        <p>Un clic sur « Publier » met à jour le vrai site en ligne : les prix, photos et textes changent pour tous les visiteurs en environ 1 à 2 minutes.</p>
+        <details id="aide-token"><summary><strong>Première fois : relier l'espace admin à GitHub</strong></summary>
+          <ol>
+            <li>Sur github.com (compte du site), va dans <em>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</em>.</li>
+            <li>Repository access : « Only select repositories » → <b>kidloc-boutique</b>.</li>
+            <li>Permissions → Repository permissions → <b>Contents : Read and write</b>.</li>
+            <li>Génère le jeton, copie-le et colle-le ci-dessous.</li>
+          </ol>
+        </details>
+        <label for="token">Jeton GitHub</label>
+        <input type="password" id="token" autocomplete="off" placeholder="github_pat_…" style="max-width:100%">
+        <p style="font-size:.85rem;color:#55657a">Le jeton reste dans ce navigateur uniquement. Ne le partage à personne.</p>
+        <div class="actions"><button type="button" id="publier">Publier sur le site</button><button type="button" class="second" id="oublier-token">Oublier le jeton</button></div>
       </section>
 
       <div class="actions">
@@ -78,7 +103,8 @@
       { id: "horizon", nom: "Montre Kidloc Explorer", defaut: 54.99 },
       { id: "pack", nom: "Pack montre + étui", defaut: 65.99 },
       { id: "film", nom: "Verre trempé (lot de 3)", defaut: 7 },
-      { id: "etui", nom: "Étui de protection", defaut: 12 }
+      { id: "etui", nom: "Étui de protection", defaut: 12 },
+      { id: "forfait", nom: "Forfait mensuel (par mois)", defaut: 9.9 }
     ];
     const PHOTOS = [
       { cle: "images/photos/bleu-trois-quarts.jpg", nom: "Montre bleue (photo principale)" },
@@ -90,7 +116,7 @@
     const pub = window.REGLAGES_PUBLICS || {};
     let local = {};
     try { local = JSON.parse(localStorage.getItem("kidloc-admin") || "{}"); } catch (e) {}
-    const etat = { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images) };
+    const etat = { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images), textes: Object.assign({}, pub.textes, local.textes) };
 
     async function empreinte(t) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kidloc:" + t));
@@ -132,6 +158,10 @@
           '<label for="f-' + i + '">Choisir une nouvelle photo</label><input type="file" accept="image/*" id="f-' + i + '" data-i="' + i + '">' +
           '<button type="button" class="second" data-reset="' + i + '" style="margin-top:8px">Remettre l\'originale</button></div>';
       }).join("");
+      $("t-titre").value = etat.textes.titre || "";
+      $("t-chapeau").value = etat.textes.chapeau || "";
+      $("t-bandeau").value = etat.textes.bandeau || "";
+      $("token").value = localStorage.getItem("kidloc-admin-gh") || "";
       document.querySelectorAll("input[type=file]").forEach(function (f) { f.addEventListener("change", choisirPhoto); });
       document.querySelectorAll("[data-reset]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -168,22 +198,72 @@
       });
       return prix;
     }
+    function lireTextes() {
+      const t = {};
+      if ($("t-titre").value.trim()) t.titre = $("t-titre").value.trim();
+      if ($("t-chapeau").value.trim()) t.chapeau = $("t-chapeau").value.trim();
+      if ($("t-bandeau").value.trim()) t.bandeau = $("t-bandeau").value.trim();
+      return t;
+    }
     $("enregistrer").addEventListener("click", function () {
-      etat.prix = lirePrix();
+      etat.prix = lirePrix(); etat.textes = lireTextes();
       try {
-        localStorage.setItem("kidloc-admin", JSON.stringify({ prix: etat.prix, images: etat.images }));
+        localStorage.setItem("kidloc-admin", JSON.stringify({ prix: etat.prix, images: etat.images, textes: etat.textes }));
         message("✓ Enregistré sur cet appareil. Ouvre « Voir le site » (Ctrl+F5) pour vérifier.");
       } catch (err) { message("Trop de photos lourdes : essaie avec des images plus petites."); }
     });
     $("telecharger").addEventListener("click", function () {
-      const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: lirePrix(), images: etat.images }) + ";\n";
+      const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: lirePrix(), images: etat.images, textes: lireTextes() }) + ";\n";
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([contenu], { type: "text/javascript" })); a.download = "reglages.js";
       document.body.appendChild(a); a.click(); a.remove();
       message("Fichier reglages.js téléchargé : à donner pour la mise en ligne.");
     });
+
+    // ---- Publication sur GitHub (met le site en ligne pour tout le monde) ----
+    const DEPOT = "younessbenziane0/kidloc-boutique";
+    function enBase64(texte) { return btoa(unescape(encodeURIComponent(texte))); }
+    async function api(chemin, options, jeton) {
+      const r = await fetch("https://api.github.com/repos/" + DEPOT + "/contents/" + chemin, Object.assign({ headers: { Authorization: "Bearer " + jeton, Accept: "application/vnd.github+json" } }, options));
+      return r;
+    }
+    $("oublier-token").addEventListener("click", function () { localStorage.removeItem("kidloc-admin-gh"); $("token").value = ""; message("Jeton oublié sur cet appareil."); });
+    $("publier").addEventListener("click", async function () {
+      const jeton = $("token").value.trim();
+      if (!jeton) { message("Colle d'abord ton jeton GitHub (voir « Première fois »)."); $("aide-token").open = true; return; }
+      localStorage.setItem("kidloc-admin-gh", jeton);
+      const bouton = $("publier"); bouton.disabled = true;
+      try {
+        const prix = lirePrix(), textes = lireTextes(), images = {};
+        // 1) les nouvelles photos deviennent de vrais fichiers du site
+        for (const cle of Object.keys(etat.images)) {
+          const v = etat.images[cle];
+          if (v.indexOf("data:") === 0) {
+            const base64 = v.split(",")[1];
+            const nom = "images/uploads/" + (await empreinte(base64)).slice(0, 16) + ".jpg";
+            message("Envoi de la photo…");
+            const r = await api(nom, { method: "PUT", body: JSON.stringify({ message: "Photo ajoutée depuis l'espace admin", content: base64, branch: "main" }) }, jeton);
+            if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error("Jeton refusé (" + r.status + "). Vérifie qu'il a le droit « Contents : Read and write » sur kidloc-boutique.");
+            if (!r.ok && r.status !== 422) throw new Error("Envoi de la photo impossible (" + r.status + ").");
+            images[cle] = nom;
+          } else images[cle] = v;
+        }
+        // 2) le fichier de réglages
+        message("Publication des réglages…");
+        const courant = await api("reglages.js?ref=main", {}, jeton);
+        if (courant.status === 401 || courant.status === 403 || courant.status === 404) throw new Error("Jeton refusé (" + courant.status + "). Vérifie le jeton et ses droits.");
+        const sha = courant.ok ? (await courant.json()).sha : undefined;
+        const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: prix, images: images, textes: textes }) + ";\n";
+        const r2 = await api("reglages.js", { method: "PUT", body: JSON.stringify({ message: "Réglages mis à jour depuis l'espace admin", content: enBase64(contenu), sha: sha, branch: "main" }) }, jeton);
+        if (!r2.ok) throw new Error("Publication impossible (" + r2.status + ").");
+        localStorage.removeItem("kidloc-admin");   // le site public contient maintenant les réglages
+        etat.images = images;
+        message("✓ Publié ! Le site se met à jour pour tout le monde dans 1 à 2 minutes.");
+      } catch (err) { message("⚠ " + err.message); }
+      bouton.disabled = false;
+    });
     $("reinitialiser").addEventListener("click", function () {
-      localStorage.removeItem("kidloc-admin"); etat.prix = {}; etat.images = {}; construire();
+      localStorage.removeItem("kidloc-admin"); etat.prix = {}; etat.images = {}; etat.textes = {}; construire();
       message("Tout est remis comme avant sur cet appareil.");
     });
   })();
