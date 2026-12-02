@@ -7,7 +7,7 @@ const REGLAGES = (function () {
   let local = {};
   try { local = JSON.parse(localStorage.getItem("kidloc-admin") || "{}"); } catch (e) {}
   const pub = window.REGLAGES_PUBLICS || {};
-  return { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images), textes: Object.assign({}, pub.textes, local.textes) };
+  return { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images), textes: Object.assign({}, pub.textes, local.textes), stock: Object.assign({}, pub.stock, local.stock), produitsExtra: local.produitsExtra || pub.produitsExtra || [] };
 })();
 function remplacerImages(objet) {
   Object.keys(objet).forEach(function (k) {
@@ -115,6 +115,39 @@ document.querySelectorAll("img").forEach(function (img) {
   if (t.titre && h1) h1.textContent = t.titre;
   if (t.chapeau && chap) chap.textContent = t.chapeau;
   if (t.bandeau !== undefined && t.bandeau !== null && bandeau) { if (t.bandeau === "") bandeau.hidden = true; else bandeau.textContent = t.bandeau; }
+})();
+
+// Produits ajoutés et stock gérés dans l'espace administrateur
+function stockDe(id) {
+  const v = REGLAGES.stock[id];
+  return v === undefined || v === null || v === "" ? undefined : Number(v);
+}
+(function () {
+  const esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  const zone = document.querySelector("#montres .produits");
+  REGLAGES.produitsExtra.forEach(function (p) {
+    if (!p || !/^[a-z0-9]+$/i.test(p.id || "") || !p.nom) return;
+    const image = p.image || "images/logo-icone.svg";
+    produits[p.id] = { nom: p.nom, prix: Number(p.prix) || 0, mensuel: 0, image: image, secours: image };
+    if (!zone) return;
+    const art = document.createElement("article");
+    art.className = "produit";
+    art.id = "produit-" + p.id;
+    art.innerHTML = '<div class="produit-photo"><img src="' + esc(image) + '" alt="' + esc(p.nom) + '" class="photo" loading="lazy"></div>' +
+      '<div class="produit-infos"><h3>' + esc(p.nom) + '</h3>' + (p.description ? '<p class="produit-sous-titre">' + esc(p.description) + "</p>" : "") +
+      '<div class="produit-bas"><p class="produit-prix" data-prix="' + (Number(p.prix) || 0) + '"></p>' +
+      '<button class="btn btn-principal" data-ajouter="' + esc(p.id) + '">Ajouter au panier</button></div></div>';
+    zone.appendChild(art);
+  });
+  document.querySelectorAll("[data-ajouter]").forEach(function (b) {
+    const n = stockDe(b.dataset.ajouter);
+    if (n === undefined) return;
+    if (n <= 0) { b.disabled = true; b.textContent = "Rupture de stock"; }
+    else if (n <= 5) {
+      const bas = b.closest(".produit-bas");
+      if (bas) { const m = document.createElement("p"); m.className = "stock-bas"; m.textContent = "Plus que " + n + " en stock"; bas.parentNode.insertBefore(m, bas); }
+    }
+  });
 })();
 const ANCIENS_PRIX = { "54.99": "horizon", "65.99": "pack", "7": "film", "12": "etui" };
 document.querySelectorAll("[data-prix],[data-prix-texte]").forEach(function (z) {
@@ -303,6 +336,7 @@ const moinsAnim = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 4) Actions
 function ajouter(id) {
+  if (stockDe(id.split(/[-@~]/)[0]) <= 0) return;   // rupture de stock
   panier[id] = (panier[id] || 0) + 1;
   compteur.classList.remove("bump");
   void compteur.offsetWidth;                // force le navigateur à relancer l'animation
@@ -523,6 +557,16 @@ formulaire.addEventListener("submit", function (evenement) {
   }
   document.getElementById("message-confirmation").textContent = message;
 
+  try {   // démonstration : la commande est notée sur cet appareil (visible dans l'espace admin du même navigateur)
+    const liste = JSON.parse(localStorage.getItem("kidloc-commandes") || "[]");
+    const lignes = Object.keys(panier).map(function (id) {
+      const base = id.split(/[~@]/)[0];
+      const p = produits[base];
+      return (p ? p.nom : base) + " × " + panier[id];
+    }).join(", ");
+    liste.push({ id: Date.now().toString(36), date: new Date().toISOString(), client: nom, email: (document.getElementById("email") || {}).value || "", articles: lignes, total: elementTotal.textContent, statut: "Nouvelle", origine: "site" });
+    localStorage.setItem("kidloc-commandes", JSON.stringify(liste));
+  } catch (e) {}
   panier = {};
   sauvegarder();
   afficherPanier();

@@ -26,6 +26,14 @@
     .info{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:12px 14px;font-size:.92rem}
     #msg{font-weight:700;color:#0f766e;min-height:1.4em}
     #erreur{color:#b42318;font-weight:600}
+    table.liste{width:100%;border-collapse:collapse;min-width:520px}
+    table.liste th,table.liste td{padding:8px 10px;border-bottom:1px solid #dde3ea;text-align:left;vertical-align:middle}
+    table.liste input,table.liste select{padding:7px 8px;border:1px solid #c5cdd8;border-radius:8px;font:inherit;max-width:130px}
+    .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8rem;font-weight:700}
+    .b-ok{background:#d1fae5;color:#065f46}.b-bas{background:#fef3c7;color:#92400e}.b-rupture{background:#fee2e2;color:#991b1b}
+    .extra{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border:1px solid #dde3ea;border-radius:10px;padding:10px;margin-bottom:10px}
+    .extra img{width:70px;height:70px;object-fit:contain;background:#f3f5f8;border-radius:8px}
+    .extra .champs{display:flex;gap:8px;flex-wrap:wrap}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -53,6 +61,41 @@
       <section class="carte">
         <h2>Prix</h2>
         <div class="prix-grille" id="prix"></div>
+      </section>
+
+      <section class="carte">
+        <h2>Stock des montres et produits</h2>
+        <p style="font-size:.9rem;color:#55657a">Laisse vide pour « illimité ». À 0, le produit passe en « Rupture de stock » sur le site ; à 5 ou moins, le site affiche « Plus que N en stock ».</p>
+        <div class="tableau-defile"><table class="liste" id="tab-stock"></table></div>
+      </section>
+
+      <section class="carte">
+        <h2>Ajouter un produit</h2>
+        <div class="prix-grille">
+          <div><label for="n-nom">Nom du produit</label><input type="text" id="n-nom" maxlength="60"></div>
+          <div><label for="n-prix">Prix (€)</label><input type="number" id="n-prix" step="0.01" min="0"></div>
+          <div><label for="n-stock">Stock</label><input type="number" id="n-stock" min="0" step="1"></div>
+        </div>
+        <label for="n-desc">Description courte</label><input type="text" id="n-desc" maxlength="140" style="max-width:100%">
+        <label for="n-photo">Photo</label><input type="file" id="n-photo" accept="image/*">
+        <div class="actions"><button type="button" id="ajouter-produit">Ajouter le produit</button></div>
+        <h3 style="margin-top:20px">Mes produits ajoutés</h3>
+        <div id="liste-extras"><p style="color:#55657a">Aucun produit ajouté pour l'instant.</p></div>
+        <p style="font-size:.9rem;color:#55657a">Après avoir ajouté ou changé un produit, clique « Enregistrer » (aperçu) puis « Publier sur le site ».</p>
+      </section>
+
+      <section class="carte">
+        <h2>Commandes</h2>
+        <p class="info">Le site n'a pas de serveur : les commandes passées par d'autres personnes <b>n'arrivent pas ici</b>. Tu vois ici (1) les commandes passées <b>depuis ce navigateur</b> sur le site, et (2) celles que tu ajoutes toi-même à la main. Elles restent privées dans ce navigateur (elles ne sont jamais publiées).</p>
+        <p id="resume-commandes" style="font-weight:700"></p>
+        <div class="tableau-defile"><table class="liste" id="tab-commandes"></table></div>
+        <h3 style="margin-top:20px">Ajouter une commande à la main</h3>
+        <div class="prix-grille">
+          <div><label for="c-client">Client</label><input type="text" id="c-client"></div>
+          <div><label for="c-articles">Articles</label><input type="text" id="c-articles" placeholder="Kidloc Explorer × 1"></div>
+          <div><label for="c-total">Total (€)</label><input type="number" id="c-total" step="0.01" min="0"></div>
+        </div>
+        <div class="actions"><button type="button" id="ajouter-commande">Ajouter la commande</button><button type="button" class="second" id="export-commandes">Exporter en CSV</button></div>
       </section>
 
       <section class="carte">
@@ -116,7 +159,7 @@
     const pub = window.REGLAGES_PUBLICS || {};
     let local = {};
     try { local = JSON.parse(localStorage.getItem("kidloc-admin") || "{}"); } catch (e) {}
-    const etat = { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images), textes: Object.assign({}, pub.textes, local.textes) };
+    const etat = { prix: Object.assign({}, pub.prix, local.prix), images: Object.assign({}, pub.images, local.images), textes: Object.assign({}, pub.textes, local.textes), stock: Object.assign({}, pub.stock, local.stock), extras: (local.produitsExtra || pub.produitsExtra || []).slice() };
 
     async function empreinte(t) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kidloc:" + t));
@@ -158,6 +201,7 @@
           '<label for="f-' + i + '">Choisir une nouvelle photo</label><input type="file" accept="image/*" id="f-' + i + '" data-i="' + i + '">' +
           '<button type="button" class="second" data-reset="' + i + '" style="margin-top:8px">Remettre l\'originale</button></div>';
       }).join("");
+      rendreStock(); rendreExtras(); rendreCommandes();
       $("t-titre").value = etat.textes.titre || "";
       $("t-chapeau").value = etat.textes.chapeau || "";
       $("t-bandeau").value = etat.textes.bandeau || "";
@@ -206,18 +250,135 @@
       return t;
     }
     $("enregistrer").addEventListener("click", function () {
-      etat.prix = lirePrix(); etat.textes = lireTextes();
+      etat.prix = lirePrix(); etat.textes = lireTextes(); lireStockSaisi();
       try {
-        localStorage.setItem("kidloc-admin", JSON.stringify({ prix: etat.prix, images: etat.images, textes: etat.textes }));
+        localStorage.setItem("kidloc-admin", JSON.stringify({ prix: etat.prix, images: etat.images, textes: etat.textes, stock: etat.stock, produitsExtra: lireExtras() }));
         message("✓ Enregistré sur cet appareil. Ouvre « Voir le site » (Ctrl+F5) pour vérifier.");
       } catch (err) { message("Trop de photos lourdes : essaie avec des images plus petites."); }
     });
     $("telecharger").addEventListener("click", function () {
-      const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: lirePrix(), images: etat.images, textes: lireTextes() }) + ";\n";
+      const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: lirePrix(), images: etat.images, textes: lireTextes(), stock: lireStockSaisi(), produitsExtra: lireExtras() }) + ";\n";
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([contenu], { type: "text/javascript" })); a.download = "reglages.js";
       document.body.appendChild(a); a.click(); a.remove();
       message("Fichier reglages.js téléchargé : à donner pour la mise en ligne.");
+    });
+
+
+    // ---- Stock, produits ajoutés, commandes ----
+    function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function tousLesProduits() {
+      return PRODUITS.filter(function (p) { return p.id !== "forfait"; }).map(function (p) { return { id: p.id, nom: p.nom }; })
+        .concat(etat.extras.map(function (x) { return { id: x.id, nom: x.nom }; }));
+    }
+    function lireStockSaisi() {   // relit les cases de stock si elles sont affichées
+      document.querySelectorAll("[data-stock]").forEach(function (i) {
+        if (i.value === "") delete etat.stock[i.dataset.stock]; else etat.stock[i.dataset.stock] = Math.max(0, parseInt(i.value, 10) || 0);
+      });
+      return etat.stock;
+    }
+    function badgeStock(n) {
+      if (n === undefined || n === "") return '<span class="badge b-ok">Illimité</span>';
+      return n <= 0 ? '<span class="badge b-rupture">Rupture</span>' : n <= 5 ? '<span class="badge b-bas">Stock bas</span>' : '<span class="badge b-ok">En stock</span>';
+    }
+    function rendreStock() {
+      $("tab-stock").innerHTML = "<tr><th>Produit</th><th>Quantité en stock</th><th>État</th></tr>" + tousLesProduits().map(function (p) {
+        const n = etat.stock[p.id];
+        return "<tr><td>" + esc(p.nom) + '</td><td><input type="number" min="0" step="1" data-stock="' + p.id + '" value="' + (n === undefined ? "" : n) + '" placeholder="illimité"></td><td>' + badgeStock(n) + "</td></tr>";
+      }).join("");
+      document.querySelectorAll("[data-stock]").forEach(function (i) { i.addEventListener("change", function () { lireStockSaisi(); rendreStock(); }); });
+    }
+    function reduire(fichier, fin) {
+      const l = new FileReader();
+      l.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          const r = Math.min(1, 1200 / Math.max(img.width, img.height));
+          const c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+          const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          fin(c.toDataURL("image/jpeg", 0.85));
+        };
+        img.src = l.result;
+      };
+      l.readAsDataURL(fichier);
+    }
+    function rendreExtras() {
+      if (!etat.extras.length) { $("liste-extras").innerHTML = '<p style="color:#55657a">Aucun produit ajouté pour l\'instant.</p>'; return; }
+      $("liste-extras").innerHTML = etat.extras.map(function (x, i) {
+        return '<div class="extra"><img alt="" src="' + esc(x.image || "images/logo-icone.svg") + '"><div class="champs">' +
+          '<input type="text" data-x="nom" data-i="' + i + '" value="' + esc(x.nom) + '" aria-label="Nom">' +
+          '<input type="number" step="0.01" min="0" data-x="prix" data-i="' + i + '" value="' + x.prix + '" aria-label="Prix">' +
+          '<input type="text" data-x="description" data-i="' + i + '" value="' + esc(x.description || "") + '" placeholder="Description" aria-label="Description" style="min-width:200px">' +
+          '<input type="file" accept="image/*" data-xphoto="' + i + '" aria-label="Changer la photo"></div>' +
+          '<button type="button" class="second" data-supprimer="' + i + '">Supprimer</button></div>';
+      }).join("");
+      document.querySelectorAll("[data-x]").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          const x = etat.extras[inp.dataset.i]; x[inp.dataset.x] = inp.dataset.x === "prix" ? (parseFloat(inp.value) || 0) : inp.value;
+          if (inp.dataset.x === "nom") rendreStock();
+        });
+      });
+      document.querySelectorAll("[data-xphoto]").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          if (!inp.files[0]) return;
+          reduire(inp.files[0], function (url) { etat.extras[inp.dataset.xphoto].image = url; rendreExtras(); });
+        });
+      });
+      document.querySelectorAll("[data-supprimer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const x = etat.extras.splice(b.dataset.supprimer, 1)[0]; delete etat.stock[x.id]; rendreExtras(); rendreStock();
+          message("Produit supprimé. Clique « Enregistrer » puis « Publier ».");
+        });
+      });
+    }
+    $("ajouter-produit").addEventListener("click", function () {
+      const nom = $("n-nom").value.trim(), prix = parseFloat($("n-prix").value);
+      if (!nom || !(prix >= 0)) { message("Écris au moins le nom et le prix du produit."); return; }
+      const id = "pj" + Date.now().toString(36);
+      const fin = function (img) {
+        etat.extras.push({ id: id, nom: nom, prix: prix, description: $("n-desc").value.trim(), image: img || "" });
+        if ($("n-stock").value !== "") etat.stock[id] = Math.max(0, parseInt($("n-stock").value, 10) || 0);
+        ["n-nom", "n-prix", "n-stock", "n-desc", "n-photo"].forEach(function (k) { $(k).value = ""; });
+        lireStockSaisi(); rendreExtras(); rendreStock();
+        message("Produit ajouté. Clique « Enregistrer » (aperçu) puis « Publier sur le site ».");
+      };
+      const f = $("n-photo").files[0];
+      if (f) reduire(f, fin); else fin("");
+    });
+    function lireExtras() { return etat.extras.map(function (x) { return { id: x.id, nom: x.nom, prix: x.prix, description: x.description || "", image: x.image || "" }; }); }
+
+    // Commandes (gardées seulement dans ce navigateur)
+    function lireCommandes() { try { return JSON.parse(localStorage.getItem("kidloc-commandes") || "[]"); } catch (e) { return []; } }
+    function ecrireCommandes(l) { localStorage.setItem("kidloc-commandes", JSON.stringify(l)); }
+    function listeStatuts() { return ["Nouvelle", "Préparée", "Expédiée", "Livrée", "Annulée"]; }
+    function rendreCommandes() {
+      const l = lireCommandes();
+      const total = l.filter(function (c) { return c.statut !== "Annulée"; }).reduce(function (s, c) { return s + (parseFloat(String(c.total).replace(/[^0-9,.-]/g, "").replace(",", ".")) || 0); }, 0);
+      $("resume-commandes").textContent = l.length + " commande(s) · " + total.toFixed(2).replace(".", ",") + " € hors commandes annulées";
+      $("tab-commandes").innerHTML = "<tr><th>Date</th><th>Client</th><th>Articles</th><th>Total</th><th>Statut</th><th></th></tr>" +
+        (l.length ? l.slice().reverse().map(function (c) {
+          return "<tr><td>" + esc(new Date(c.date).toLocaleDateString("fr-FR")) + "</td><td>" + esc(c.client) + (c.email ? "<br><small>" + esc(c.email) + "</small>" : "") + "</td><td>" + esc(c.articles) + "</td><td>" + esc(c.total) + '</td><td><select data-statut="' + c.id + '">' +
+            listeStatuts().map(function (s) { return "<option" + (s === c.statut ? " selected" : "") + ">" + s + "</option>"; }).join("") + '</select></td><td><button type="button" class="second" data-suppr-cmd="' + c.id + '">Supprimer</button></td></tr>';
+        }).join("") : '<tr><td colspan="6" style="color:#55657a">Aucune commande pour l\'instant.</td></tr>');
+      document.querySelectorAll("[data-statut]").forEach(function (s) {
+        s.addEventListener("change", function () { const l2 = lireCommandes(); l2.forEach(function (c) { if (c.id === s.dataset.statut) c.statut = s.value; }); ecrireCommandes(l2); rendreCommandes(); });
+      });
+      document.querySelectorAll("[data-suppr-cmd]").forEach(function (b) {
+        b.addEventListener("click", function () { ecrireCommandes(lireCommandes().filter(function (c) { return c.id !== b.dataset.supprCmd; })); rendreCommandes(); });
+      });
+    }
+    $("ajouter-commande").addEventListener("click", function () {
+      const client = $("c-client").value.trim();
+      if (!client) { message("Écris au moins le nom du client."); return; }
+      const l = lireCommandes();
+      l.push({ id: Date.now().toString(36), date: new Date().toISOString(), client: client, email: "", articles: $("c-articles").value.trim(), total: $("c-total").value ? $("c-total").value + " €" : "", statut: "Nouvelle", origine: "admin" });
+      ecrireCommandes(l); ["c-client", "c-articles", "c-total"].forEach(function (k) { $(k).value = ""; }); rendreCommandes();
+    });
+    $("export-commandes").addEventListener("click", function () {
+      const q = function (t) { return '"' + String(t == null ? "" : t).replace(/"/g, '""') + '"'; };
+      const csv = "Date;Client;Email;Articles;Total;Statut\n" + lireCommandes().map(function (c) { return [c.date, c.client, c.email, c.articles, c.total, c.statut].map(q).join(";"); }).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = "commandes-kidloc.csv";
+      document.body.appendChild(a); a.click(); a.remove();
     });
 
     // ---- Publication sur GitHub (met le site en ligne pour tout le monde) ----
@@ -248,22 +409,36 @@
             images[cle] = nom;
           } else images[cle] = v;
         }
+        lireStockSaisi();
+        const extras = lireExtras();
+        for (const x of extras) {
+          if (x.image && x.image.indexOf("data:") === 0) {
+            const base64 = x.image.split(",")[1];
+            const nom = "images/uploads/" + (await empreinte(base64)).slice(0, 16) + ".jpg";
+            message("Envoi de la photo de « " + x.nom + " »…");
+            const r = await api(nom, { method: "PUT", body: JSON.stringify({ message: "Photo produit ajoutée depuis l'espace admin", content: base64, branch: "main" }) }, jeton);
+            if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error("Jeton refusé (" + r.status + ").");
+            if (!r.ok && r.status !== 422) throw new Error("Envoi de la photo impossible (" + r.status + ").");
+            x.image = nom;
+          }
+        }
+        etat.extras = extras;
         // 2) le fichier de réglages
         message("Publication des réglages…");
         const courant = await api("reglages.js?ref=main", {}, jeton);
         if (courant.status === 401 || courant.status === 403 || courant.status === 404) throw new Error("Jeton refusé (" + courant.status + "). Vérifie le jeton et ses droits.");
         const sha = courant.ok ? (await courant.json()).sha : undefined;
-        const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: prix, images: images, textes: textes }) + ";\n";
+        const contenu = "// Réglages publics générés par l'espace administrateur.\nwindow.REGLAGES_PUBLICS = " + JSON.stringify({ prix: prix, images: images, textes: textes, stock: etat.stock, produitsExtra: extras }) + ";\n";
         const r2 = await api("reglages.js", { method: "PUT", body: JSON.stringify({ message: "Réglages mis à jour depuis l'espace admin", content: enBase64(contenu), sha: sha, branch: "main" }) }, jeton);
         if (!r2.ok) throw new Error("Publication impossible (" + r2.status + ").");
         localStorage.removeItem("kidloc-admin");   // le site public contient maintenant les réglages
-        etat.images = images;
+        etat.images = images; rendreExtras();
         message("✓ Publié ! Le site se met à jour pour tout le monde dans 1 à 2 minutes.");
       } catch (err) { message("⚠ " + err.message); }
       bouton.disabled = false;
     });
     $("reinitialiser").addEventListener("click", function () {
-      localStorage.removeItem("kidloc-admin"); etat.prix = {}; etat.images = {}; etat.textes = {}; construire();
+      localStorage.removeItem("kidloc-admin"); etat.prix = {}; etat.images = {}; etat.textes = {}; etat.stock = {}; etat.extras = []; construire();
       message("Tout est remis comme avant sur cet appareil.");
     });
   })();

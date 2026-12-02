@@ -1731,3 +1731,6 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 .revele.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.revele{opacity:1;transform:none;transition:none}}
 @media (max-width:760px){.chiffres-grille{grid-template-columns:repeat(2,1fr)}.avis-grille{grid-template-columns:1fr}}
+
+.stock-bas{margin:6px 0 0;color:#b42318;font-weight:700;font-size:.9rem}
+.produit .btn[disabled]{opacity:.55;cursor:not-allowed}
