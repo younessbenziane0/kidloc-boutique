@@ -1337,7 +1337,6 @@ function rendreFiche(cle) {
           htmlInfosProduit(cle) +
           '<p class="fiche-prix">' + htmlPrix(f.prix) + "</p>" +
           '<fieldset class="offres"><legend>Couleur : <strong id="fiche-couleur-nom">Bleu</strong></legend><div class="pastilles-couleur">' + htmlPastillesMontre(cle, "fiche-") + "</div></fieldset>" +
-          '<div class="grave-champ"><label for="grave-fiche">Personnaliser : prénom gravé au dos <small>(facultatif, gratuit, 10 lettres max.)</small></label><input type="text" id="grave-fiche" maxlength="10" placeholder="Ex. : Léo" autocomplete="off"></div>' +
           '<fieldset class="offres"><legend>Votre formule</legend>' +
             '<label class="offre"><input type="radio" name="fiche-offre" value="" checked><span>Montre seule<small>' + formaterPrix(prixVente(f.prix)) + "</small></span></label>" +
             '<label class="offre"><input type="radio" name="fiche-offre" value="-abo"><span>Montre + forfait mensuel<small>' + formaterPrix(prixVente(f.prix)) + " puis " + prixForfaitTexte + " / mois</small></span></label>" +
@@ -1699,11 +1698,6 @@ document.querySelectorAll(".produit").forEach(function (carte) {
   bloc.innerHTML = '<legend>Couleur : <strong class="couleur-nom">Bleu</strong></legend><div class="pastilles-couleur">' + htmlPastillesMontre(modele) + "</div>";
   const bas = carte.querySelector(".produit-bas");
   bas.parentNode.insertBefore(bloc, bas);
-  // Personnalisation : prénom gravé au dos de la montre (facultatif)
-  const grav = document.createElement("div");
-  grav.className = "grave-champ";
-  grav.innerHTML = '<label for="grave-' + modele + '">Prénom gravé au dos <small>(facultatif, gratuit)</small></label><input type="text" id="grave-' + modele + '" maxlength="10" placeholder="Ex. : Léo" autocomplete="off">';
-  bas.parentNode.insertBefore(grav, bas);
   const origine = photo.getAttribute("src");
   const secoursOrigine = photo.dataset.secours;
   bloc.addEventListener("change", function () {
