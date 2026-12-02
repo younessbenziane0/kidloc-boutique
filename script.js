@@ -1126,9 +1126,9 @@ const fichesAccessoires = {
   etui: {
     unique: true, titre: "Étui de protection", pluriel: "Étui de protection", prix: 12,
     images: [
-      { src: "images/photos/etui-noir-bleu.jpg", alt: "Écrin bleu nuit rigide avec coussin, ouvert et fermé", legende: "Écrin bleu nuit" },
-      { src: "images/photos/etui-gamme-bleu.jpg", alt: "Écrins rigides en nuances de bleu", legende: "Nuances de bleu" },
-      { src: "images/photos/etui-visuel-1.jpg", alt: "Un écrin bleu nuit pour la montre, avec coussin intégré", legende: "L'écrin en un coup d'œil" },
+      { src: "images/photos/etui-noir-bleu.jpg", alt: "Écrin bleu nuit avec la montre Kidloc Explorer sur son coussin", legende: "Écrin bleu nuit" },
+      { src: "images/photos/etui-gamme-bleu.jpg", alt: "Écrins en nuances de bleu avec la montre Kidloc Explorer", legende: "Nuances de bleu" },
+      { src: "images/photos/etui-visuel-1.jpg", alt: "Un écrin bleu nuit pour la montre Kidloc Explorer, avec coussin intégré", legende: "L'écrin en un coup d'œil" },
       { src: "images/photos/etui-visuel-2.jpg", alt: "Écrins bleus : la montre protégée partout, même au sac", legende: "Protégée partout" }
     ],
     accroche: "Pour la protéger dans le sac, en voyage ou à la maison.",
