@@ -557,6 +557,19 @@ formulaire.addEventListener("submit", function (evenement) {
   }
   document.getElementById("message-confirmation").textContent = message;
 
+  try {   // le stock baisse (sur cet appareil) pour chaque produit commandé
+    const local = JSON.parse(localStorage.getItem("kidloc-admin") || "{}");
+    const stock = Object.assign({}, REGLAGES.stock, local.stock);
+    Object.keys(panier).forEach(function (id) {
+      const base = id.split(/[~@]/)[0].replace(/-abo$/, "");
+      const physiques = base === "pack" ? ["pack", "horizon", "etui"] : [base];
+      physiques.forEach(function (k) {
+        if (stock[k] !== undefined && stock[k] !== null && stock[k] !== "") stock[k] = Math.max(0, Number(stock[k]) - panier[id]);
+      });
+    });
+    local.stock = stock;
+    localStorage.setItem("kidloc-admin", JSON.stringify(local));
+  } catch (e) {}
   try {   // démonstration : la commande est notée sur cet appareil (visible dans l'espace admin du même navigateur)
     const liste = JSON.parse(localStorage.getItem("kidloc-commandes") || "[]");
     const lignes = Object.keys(panier).map(function (id) {
