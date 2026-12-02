@@ -1060,7 +1060,7 @@ details[open] summary::after { transform: rotate(45deg); }
 .accessoires { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
 .accessoire { background: white; border: 1px solid var(--bordure); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
 .accessoire-photo { background: var(--fond-clair); overflow: hidden; }
-.accessoire-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.accessoire-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .accessoire-infos { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .accessoire h3 { font-size: 1rem; margin: 0; }
 .accessoire-prix { font-family: var(--police-titre); font-weight: 800; font-size: 1.4rem; color: var(--nuit); margin: 0; }
@@ -1436,7 +1436,8 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* Verre trempé et étui : cartes plus grandes */
 .accessoires-2 { grid-template-columns: repeat(2, minmax(0, 460px)); gap: 32px; justify-content: center; }
-.accessoires-2 .accessoire-photo img { aspect-ratio: 1 / 1; }
+.accessoires-2 .accessoire-photo img { aspect-ratio: 1 / 1; height: auto; }
+.accessoires-2 .accessoire-photo img[src$=".jpg"] { object-fit: contain; background: #fff; }
 .accessoires-2 .accessoire-infos { padding: 24px; gap: 12px; }
 .accessoires-2 .accessoire h3 { font-size: 1.4rem; }
 .accessoires-2 .accessoire-prix { font-size: 2rem; }
