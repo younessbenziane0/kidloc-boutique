@@ -1979,3 +1979,18 @@ if (!moinsAnim) {
   }, { threshold: 0.15 });
   cibles.forEach(function (c) { c.classList.add("revele"); obs.observe(c); });
 })();
+
+
+// ---- Accès caché à l'espace administrateur : 5 clics rapides sur le logo du pied de page, ou Ctrl+Maj+A ----
+(function () {
+  const logo = document.querySelector(".logo-pied");
+  let clics = 0, minuteur;
+  if (logo) logo.addEventListener("click", function () {
+    clics++; clearTimeout(minuteur);
+    minuteur = setTimeout(function () { clics = 0; }, 1500);
+    if (clics >= 5) { clics = 0; location.href = "admin.html"; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) { e.preventDefault(); location.href = "admin.html"; }
+  });
+})();
