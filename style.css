@@ -1739,3 +1739,5 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 /* Tableau comparatif : écriture en noir */
 .comparatif, .comparatif th, .comparatif td, .comparatif td.oui, .comparatif td.non { color: #000; }
 .comparatif .col-kidloc { background: #cfe1fb; color: #000; }
+
+table.comparatif th, table.comparatif td, table.comparatif th[scope="row"], table.comparatif th[scope="col"] { color: #000 !important; }
