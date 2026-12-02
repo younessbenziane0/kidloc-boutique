@@ -34,6 +34,10 @@
     .extra{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border:1px solid #dde3ea;border-radius:10px;padding:10px;margin-bottom:10px}
     .extra img{width:70px;height:70px;object-fit:contain;background:#f3f5f8;border-radius:8px}
     .extra .champs{display:flex;gap:8px;flex-wrap:wrap}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .stat{background:#f3f5f8;border-radius:12px;padding:14px;text-align:center}
+    .stat b{display:block;font-size:1.9rem;color:#12263f}
+    .stat span{font-size:.88rem;color:#55657a}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -57,6 +61,11 @@
     <!-- Tableau de bord -->
     <div id="tableau" hidden>
       <p class="info"><strong>Comment ça marche :</strong> « Enregistrer » = aperçu sur cet appareil seulement. « Publier sur le site » = le changement est mis en ligne pour tout le monde (il faut relier GitHub une fois, voir plus bas).</p>
+
+      <section class="carte" id="resume">
+        <h2>Vue d'ensemble</h2>
+        <div class="stats" id="stats"></div>
+      </section>
 
       <section class="carte">
         <h2>Prix</h2>
@@ -281,12 +290,36 @@
       if (n === undefined || n === "") return '<span class="badge b-ok">Illimité</span>';
       return n <= 0 ? '<span class="badge b-rupture">Rupture</span>' : n <= 5 ? '<span class="badge b-bas">Stock bas</span>' : '<span class="badge b-ok">En stock</span>';
     }
+
+    function rendreResume() {
+      const prods = tousLesProduits();
+      let unites = 0, suivis = 0, rupture = 0, bas = 0;
+      prods.forEach(function (p) {
+        const n = etat.stock[p.id];
+        if (n === undefined || n === "") return;
+        suivis++; unites += Number(n);
+        if (n <= 0) rupture++; else if (n <= 5) bas++;
+      });
+      const cmd = lireCommandes();
+      const nouvelles = cmd.filter(function (c) { return c.statut === "Nouvelle"; }).length;
+      const ca = cmd.filter(function (c) { return c.statut !== "Annulée"; }).reduce(function (s, c) { return s + (parseFloat(String(c.total).replace(/[^0-9,.-]/g, "").replace(",", ".")) || 0); }, 0);
+      const cases = [
+        [unites, "montres et produits en stock" + (suivis < prods.length ? " (hors stock illimité)" : "")],
+        [rupture, "en rupture de stock"],
+        [bas, "à stock bas (5 ou moins)"],
+        [cmd.length, "commandes reçues"],
+        [nouvelles, "nouvelles commandes à traiter"],
+        [ca.toFixed(2).replace(".", ",") + " €", "total des commandes"]
+      ];
+      $("stats").innerHTML = cases.map(function (c) { return '<div class="stat"><b>' + c[0] + "</b><span>" + c[1] + "</span></div>"; }).join("");
+    }
     function rendreStock() {
       $("tab-stock").innerHTML = "<tr><th>Produit</th><th>Quantité en stock</th><th>État</th></tr>" + tousLesProduits().map(function (p) {
         const n = etat.stock[p.id];
         return "<tr><td>" + esc(p.nom) + '</td><td><input type="number" min="0" step="1" data-stock="' + p.id + '" value="' + (n === undefined ? "" : n) + '" placeholder="illimité"></td><td>' + badgeStock(n) + "</td></tr>";
       }).join("");
       document.querySelectorAll("[data-stock]").forEach(function (i) { i.addEventListener("change", function () { lireStockSaisi(); rendreStock(); }); });
+      rendreResume();
     }
     function reduire(fichier, fin) {
       const l = new FileReader();
@@ -360,6 +393,7 @@
           return "<tr><td>" + esc(new Date(c.date).toLocaleDateString("fr-FR")) + "</td><td>" + esc(c.client) + (c.email ? "<br><small>" + esc(c.email) + "</small>" : "") + "</td><td>" + esc(c.articles) + "</td><td>" + esc(c.total) + '</td><td><select data-statut="' + c.id + '">' +
             listeStatuts().map(function (s) { return "<option" + (s === c.statut ? " selected" : "") + ">" + s + "</option>"; }).join("") + '</select></td><td><button type="button" class="second" data-suppr-cmd="' + c.id + '">Supprimer</button></td></tr>';
         }).join("") : '<tr><td colspan="6" style="color:#55657a">Aucune commande pour l\'instant.</td></tr>');
+      rendreResume();
       document.querySelectorAll("[data-statut]").forEach(function (s) {
         s.addEventListener("change", function () { const l2 = lireCommandes(); l2.forEach(function (c) { if (c.id === s.dataset.statut) c.statut = s.value; }); ecrireCommandes(l2); rendreCommandes(); });
       });
