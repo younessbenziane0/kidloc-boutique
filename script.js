@@ -1128,7 +1128,9 @@ const fichesAccessoires = {
     images: [
       { src: "images/photos/etui-studio.jpg", alt: "Étui de protection Kidloc bleu nuit avec fermeture éclair", legende: "L'étui" },
       { src: "images/photos/etui-contenu.jpg", alt: "L'étui Kidloc avec la montre qui dépasse", legende: "Tout se range dedans" },
-      { src: "images/photos/etui-details.jpg", alt: "Étui Kidloc : fermeture éclair, tissu rembourré, pour le cartable et le voyage", legende: "Protégée partout" }
+      { src: "images/photos/etui-details.jpg", alt: "Étui Kidloc : fermeture éclair, tissu rembourré, pour le cartable et le voyage", legende: "Protégée partout" },
+      { src: "images/photos/etui-noir.jpg", alt: "Écrin noir rigide avec coussin, ouvert et fermé", legende: "Écrin noir" },
+      { src: "images/photos/etui-gamme.jpg", alt: "Écrins rigides en plusieurs coloris : orange, rouge, noir et vert", legende: "Plusieurs coloris" }
     ],
     accroche: "Pour la protéger dans le sac, en voyage ou à la maison.",
     description: ["L'étui à fermeture éclair protège la montre dans le cartable, en voyage ou en colonie.", "Il est assez grand pour la montre, le bracelet de rechange et le câble."],
