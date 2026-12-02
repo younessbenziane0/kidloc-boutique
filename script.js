@@ -59,7 +59,7 @@ const produits = {
   "horizon-abo": { nom: "Kidloc Explorer + forfait mensuel", prix: 54.99, mensuel: PRIX_FORFAIT, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Autres produits (prix d'exemple)
   "film":    { nom: "Verre trempé (lot de 3)",     prix: 7,  mensuel: 0, image: "images/film.svg",    secours: "images/film.svg" },
-  "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/etui.svg",    secours: "images/etui.svg" },
+  "etui":    { nom: "Étui de protection",           prix: 12, mensuel: 0, image: "images/photos/etui-noir.jpg",    secours: "images/photos/etui-noir.jpg" },
   // Pack : la montre + l'étui pour 65,99 € (au lieu de 54,99 € + 12 € = 66,99 €)
   "pack":    { nom: "Pack Explorer + étui",         prix: 65.99, mensuel: 0, image: "images/photos/bleu-trois-quarts.jpg", secours: "images/photos/bleu-trois-quarts.jpg" },
   // Accessoires (prix d'exemple)
@@ -1126,11 +1126,11 @@ const fichesAccessoires = {
   etui: {
     unique: true, titre: "Étui de protection", pluriel: "Étui de protection", prix: 12,
     images: [
+      { src: "images/photos/etui-noir.jpg", alt: "Écrin noir rigide avec coussin, ouvert et fermé", legende: "Écrin noir" },
+      { src: "images/photos/etui-gamme.jpg", alt: "Écrins rigides en plusieurs coloris : orange, rouge, noir et vert", legende: "Plusieurs coloris" },
       { src: "images/photos/etui-studio.jpg", alt: "Étui de protection Kidloc bleu nuit avec fermeture éclair", legende: "L'étui" },
       { src: "images/photos/etui-contenu.jpg", alt: "L'étui Kidloc avec la montre qui dépasse", legende: "Tout se range dedans" },
-      { src: "images/photos/etui-details.jpg", alt: "Étui Kidloc : fermeture éclair, tissu rembourré, pour le cartable et le voyage", legende: "Protégée partout" },
-      { src: "images/photos/etui-noir.jpg", alt: "Écrin noir rigide avec coussin, ouvert et fermé", legende: "Écrin noir" },
-      { src: "images/photos/etui-gamme.jpg", alt: "Écrins rigides en plusieurs coloris : orange, rouge, noir et vert", legende: "Plusieurs coloris" }
+      { src: "images/photos/etui-details.jpg", alt: "Étui Kidloc : fermeture éclair, tissu rembourré, pour le cartable et le voyage", legende: "Protégée partout" }
     ],
     accroche: "Pour la protéger dans le sac, en voyage ou à la maison.",
     description: ["L'étui à fermeture éclair protège la montre dans le cartable, en voyage ou en colonie.", "Il est assez grand pour la montre, le bracelet de rechange et le câble."],
