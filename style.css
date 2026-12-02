@@ -1735,3 +1735,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 
 .stock-bas{margin:6px 0 0;color:#b42318;font-weight:700;font-size:.9rem}
 .produit .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Tableau comparatif : écriture en noir */
+.comparatif, .comparatif th, .comparatif td, .comparatif td.oui, .comparatif td.non { color: #000; }
+.comparatif .col-kidloc { background: #cfe1fb; color: #000; }
