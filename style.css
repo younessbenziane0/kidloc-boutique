@@ -1700,3 +1700,34 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--nuit); }
 .vis-suiv { right: 12px; top: 50%; transform: translateY(-50%); }
 .visionneuse.zoome .vis-prec, .visionneuse.zoome .vis-suiv { display: none; }
 @media (prefers-reduced-motion: reduce) { .visionneuse { animation: none; } }
+
+/* ===== Éléments de confiance : chiffres, avis, comparatif, newsletter ===== */
+.chiffres{background:var(--nuit);color:#fff;padding:28px 0 14px}
+.chiffres-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.chiffres-grille strong{display:block;font-family:var(--police-titre);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.chiffres-grille span{font-size:.92rem;opacity:.85}
+.chiffres .garanties-note{color:#fff;opacity:.6;text-align:center;margin-top:14px}
+.note-globale{text-align:center;color:var(--texte-doux);margin:6px 0 26px}
+.etoiles{color:#e8a317;letter-spacing:2px}
+.avis-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.avis-carte{margin:0;background:#fff;border:1px solid var(--bordure);border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(18,38,63,.06)}
+.avis-carte blockquote{margin:10px 0 14px;line-height:1.55}
+.avis-carte figcaption{font-size:.9rem;color:var(--texte-doux)}
+.verifie{display:inline-block;margin-left:6px;color:var(--vert);font-weight:600;font-size:.8rem}
+.verifie::before{content:"✓ "}
+.tableau-defile{overflow-x:auto;margin-top:22px}
+.comparatif{width:100%;border-collapse:collapse;min-width:480px;background:#fff;border:1px solid var(--bordure);border-radius:14px;overflow:hidden}
+.comparatif th,.comparatif td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--bordure)}
+.comparatif thead th{background:var(--fond-clair)}
+.comparatif .col-kidloc{background:var(--nuit);color:#fff}
+.comparatif td.oui{color:var(--vert);font-weight:600}
+.comparatif td.non{color:#b42318;font-weight:600}
+.pied-newsletter{padding:22px 0;border-top:1px solid rgba(255,255,255,.15)}
+.pied-newsletter form{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pied-newsletter span{display:flex;gap:8px;flex:1 1 320px;max-width:460px}
+.pied-newsletter input{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:0;font:inherit}
+.pied-newsletter .petit{flex-basis:100%;margin:0}
+.revele{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.revele.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.revele{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.chiffres-grille{grid-template-columns:repeat(2,1fr)}.avis-grille{grid-template-columns:1fr}}

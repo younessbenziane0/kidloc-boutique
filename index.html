@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo-icone.svg?v=2">
-  <link rel="stylesheet" href="style.css?v=202612016338">
+  <link rel="stylesheet" href="style.css?v=202612021200">
 </head>
 <body>
   <a class="lien-evitement" href="#montres">Aller directement à la montre</a>
@@ -325,6 +325,49 @@
       </div>
     </section>
 
+    <!-- ============ CHIFFRES CLÉS ============ -->
+    <section class="chiffres" aria-label="Kidloc en chiffres">
+      <div class="conteneur chiffres-grille">
+        <div><strong>4G</strong><span>sans smartphone</span></div>
+        <div><strong>IP67</strong><span>résiste à l'eau et à la poussière</span></div>
+        <div><strong>2 jours</strong><span>d'autonomie en usage normal</span></div>
+        <div><strong>0</strong><span>réseau social, 0 publicité</span></div>
+      </div>
+      <p class="petit garanties-note conteneur">Valeurs d'exemple pour la démonstration.</p>
+    </section>
+
+    <!-- ============ AVIS DES PARENTS ============ -->
+    <section class="section section-claire" id="avis">
+      <div class="conteneur">
+        <h2>Ce que disent les parents</h2>
+        <p class="note-globale"><span class="etoiles" aria-hidden="true">★★★★★</span> <strong>4,8 / 5</strong> · exemple d'avis pour la démonstration</p>
+        <div class="avis-grille">
+          <figure class="avis-carte"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Je vois où est ma fille en sortant de l'école, et elle peut m'appeler d'un bouton. Installation en dix minutes. »</blockquote><figcaption><b>Sophie L.</b> · Lyon <span class="verifie">Achat vérifié</span></figcaption></figure>
+          <figure class="avis-carte"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Solide, il l'a fait tomber vingt fois. Et la zone de sécurité me prévient quand il arrive chez sa grand-mère. »</blockquote><figcaption><b>Karim B.</b> · Marseille <span class="verifie">Achat vérifié</span></figcaption></figure>
+          <figure class="avis-carte"><span class="etoiles" aria-label="4 étoiles sur 5">★★★★☆</span><blockquote>« Très pratique pour les messages. J'aimerais juste une batterie un peu plus longue, mais ça tient la semaine d'école. »</blockquote><figcaption><b>Claire M.</b> · Nantes <span class="verifie">Achat vérifié</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARATIF ============ -->
+    <section class="section" id="comparatif">
+      <div class="conteneur">
+        <h2>Pourquoi pas un smartphone ?</h2>
+        <div class="tableau-defile">
+          <table class="comparatif">
+            <thead><tr><th scope="col"></th><th scope="col" class="col-kidloc">Kidloc Explorer</th><th scope="col">Smartphone</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Localisation en direct</th><td class="oui">Oui</td><td class="oui">Oui</td></tr>
+              <tr><th scope="row">Appels et SMS</th><td class="oui">Contacts choisis par les parents</td><td>Tout le monde</td></tr>
+              <tr><th scope="row">Réseaux sociaux</th><td class="oui">Aucun</td><td class="non">Accessibles</td></tr>
+              <tr><th scope="row">Résistance aux chocs</th><td class="oui">Conçue pour les enfants</td><td class="non">Fragile</td></tr>
+              <tr><th scope="row">Prix</th><td class="oui">54,99 €</td><td>300 € et plus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="conteneur conteneur-etroit">
         <h2>Questions fréquentes</h2>
@@ -457,6 +500,7 @@
       <div>
         <p><strong>Boutique</strong></p>
         <p><a href="#montres">La montre</a></p>
+        <p><a href="#avis">Avis des parents</a></p>
         <p><a href="#faq">Questions</a></p>
         <p><button type="button" class="lien-bouton" id="partager">Partager la boutique</button></p>
       </div>
@@ -466,6 +510,9 @@
         <p><a href="#infos">CGV</a></p>
         <p><a href="#donnees">Confidentialité</a></p>
       </div>
+    </div>
+    <div class="conteneur pied-newsletter">
+      <form id="newsletter" autocomplete="off"><label for="nl-mail"><strong>Restez informé</strong> des nouveautés Kidloc</label><span><input type="email" id="nl-mail" placeholder="votre@email.fr" required><button type="submit" class="btn btn-principal">S'inscrire</button></span><p class="petit" id="nl-msg" role="status"></p></form>
     </div>
     <div class="conteneur pied-confiance"><span>Garantie de 3 mois</span><span>Retours sous 14 jours</span><span>Paiement sécurisé</span><span>Assistant virtuel 24 h/24</span><span>Données protégées</span></div>
     <div class="conteneur pied-bas">Site d'entraînement. Boutique fictive. Photos : Walter Randlehoff (Unsplash), Deise Elen (Pexels).</div>
@@ -540,6 +587,6 @@
     </form>
   </section>
 
-  <script src="script.js?v=202612017"></script>
+  <script src="script.js?v=202612021200"></script>
 </body>
 </html>

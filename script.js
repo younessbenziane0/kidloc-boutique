@@ -1919,3 +1919,20 @@ if (!moinsAnim) {
     }
   });
 })();
+
+
+// ---- Newsletter (démo : rien n'est envoyé) et apparition douce des blocs ----
+(function () {
+  const f = document.getElementById("newsletter");
+  if (f) f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("nl-msg").textContent = "Merci ! (démonstration : aucune adresse n'est enregistrée)";
+    f.reset();
+  });
+  const cibles = document.querySelectorAll(".avis-carte, .confiance-carte, .comparatif, .chiffres-grille > div");
+  if (!("IntersectionObserver" in window)) return;
+  const obs = new IntersectionObserver(function (liste) {
+    liste.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("visible"); obs.unobserve(x.target); } });
+  }, { threshold: 0.15 });
+  cibles.forEach(function (c) { c.classList.add("revele"); obs.observe(c); });
+})();
