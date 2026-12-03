@@ -1126,7 +1126,7 @@ const fichesAccessoires = {
   etui: {
     unique: true, titre: "Étui de protection", pluriel: "Étui de protection", prix: 12,
     images: [
-      { src: "images/photos/etui-noir-bleu.jpg", alt: "Écrin bleu nuit avec une montre sur son coussin", legende: "Écrin bleu nuit" },
+      { src: "images/photos/etui-noir-bleu.jpg", alt: "Écrin bleu nuit ouvert avec son coussin", legende: "Écrin bleu nuit" },
       { src: "images/photos/etui-gamme-bleu.jpg", alt: "Écrins en nuances de bleu", legende: "Nuances de bleu" }
     ],
     accroche: "Pour la protéger dans le sac, en voyage ou à la maison.",
